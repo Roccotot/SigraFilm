@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video e copie — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come usare Dati › Video e Dati › Copie in GiuLi: vedere i DCP di sale, TMS, NAS, cartelle FTP e chiavette, copiarli in più destinazioni, seguire la coda delle copie, liberare spazio e controllare i DCP.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/video/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Dati › Contenuti e copie</span>
+  <h1>Video e copie: i DCP di sale, TMS, NAS e chiavette</h1>
+  <p class="lead">In <b>Dati › Video</b> vedi tutti i DCP del cinema, dovunque siano, e li copi dove servono: nelle sale, nel TMS, sulla chiavetta. In <b>Dati › Copie</b> segui le copie, che GiuLi mette in coda e fa partire insieme quando possono.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#dove">Dove sono i DCP</a></li>
+      <li><a href="#copiare">Copiare</a></li>
+      <li><a href="#copie">Seguire le copie</a></li>
+      <li><a href="#chiavette">Chiavette e dischi</a></li>
+      <li><a href="#spazio">Fare spazio</a></li>
+      <li><a href="#controllo">DCP controllati</a></li>
+      <li><a href="#domande">Domande frequenti</a></li>
+    </ol>
+  </nav>
+
+<h2 id="dove">Dove sono i DCP</h2>
+  <p>In alto in Dati › Video ci sono dei cerchi, uno per ogni posto dove ci sono contenuti:</p>
+  <ul class="plain">
+    <li><b>Tutte</b>: i contenuti di tutte le sale, senza doppioni, con le sale in cui mancano;</li>
+    <li><b>TMS</b>: la cartella CONTENUTI del cinema sul PC di GiuLi (anche su più dischi);</li>
+    <li><b>una per sala</b>: i contenuti del server di quella sala;</li>
+    <li><b>NAS e cartelle FTP</b> del cinema, lette con tutte le sottocartelle;</li>
+    <li><b>chiavette e dischi</b> collegati al PC, quando ci sono.</li>
+  </ul>
+  <p>L'elenco si ordina toccando il nome della colonna e si filtra per titolo e per tipo (Film, Trailer, Pubblicità…). Per ogni DCP vedi la
+    durata, la validità dei KDM sala per sala ("non serve" se non è criptato) e in quali sale c'è già. Il filtro <b>Non utilizzati</b> di una
+    sala mostra le clip che nessuna scaletta del suo server usa.</p>
+
+  <h2 id="copiare">Copiare</h2>
+  <ol class="steps">
+    <li><div><b>Spunta i contenuti</b>
+      <p>Uno o più, da qualsiasi cerchio: una sala, il TMS, un NAS, una cartella FTP, una chiavetta.</p></div></li>
+    <li><div><b>Premi il tasto Copia (i due fogli)</b>
+      <p>Si apre la scelta delle destinazioni: tocca uno o più pallini, cioè le sale, il TMS o la chiavetta.</p></div></li>
+    <li><div><b>Avvia</b>
+      <p>Le copie vanno in coda. Partono insieme quelle che non si intralciano: due sale diverse, due dischi diversi del TMS.</p></div></li>
+  </ol>
+  <p>L'origine non viene mai toccata: si copia, non si sposta. Quando una scaletta va in una sala che non ha tutte le sue clip, le copie
+    che mancano partono da sole.</p>
+  <div class="note"><b>Copia tutto nel TMS</b>
+    <p>Dal cerchio di una sala, <kbd>Copia tutto nel TMS</kbd> porta nel TMS tutto quello che non c'è ancora. Così il TMS diventa l'archivio
+      del cinema.</p></div>
+
+  <h2 id="copie">Seguire le copie</h2>
+  <p>Il cerchio <b>COPIE</b> in alto, in ogni pagina, dice quante copie ci sono e a che punto sono; toccandolo apri <b>Dati › Copie</b>.</p>
+  <ul class="plain">
+    <li>Ogni copia ha origine, destinazione, percentuale, velocità e ora di fine prevista.</li>
+    <li>Le copie verso il TMS si mettono in <b>pausa</b> e riprendono dal punto raggiunto. In pausa lasciano partire le altre in coda.</li>
+    <li>Una copia interrotta si rilancia dalla sua origine (cartella FTP, sala o chiavetta) e riprende da lì.</li>
+    <li><kbd>Annulla le copie in coda</kbd> toglie quelle che aspettano il loro turno; quelle in corso continuano.</li>
+  </ul>
+
+  <h2 id="chiavette">Chiavette e dischi</h2>
+  <p>Collega una chiavetta o un disco al PC di GiuLi, anche un disco interno: compare il suo cerchio. GiuLi mostra DCP, KDM e scalette che ci
+    sono sopra, prima quelli che nel TMS non ci sono ancora, e li copia con un clic.</p>
+  <p>Al contrario, per portare una scaletta su un server da una chiavetta: in Dati › Scalette, <kbd>Trasferisci…</kbd> e scegli la chiavetta.
+    Va nella cartella PLAYLIST con le sue clip. Togli la chiavetta solo quando le copie sono finite.</p>
+
+  <h2 id="spazio">Fare spazio</h2>
+  <div class="combo">
+    <div><div class="hd"><b>Eliminare clip</b></div>
+      <p>Spunta le clip, premi il cestino e scegli da dove eliminarle: da una o più sale e/o dal TMS. Mentre una sala proietta, si blocca solo
+        quello che è nella playlist in corso.</p></div>
+    <div><div class="hd"><b>Le clip non utilizzate di una sala 🧹</b></div>
+      <p>Nel cerchio di una sala, la scopa elimina in un colpo le clip che nessuna scaletta del suo server usa. Prima mostra l'elenco: togli la
+        spunta a quelle da tenere. Mai quelle della playlist in proiezione.</p></div>
+    <div><div class="hd"><b>Pulisci memoria del TMS 🧹</b></div>
+      <p>Nel cerchio TMS, la scopa trova copie a metà, DCP incompleti e file che non sono DCP. Le cartelle e i file che non sono DCP non sono
+        spuntati: controlla tu se servono prima di eliminarli.</p></div>
+  </div>
+
+  <h2 id="controllo">DCP controllati</h2>
+  <p>Ogni DCP copiato nel TMS viene controllato subito in modo veloce (dimensioni e file piccoli). Per il controllo completo, spunta i DCP del
+    TMS e premi ✓ <b>Verifica</b>: GiuLi confronta i file con gli hash del PKL, in sola lettura. Se ci sono DCP incompleti o rovinati la pagina
+    lo dice.</p>
+
+  <h2 id="domande">Domande frequenti</h2>
+  <div class="note"><b>Una sala non mostra i suoi contenuti</b>
+    <p>Il server è spento o GiuLi non lo raggiunge. Con il server acceso premi ↻ Aggiorna.</p></div>
+  <div class="note"><b>"Non utilizzati" non è affidabile</b>
+    <p>GiuLi non è riuscito a leggere tutte le scalette della sala: riprova con ↻ Aggiorna.</p></div>
+  <div class="note"><b>Una cartella FTP chiede la password</b>
+    <p>Va impostata in Sistema › Contenuti › Cartelle FTP.</p></div>
+  <div class="note"><b>"Lo stesso DCP è già completo nel TMS"</b>
+    <p>Le copie a metà dello stesso DCP si possono eliminare con Pulisci memoria per liberare spazio.</p></div>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
