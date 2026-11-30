@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Scorciatoia per il magazzino: www.sigrafilm.it/i porta all'inventario.
+     L'inventario vero sta su Claude, dove si consulta e si modifica e dove
+     i dati restano privati: qui non c'e' nessun dato, solo il salto.
+     Nessuna pagina del sito punta qui e non e' nella sitemap; il "noindex"
+     la tiene fuori dai motori di ricerca. Chi la apre deve comunque avere
+     accesso all'inventario su Claude.
+     Il reindirizzamento e' scritto due volte, in meta refresh e in
+     JavaScript, cosi' parte anche a script disattivati; il tasto sotto
+     resta per i browser che bloccano il salto. -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario magazzino · Sigra Film</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://www.sigrafilm.it/i/">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/FRvWmc13fF4uDEqUU8MMT9">
+<style>
+  :root { --gold: #f9c200; --bg: #0a0a0b; --testo: #f4f4f5; --tenue: #8a8a92; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--testo);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; place-items: center;
+    padding: 24px;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .scatola { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 420px; }
+  img { width: 92px; height: 54px; border-radius: 8px; }
+  h1 { font-size: 1.32rem; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; color: var(--tenue); font-size: .94rem; }
+  a.tasto {
+    display: inline-block;
+    background: var(--gold); color: #000;
+    text-decoration: none; font-weight: 700; font-size: .98rem;
+    padding: 14px 28px; border-radius: 999px;
+  }
+  a.tasto:hover { background: #ffd23d; }
+  a.tasto:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .minuta { font-size: .8rem; color: var(--tenue); }
+  .minuta a { color: var(--gold); }
+</style>
+</head>
+<body>
+  <div class="scatola">
+    <img src="../img/logo_sigra.png" width="92" height="54" alt="Sigra Film">
+    <h1>Ti stiamo portando all'inventario del magazzino</h1>
+    <p>Se fra un attimo non succede niente, aprilo da qui.</p>
+    <a class="tasto" href="https://claude.ai/artifact/FRvWmc13fF4uDEqUU8MMT9">Apri l'inventario</a>
+    <p class="minuta">Accesso riservato. <a href="https://www.sigrafilm.it/">Torna al sito</a></p>
+  </div>
+  <script>location.replace('https://claude.ai/artifact/FRvWmc13fF4uDEqUU8MMT9');</script>
+</body>
+</html>

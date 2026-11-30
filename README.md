@@ -9,6 +9,7 @@ Non serve compilare niente: quello che è nel ramo è quello che va online.
 index.html                      la pagina (CSS e JS inclusi)
 404.html                        la pagina per gli indirizzi che non esistono
 noc/index.html                  la scorciatoia www.sigrafilm.it/noc
+i/index.html                    la scorciatoia www.sigrafilm.it/i (inventario, non collegata)
 robots.txt, sitemap.xml         le indicazioni per i motori di ricerca
 fonts/                          i caratteri Inter e Sora, serviti da qui
 img/                            logo e immagini fisse
@@ -136,3 +137,9 @@ Font License, che ne permette la ridistribuzione.
 L'indirizzo vero del portale è scritto solo in `noc/index.html`. Il tasto
 nella testata del sito punta lì, quindi se il portale cambia indirizzo basta
 correggere quel file.
+
+## La scorciatoia per l'inventario
+
+`i/index.html` porta all'inventario del magazzino, che sta su Claude. Qui
+non c'è nessun dato dell'inventario, perché questo repository è pubblico.
+Nessuna pagina del sito la collega e non è nella sitemap.
