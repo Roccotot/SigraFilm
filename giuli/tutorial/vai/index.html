@@ -20,7 +20,7 @@ var GUIDE = {
   'rapporti': '../diagnostica/#apparati', 'rapporti-avvisi': '../diagnostica/#avvisi', 'collegamenti': '../diagnostica/#collegamenti',
   'log': '../utenti/#log', 'users': '../utenti/#utenti',
   'generale': '../primi-passi/#impostazioni',
-  'setup': '../#sistema', 'setup-contenuti': '../#sistema', 'setup-pc': '../#sistema', 'sincronizzazione': '../#sistema', 'automatismi-cue': '../cue-comandi/'
+  'setup': '../impianto/', 'setup-contenuti': '../impianto/#contenuti', 'setup-pc': '../pc-giuli/', 'sincronizzazione': '../impianto/#sincronizzazione', 'automatismi-cue': '../cue-comandi/'
 };
 var p = (new URLSearchParams(location.search).get('p') || '').replace(/[^\w-]/g, '');
 location.replace(GUIDE[p] || '../');

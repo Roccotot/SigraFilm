@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impianto — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come configurare GiuLi in Sistema › Impianto e Contenuti: cinema, sale e dispositivi con indirizzi e credenziali, codice del botteghino, cartelle del TMS su più dischi, cartelle FTP, controllo dei DCP e sincronizzazione.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/impianto/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#sistema">Sistema</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Sistema › Impianto</span>
+  <h1>Impianto: cinema, sale, dispositivi e contenuti</h1>
+  <p class="lead">In <b>Sistema › Impianto</b> l'amministratore dice a GiuLi com'è fatto il cinema: le sale e, per ogni sala, server, proiettore e audio. In <b>Sistema › Contenuti</b> dove stanno i DCP del TMS e da dove arrivano.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#impianto">Cinema → sale → dispositivi</a></li>
+      <li><a href="#contenuti">Contenuti del TMS</a></li>
+      <li><a href="#sincronizzazione">Sincronizzazione</a></li>
+      <li><a href="#altro-tms">Se vieni da un altro TMS</a></li>
+    </ol>
+  </nav>
+
+<h2 id="impianto">Cinema → sale → dispositivi</h2>
+  <p>L'impianto è un albero: il cinema, le sue sale, i dispositivi di ogni sala. Se è vuoto, inizia aggiungendo un cinema.</p>
+  <ol class="steps">
+    <li><div><b>Il cinema</b>
+      <p>Nome e città (con più cinema il menu è diviso per città). Qui c'è anche il <b>codice cinema</b> del botteghino, cioè il codice del
+        cinema nel file delle sessioni della cassa, e il <b>primo giorno della settimana di programmazione</b>, che decide dove comincia la
+        settimana nel Botteghino.</p></div></li>
+    <li><div><b>Le sale</b>
+      <p>Nome, posti e la <b>sigla nei cerchi</b>: al massimo 2 caratteri (7, 12, A). Vuota vale il numero scritto nel nome.</p></div></li>
+    <li><div><b>I dispositivi di ogni sala</b>
+      <p>Tipo (server, proiettore, audio), modello e indirizzo IP. GiuLi si collega subito e comincia a leggerli. <kbd>Prova il collegamento</kbd>
+        controlla, in sola lettura, che risponda.</p></div></li>
+  </ol>
+  <h3>Credenziali</h3>
+  <p>Per alcune cose GiuLi ha bisogno di utente e password del dispositivo: le <b>credenziali di gestione</b> del server, per leggere la
+    riproduzione e comandarlo; quelle per la <b>gestione dei contenuti</b> (FTP), per le copie. Restano salvate solo su quel PC e non si
+    vedono più: per non cambiarle, lascia il campo vuoto.</p>
+  <h3>Casi particolari</h3>
+  <ul class="plain">
+    <li><b>Lampada da una GPO</b>: per i proiettori con la luce comandata da un'uscita GPO (per esempio alcuni laser), GiuLi legge la lampada
+      dallo stato di quella GPO. Per i Barco DP e i Cinemeccanica.</li>
+    <li><b>Comandi personalizzati</b>: per altri dispositivi di rete, comandi di testo mandati alla porta del dispositivo, che diventano tasti.</li>
+    <li><b>Diagnostica del proiettore</b>: si apre dal dispositivo, dopo averlo salvato.</li>
+  </ul>
+
+  <h2 id="contenuti">Contenuti del TMS</h2>
+  <p>In <b>Sistema › Contenuti</b>:</p>
+  <ul class="plain">
+    <li><b>Cartella dei contenuti del TMS</b>: dove GiuLi tiene i DCP. Vuota vuol dire la cartella CONTENUTI del cinema dentro GiuLi; meglio
+      una cartella su un disco grande, per esempio E:\CONTENUTI. Con un clic su un disco del PC il campo diventa CONTENUTI su quel disco.</li>
+    <li><b>Più dischi</b>: si possono mettere più cartelle, su dischi diversi, senza RAID. GiuLi le vede come una sola; ogni disco copia per
+      conto suo, e le versioni dello stesso film restano sullo stesso disco. Togliendo una cartella i DCP restano sul disco.</li>
+    <li><b>Controllo dei DCP copiati nel TMS</b>: veloce (dimensioni giuste di tutti i file e hash dei file piccoli, pochi secondi) oppure
+      completo (hash di tutti i file, minuti per un film).</li>
+    <li><b>Cartelle FTP</b>: server FTP esterni da cui prendere i contenuti, per esempio dei distributori. La password resta solo su quel PC.</li>
+    <li><b>Server FTP del TMS</b>: le sale scaricano i DCP dal TMS attraverso GiuLi.</li>
+  </ul>
+
+  <h2 id="sincronizzazione">Sincronizzazione</h2>
+  <p>In <b>Sistema › Sincronizzazione</b> si sceglie ogni quanto GiuLi rilegge i server. Le letture sono sempre in sola lettura; intervalli
+    più brevi danno dati più freschi ma più traffico verso i server. Le azioni importanti, come Aggiorna in Programmazione, rileggono comunque
+    subito.</p>
+
+  <h2 id="altro-tms">Se vieni da un altro TMS</h2>
+  <p>Da Sistema › PC e GiuLi si importano blocchi, Blocchi Dinamici e scalette dal TMS di prima: vedi <a href="../pc-giuli/#importa">PC e GiuLi</a>.</p>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

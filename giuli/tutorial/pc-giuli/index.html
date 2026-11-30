@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC e GiuLi — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Sistema › PC e GiuLi: aggiornare GiuLi con Aggiorna e riavvia, il riavvio notturno, la licenza, il backup di ogni notte e il ripristino, la rete e il firewall del PC, Telegram e l&#x27;importazione da un altro TMS.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/pc-giuli/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#sistema">Sistema</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Sistema › PC e GiuLi</span>
+  <h1>PC e GiuLi: aggiornamento, licenza, backup e rete</h1>
+  <p class="lead">In <b>Sistema › PC e GiuLi</b> l'amministratore si occupa del PC su cui gira GiuLi: aggiornamenti, licenza, backup, rete. Niente di questo ferma le sale: i server proiettano da soli.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#aggiornare">Aggiornare GiuLi</a></li>
+      <li><a href="#licenza">Licenza</a></li>
+      <li><a href="#backup">Backup</a></li>
+      <li><a href="#rete">Rete e firewall del PC</a></li>
+      <li><a href="#avvisi">Telegram e KDM dall'email</a></li>
+      <li><a href="#importa">Se vieni da un altro TMS</a></li>
+      <li><a href="#riavvia">Riavviare GiuLi</a></li>
+    </ol>
+  </nav>
+
+<h2 id="aggiornare">Aggiornare GiuLi</h2>
+  <p>La prima scheda dice che versione c'è sul PC e se ce n'è una nuova. Con <kbd>Aggiorna e riavvia</kbd> GiuLi installa la versione nuova e
+    si riavvia: per qualche secondo la pagina non risponde, poi si ricarica da sola.</p>
+  <ul class="plain">
+    <li>Le sale continuano a funzionare e i dati del PC (cinema, scalette, programmazione, licenza, credenziali) non si toccano.</li>
+    <li>GiuLi installa solo versioni firmate da Sigra Film, controlla ogni file e, se qualcosa va storto a metà, rimette quelli di prima.</li>
+    <li>Va bene anche se il PC è indietro di molte versioni: il pacchetto contiene tutto il programma.</li>
+    <li>Se una versione avesse bisogno di librerie nuove, il tasto lo dice e l'aggiornamento si fa a mano con la cartella d'installazione.</li>
+  </ul>
+  <div class="note"><b>Il riavvio di ogni notte</b>
+    <p>Ogni giorno alle 4:00 GiuLi si riavvia da solo (solo GiuLi, non il PC). Se ci sono copie o un backup in corso aspetta che finiscano,
+      al massimo fino alle 6:00.</p></div>
+
+  <h2 id="licenza">Licenza</h2>
+  <p>La licenza arriva da Sigra Film come file .lic e vale solo per quel PC (codice impianto): dice quanti cinema e quante sale e fino a quando.
+    Si carica in questa pagina; una licenza nuova sostituisce quella attuale e vale subito. Senza licenza GiuLi mostra solo la pagina per
+    caricarla. Gli spettacoli già sui server partono comunque.</p>
+
+  <h2 id="backup">Backup</h2>
+  <ul class="plain">
+    <li>Con <b>Backup automatico ogni giorno</b> GiuLi salva ogni notte tutti i dati, comprese le configurazioni dei processori audio, e tiene
+      gli ultimi 14 giorni. Si può scegliere la cartella, meglio su un altro disco.</li>
+    <li>Il backup si può anche avviare a mano.</li>
+    <li><b>Ripristino</b>: ferma GiuLi, estrai lo zip dentro la cartella giuli (sovrascrive i dati e i cinema) e riavvia.</li>
+    <li>Per spostare un cinema su un altro PC basta copiare la sua cartella.</li>
+  </ul>
+
+  <h2 id="rete">Rete e firewall del PC</h2>
+  <ul class="plain">
+    <li><b>Rete</b>: si può cambiare l'indirizzo del PC da qui. Dopo il cambio GiuLi chiede di confermare: se nessuno conferma, rimette da solo
+      la rete di prima, così non si resta tagliati fuori.</li>
+    <li><b>Firewall</b>: <kbd>Apri le porte nel firewall</kbd> apre le porte che servono per aprire GiuLi dagli altri PC e dal telefono e per
+      far scaricare i DCP alle sale. Se GiuLi non è avviato come amministratore, mostra lo script da incollare in PowerShell.</li>
+  </ul>
+
+  <h2 id="avvisi">Telegram e KDM dall'email</h2>
+  <p>Qui si impostano anche gli avvisi su Telegram (vedi <a href="../diagnostica/#telegram">Diagnostica</a>) e la casella dei KDM
+    (vedi <a href="../kdm/#email">Chiavi</a>).</p>
+
+  <h2 id="importa">Se vieni da un altro TMS</h2>
+  <p>GiuLi importa blocchi, Blocchi Dinamici e scalette dal TMS che c'era prima, se il formato è tra quelli supportati, compresi gli
+    intervalli dei film (diventano Doremi Intermission):</p>
+  <ul class="plain">
+    <li><b>dal file di backup</b> del database del vecchio TMS: scegli il file;</li>
+    <li><b>dal TMS nella rete del cinema</b>: GiuLi legge il backup direttamente dal vecchio TMS e nella conferma dice di quando è.</li>
+  </ul>
+  <p>Prima c'è sempre un'anteprima: niente viene scritto finché non premi Importa o Carica. Quelli con lo stesso nome vengono riscritti; con
+    Carica dal TMS della rete scalette, blocchi e Blocchi Dinamici diventano quelli del TMS e i vecchi si perdono, e GiuLi lo chiede prima.</p>
+
+  <h2 id="riavvia">Riavviare GiuLi</h2>
+  <p>Il riavvio di GiuLi a mano è qui: per qualche secondo la pagina non risponde, le sale continuano a funzionare.</p>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
