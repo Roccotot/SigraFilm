@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Server e proiettori — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Cosa fa GiuLi con ogni server di sala (Doremi, Dolby IMS3000, Barco ICMP, Christie IMB-S4), con ogni proiettore (Barco DP e Serie 4, Cinemeccanica, NEC, Christie) e con i processori audio: comandi, WAKE UP, Eco, standby e limiti.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/server-proiettori/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#sistema">Sistema</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Sistema › Processori audio e proiettori</span>
+  <h1>Server e proiettori: cosa fa GiuLi con ogni modello</h1>
+  <p class="lead">GiuLi parla con le macchine che il cinema ha già, ognuna con il suo protocollo. Non tutte sanno fare le stesse cose: qui c'è, modello per modello, cosa puoi fare da GiuLi.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#server">Server di sala</a></li>
+      <li><a href="#proiettori">Proiettori</a></li>
+      <li><a href="#audio">Processori audio</a></li>
+      <li><a href="#altri">Altri dispositivi</a></li>
+    </ol>
+  </nav>
+
+<h2 id="server">Server di sala</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Funzione</th><th>Doremi · IMS3000</th><th>Barco ICMP</th><th>Christie IMB-S4</th></tr></thead>
+    <tbody>
+      <tr><td>Stato della riproduzione, playlist in corso</td><td>sì</td><td>sì</td><td>sì</td></tr>
+      <tr><td>Play, Pausa, Stop, Carica, comandi rapidi</td><td>sì</td><td>sì</td><td>sì (anche le macro)</td></tr>
+      <tr><td>Programmazione inviata al server</td><td>sì</td><td>sì</td><td>—</td></tr>
+      <tr><td>Scalette sul server: leggere</td><td>sì</td><td>sì</td><td>sì</td></tr>
+      <tr><td>Scalette sul server: modificare</td><td>sì</td><td>sì</td><td>non ancora</td></tr>
+      <tr><td>Copie dei DCP e KDM</td><td>sì</td><td>sì</td><td>non ancora</td></tr>
+      <tr><td>Doremi Intermission e trigger dell'IMS</td><td>sì</td><td>—</td><td>—</td></tr>
+      <tr><td>Riavvia</td><td>sì</td><td>sì</td><td>—</td></tr>
+      <tr><td>Spegni (anche Spegni tutti)</td><td>sì</td><td>— (solo Riavvia)</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>Per comandare un server servono le sue credenziali di gestione, impostate in Sistema › Impianto. Senza, GiuLi lo vede ma non lo comanda.</p>
+
+  <h2 id="proiettori">Proiettori</h2>
+  <div class="combo">
+    <div><div class="hd"><b>Barco DP (serie 1 e 2)</b></div>
+      <p>Stato, lampada (anche due lampade), ore e vita, messaggi con lo stesso testo del loro software, formato in uso, diagnostica completa in
+        sola lettura. Lampada, otturatore e canale dai tasti della sala.</p></div>
+    <div><div class="hd"><b>Barco Serie 4 (SP2K, SP4K)</b></div>
+      <p>Come i DP, più <kbd>WAKE UP</kbd>, che risveglia il proiettore dall'Eco (l'accensione richiede qualche minuto), e la messa in Eco. Un
+        proiettore con la luce accesa non viene mai mandato in Eco. Il formato in uso si legge dalle ultime macro eseguite.</p></div>
+    <div><div class="hd"><b>Cinemeccanica</b></div>
+      <p>Stato, lampada, messaggi, formato in uso e diagnostica completa in sola lettura.</p></div>
+    <div><div class="hd"><b>NEC</b></div>
+      <p>Stato, lampada o laser, formato in uso. Accendi e Spegni dal Cruscotto, e tutti insieme con ON e OFF in alto (vedi
+        <a href="../accensione/">Accendere e spegnere</a>).</p></div>
+    <div><div class="hd"><b>Christie (Series 2 e Series 4)</b></div>
+      <p>Luce, otturatore, <kbd>WAKE UP</kbd> dallo standby (poi la luce con Lamp On) e <kbd>STANDBY</kbd>; i canali diventano i tasti del
+        formato, con quello in uso in verde. In Diagnostica archivio, RAID, batterie e ore del laser.</p></div>
+  </div>
+  <div class="note"><b>WAKE UP solo quando serve</b>
+    <p>GiuLi non risveglia da solo i proiettori e non li controlla di continuo: il WAKE UP parte solo quando lo premi tu, con la conferma
+      nelle pagine Comandi e Schermo.</p></div>
+
+  <h2 id="audio">Processori audio</h2>
+  <ul class="plain">
+    <li><b>Dolby CP750, CP850, CP950</b>: volume, mute e formato; la copia della configurazione salvata sul PC (vedi
+      <a href="../audio-proiettori/">Processori audio e proiettori</a>).</li>
+    <li><b>JBL CPi2000</b>: stato e pagina di configurazione dal browser.</li>
+  </ul>
+
+  <h2 id="altri">Altri dispositivi</h2>
+  <p>Gli altri dispositivi di rete (luci, tende, automazioni) si possono aggiungere con i <b>comandi personalizzati</b>: testi mandati alla
+    porta del dispositivo, che diventano tasti (Sistema › Impianto). Hai un modello diverso? Chiedi a Sigra Film: lo verifichiamo insieme.</p>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

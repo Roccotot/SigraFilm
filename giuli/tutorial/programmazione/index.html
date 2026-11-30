@@ -29,6 +29,7 @@
       <li><a href="#menu">Il menu di uno spettacolo</a></li>
       <li><a href="#solo-questo">Modifica solo questo spettacolo</a></li>
       <li><a href="#pulisci">Pulisci programmazione</a></li>
+      <li><a href="#csv">Importare spettacoli da un file</a></li>
       <li><a href="#invio">L'invio ai server</a></li>
       <li><a href="#domande">Domande frequenti</a></li>
     </ol>
@@ -99,7 +100,9 @@
     <li><b>Risincronizza</b>: rimanda lo spettacolo al server se la playlist o i suoi Blocchi Dinamici sono cambiati;</li>
     <li><b>Elimina…</b>: lo toglie da GiuLi e dal programma del server. Uno spettacolo in corso non si elimina.</li>
   </ul>
-  <p>Un clic sul riquadro apre lo stesso dettaglio. Da lì, se l'invio non era riuscito, c'è <kbd>⇪ Riprova invio al server</kbd>.</p>
+  <p>Un clic sul riquadro apre lo stesso dettaglio. Da lì, se l'invio non era riuscito, c'è <kbd>⇪ Riprova invio al server</kbd>, e c'è
+    <kbd>Salta</kbd>: lo spettacolo resta in GiuLi segnato come saltato, viene tolto dal programma del server, e Inizio e Fine giornata della
+    sala si ricalcolano. Serve per esempio quando uno spettacolo non si fa ma vuoi che resti traccia.</p>
   <div class="note"><b>Spettacoli programmati direttamente sul server</b>
     <p>Compaiono anche quelli messi a mano sul server o da un altro programma. GiuLi li mostra ma non ne ha la playlist: non li reinvia e
       non li cambia.</p></div>
@@ -123,6 +126,13 @@
   <p>Il tasto con la scopa toglie in un colpo gli spettacoli di GiuLi di alcune sale in alcuni giorni, anche dal programma dei server. Prima di
     eliminare GiuLi conta quanti sono. Di serie restano quelli già passati; con la spunta <b>Anche quelli già passati</b> se ne vanno anche
     quelli, e spariscono anche dai rapporti di GiuLi.</p>
+
+  <h2 id="csv">Importare spettacoli da un file</h2>
+  <p>Se gli spettacoli arrivano da un foglio di calcolo e non dal Botteghino, <kbd>Importa spettacoli (CSV)</kbd> li carica in un colpo. Il
+    file ha cinque colonne, separate da punto e virgola o virgola, e la prima riga le nomina così: <kbd>cinema;screen;start;playlist;title</kbd>.
+    Per esempio <kbd>Cinema Esempio;Sala 1;2026-12-05 20:30;Trailer + Film standard;Titolo del film</kbd>. L'inizio si scrive AAAA-MM-GG HH:MM;
+    il titolo si può lasciare vuoto. Sala e playlist devono già esistere in GiuLi con lo stesso nome. Le righe sbagliate vengono elencate; le altre diventano spettacoli e vanno ai server.</p>
+  <p>Per la settimana della cassa è più comodo il <a href="../botteghino/">Botteghino</a>.</p>
 
   <h2 id="invio">L'invio ai server</h2>
   <ul class="plain">
