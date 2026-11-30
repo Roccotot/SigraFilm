@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnostica — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="La Diagnostica di GiuLi: spazio dei dischi, ore di lampade e laser, versioni e numeri di serie; gli avvisi di tutte le sale con filtri e avvisi nascosti; i messaggi di proiettori e server; i collegamenti; gli avvisi su Telegram.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/diagnostica/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#diagnostica">Diagnostica</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Diagnostica</span>
+  <h1>Diagnostica: apparati, avvisi e collegamenti</h1>
+  <p class="lead">La sezione <b>Diagnostica</b> serve a vedere i problemi prima che arrivino in sala: quanto spazio resta, quante ore ha la lampada, quali messaggi danno proiettori e server. Tutto in sola lettura: da qui GiuLi non cambia niente sui dispositivi.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#apparati">Apparati</a></li>
+      <li><a href="#avvisi">Avvisi</a></li>
+      <li><a href="#messaggi">I messaggi di proiettori e server</a></li>
+      <li><a href="#collegamenti">Collegamenti</a></li>
+      <li><a href="#telegram">Avvisi su Telegram</a></li>
+      <li><a href="#orologi">Orologi dei server</a></li>
+    </ol>
+  </nav>
+
+<h2 id="apparati">Apparati</h2>
+  <p>In <b>Diagnostica › Apparati</b>, sala per sala, quello che i dispositivi dicono di sé:</p>
+  <ul class="plain">
+    <li><b>TMS — spazio per i contenuti</b> in cima: quanto spazio resta sul PC di GiuLi, per sapere quanti DCP ci stanno ancora;</li>
+    <li><b>server</b>: spazio sui dischi, versione del software, numero di serie;</li>
+    <li><b>proiettori</b>: ore della lampada o del laser sulla vita prevista, con una barra che diventa gialla e poi rossa; accensioni, watt e
+      ampere, tipo, articolo e numero di serie della lampada; versioni del software e dei componenti, schede. Anche i proiettori a due lampade,
+      ognuna con le sue ore;</li>
+    <li><b>processori audio</b>: la copia della configurazione salvata sul PC, da scaricare.</li>
+  </ul>
+  <p>A proiettore spento restano gli ultimi valori letti. Per i Barco e i Cinemeccanica c'è anche la diagnostica completa del proiettore,
+    in sola lettura: stato, versioni, macro, messaggi, manutenzione.</p>
+
+  <h2 id="avvisi">Avvisi</h2>
+  <p>In <b>Diagnostica › Avvisi</b> tutti gli avvisi del cinema in un elenco: dispositivi che non rispondono, orologi dei server sbagliati,
+    spettacoli non inviati, KDM, e i messaggi di proiettori e server. Il numero degli avvisi compare anche sul menu Diagnostica e in alto
+    nel Cruscotto.</p>
+  <ul class="plain">
+    <li><b>Filtri</b>: città, cinema, tipo di dispositivo, livello (errore, avviso, notifica), codice, dispositivo, testo del messaggio.</li>
+    <li><b>Colori</b>: rosso gli errori, giallo gli avvisi, le notifiche solo informative.</li>
+    <li><b>Con più cinema</b> c'è anche Globale › Avvisi, con gli avvisi di tutti i cinema.</li>
+  </ul>
+  <h3>Nascondere un avviso già noto</h3>
+  <p>Un errore che conosci già, per esempio un proiettore in installazione, si nasconde col tasto 🙈 dell'avviso: scrivi se vuoi il motivo
+    (per esempio "installazione del laser") e conferma. Non comparirà più da nessuna parte: Avvisi, numeri del menu, Cruscotto, Sedi e
+    Telegram. Lo ritrovi col filtro <b>🙈 Nascosti</b>, da dove puoi farlo tornare visibile; si può far tornare visibile anche tutto il
+    dispositivo.</p>
+
+  <h2 id="messaggi">I messaggi di proiettori e server</h2>
+  <p>GiuLi legge i messaggi attivi dei proiettori Barco e Cinemeccanica e dei server Doremi e Dolby, con lo stesso codice e lo stesso testo
+    dei loro software, anche dai proiettori senza pagina web. Nel Cruscotto ogni sala ha un bollino: passandoci sopra si leggono tutti.</p>
+  <div class="note"><b>La manutenzione programmata è gialla</b>
+    <p>Un messaggio come "Maintenance Program" dice che la manutenzione del server non è stata fatta nei tempi: è un avviso, non blocca la
+      proiezione. Chiama l'assistenza per programmarla.</p></div>
+  <div class="note"><b>"Testo dei messaggi non disponibile"</b>
+    <p>Alcuni proiettori con il software vecchio danno solo il numero del messaggio: il testo si legge nel loro software.</p></div>
+
+  <h2 id="collegamenti">Collegamenti</h2>
+  <p><b>Diagnostica › Collegamenti</b> registra, giorno per giorno, quando ogni PC, tablet o telefono ha aperto e chiuso le pagine di GiuLi
+    e quando ha perso il collegamento. Con <b>Solo collegamenti persi</b> vedi solo i problemi; c'è anche il filtro per indirizzo. Serve a
+    capire se un tablet perde la rete del cinema o se GiuLi si è riavviato.</p>
+
+  <h2 id="telegram">Avvisi su Telegram</h2>
+  <p>GiuLi manda su Telegram gli errori e gli avvisi nuovi, in tempo reale, e ogni sera il riepilogo della programmazione del giorno dopo per
+    ogni cinema. Si imposta una volta, da un amministratore, in Sistema › PC e GiuLi:</p>
+  <ol class="steps">
+    <li><div><b>Crea il bot</b>
+      <p>Su Telegram scrivi a @BotFather, manda /newbot, scegli un nome e copia in GiuLi il token che ti dà.</p></div></li>
+    <li><div><b>Trova la chat</b>
+      <p>Scrivi un messaggio qualsiasi al tuo bot (o aggiungilo a un gruppo e scrivi nel gruppo), poi premi "Trova chat" e scegli la tua.</p></div></li>
+    <li><div><b>Prova</b>
+      <p>Manda il messaggio di prova e scegli l'ora del riepilogo del giorno dopo. Il riepilogo si può anche vedere in anteprima e mandare
+        subito.</p></div></li>
+  </ol>
+  <p>Gli avvisi nascosti non arrivano su Telegram. Internet serve solo per questo e per i KDM via email: il resto di GiuLi lavora nella rete del
+    cinema.</p>
+
+  <h2 id="orologi">Orologi dei server</h2>
+  <p>GiuLi confronta l'ora di ogni server con quella del PC e avvisa se gli spettacoli partirebbero in anticipo o in ritardo. In Programmazione
+    la linea blu è l'ora del server, quella gialla l'ora del PC.</p>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
