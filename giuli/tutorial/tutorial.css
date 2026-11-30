@@ -43,3 +43,26 @@ ul.plain li{margin:4px 0}
 footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
 footer a{color:var(--text2)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* indice: sezioni come il menu di GiuLi, sottogruppi, guide pronte (collegamento) e in preparazione */
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.groups a{padding:6px 12px;border:1px solid var(--border);border-radius:999px;color:var(--text2);text-decoration:none;font-size:14px}
+.groups a:hover,.groups a:focus-visible{border-color:var(--gold-line);color:var(--text)}
+.grp{margin-top:34px;scroll-margin-top:16px}
+.grp-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.grp-hd h2{margin:0}
+.cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grp-intro{margin:4px 0 0;color:var(--muted)}
+.grp h3{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.grp h3 + .tl{margin-top:0}
+.tl li{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.tl li > a,.tl li > div{flex:1;min-width:0;display:grid;gap:2px;color:inherit;text-decoration:none}
+.tl b{font-weight:600}
+.tl span{font-size:14px;color:var(--muted)}
+.tl em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
+.tl li.ok{border-color:var(--gold-line)}
+.tl li.ok b{color:var(--gold)}
+.tl li.ok em{color:#1a1200;background:var(--gold);padding:2px 8px;border-radius:999px}
+.tl li.ok:hover{background:#18181b}
+.tl li:not(.ok) b{color:var(--text2)}
+@media (max-width:480px){.tl li{align-items:flex-start;flex-direction:column;gap:6px}}

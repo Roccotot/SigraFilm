@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tutorial di GiuLi | Sigra Film</title>
-<meta name="description" content="Guide passo passo per usare GiuLi, il Theatre Management System di Sigra Film.">
+<meta name="description" content="Guide passo passo per usare GiuLi, il Theatre Management System di Sigra Film: sala, scalette, programmazione, botteghino, copie, KDM, diagnostica e impostazioni.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/">
 <link rel="icon" href="../assets/icon.png">
 <meta name="theme-color" content="#0a0a0b">
@@ -18,12 +18,149 @@
 
   <span class="eyebrow">Tutorial</span>
   <h1>Guide per usare GiuLi</h1>
-  <p class="lead">Passo passo, per gli operatori di cabina e di cassa.</p>
+  <p class="lead">Passo passo, per gli operatori di cabina e di cassa e per chi amministra GiuLi. Le guide seguono le sezioni del menu di GiuLi;
+    quelle ancora in preparazione arrivano man mano. Pronte: 2 di 57.</p>
 
-  <div class="list">
-    <a class="card" href="lucchetto/"><b>Il lucchetto: sola lettura quando ti allontani</b>
-      <p>Blocca GiuLi con un tocco, o lascia che si blocchi da solo dopo qualche minuto senza uso, e sbloccalo disegnando la tua sequenza, come sul telefono.</p></a>
-  </div>
+  <nav class="groups" aria-label="Sezioni">
+    <a href="#primi-passi">Primi passi</a>
+    <a href="#sicurezza">Sicurezza della postazione</a>
+    <a href="#cinema">Cinema</a>
+    <a href="#dati">Dati</a>
+    <a href="#calendario">Calendario</a>
+    <a href="#diagnostica">Diagnostica</a>
+    <a href="#sistema">Sistema</a>
+  </nav>
+
+  <section class="grp" id="primi-passi">
+    <div class="grp-hd"><h2>Primi passi</h2><span class="cnt">0 di 6 pronti</span></div>
+    <p class="grp-intro">Per chi apre GiuLi la prima volta.</p>
+    <ul class="tl">
+      <li><div><b>Installare GiuLi e il primo avvio</b><span>Una cartella e un doppio clic sul PC del cinema; riparte da solo all&#x27;accensione.</span></div><em>In preparazione</em></li>
+      <li><div><b>Entrare in GiuLi</b><span>Utente, password e cambio della password; l&#x27;accesso che resta sul tuo dispositivo.</span></div><em>In preparazione</em></li>
+      <li><div><b>Il menu e la barra in alto</b><span>Le sezioni, le pagine e le icone in alto: copie, accensione, assistenza, lingua.</span></div><em>In preparazione</em></li>
+      <li><div><b>La barra delle sale</b><span>In fondo a ogni pagina: avanzamento, serranda, lampada e volume di ogni sala.</span></div><em>In preparazione</em></li>
+      <li><div><b>GiuLi dal tablet e dal telefono</b><span>Tutto col dito: conferme, trascinamenti, pressione lunga.</span></div><em>In preparazione</em></li>
+      <li><div><b>Le tue impostazioni</b><span>Sistema › Generale: barra in alto, colori delle sale, pagine nel menu, lingua.</span></div><em>In preparazione</em></li>
+    </ul>
+  </section>
+  <section class="grp" id="sicurezza">
+    <div class="grp-hd"><h2>Sicurezza della postazione</h2><span class="cnt">2 di 4 pronti</span></div>
+    <p class="grp-intro">Chi può fare cosa, e cosa resta scritto.</p>
+    <ul class="tl">
+      <li class="ok"><a href="lucchetto/"><b>Il lucchetto: sola lettura quando ti allontani</b><span>Blocca con un tocco, sblocca con la tua sequenza.</span></a><em>Pronto</em></li>
+      <li class="ok"><a href="lucchetto/#automatica"><b>Sola lettura automatica</b><span>Il lucchetto si chiude da solo dopo i minuti che scegli.</span></a><em>Pronto</em></li>
+      <li><div><b>Utenti e ruoli</b><span>Sola lettura, operatore e amministratore: cosa vede e cosa può fare ognuno.</span></div><em>In preparazione</em></li>
+      <li><div><b>Il Log: chi ha fatto cosa</b><span>Ogni comando con chi, quando, da dove e su quale sala.</span></div><em>In preparazione</em></li>
+    </ul>
+  </section>
+  <section class="grp" id="cinema">
+    <div class="grp-hd"><h2>Cinema</h2><span class="cnt">0 di 10 pronti</span></div>
+    <p class="grp-intro">Le pagine da tenere aperte durante la serata.</p>
+    <h3>In sala</h3>
+    <ul class="tl">
+      <li><div><b>Cruscotto</b><span>Cosa proietta ogni sala, a che punto è, quando finisce e cosa parte dopo.</span></div><em>In preparazione</em></li>
+      <li><div><b>Comandi di sala</b><span>Play, pausa, stop, avanti e indietro, carica una scaletta.</span></div><em>In preparazione</em></li>
+      <li><div><b>I comandi rapidi del server</b><span>Volume, Flat e Scope, serranda, lampada, luci: i tasti con l&#x27;icona.</span></div><em>In preparazione</em></li>
+      <li><div><b>Schermo (Monitor)</b><span>Le playlist di tutte le sale affiancate, ognuna segue la clip in corso.</span></div><em>In preparazione</em></li>
+      <li><div><b>Panoramica</b><span>Tutte le sale insieme in una griglia, con i tempi di film, intervallo e titoli di coda.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Per il personale</h3>
+    <ul class="tl">
+      <li><div><b>Crediti: le sale da pulire</b><span>Per le maschere: i titoli di coda della giornata in ordine di orario.</span></div><em>In preparazione</em></li>
+      <li><div><b>Intervalli per il bar</b><span>Gli orari degli intervalli della giornata.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Accensione e spegnimento</h3>
+    <ul class="tl">
+      <li><div><b>Accendere i proiettori</b><span>Il tasto ON accende tutti i proiettori NEC del cinema.</span></div><em>In preparazione</em></li>
+      <li><div><b>Spegnere proiettori e server a fine serata</b><span>Sala per sala: chi proietta o sta copiando resta acceso.</span></div><em>In preparazione</em></li>
+      <li><div><b>Riavviare un server</b><span>Dal riquadro del server, con la conferma.</span></div><em>In preparazione</em></li>
+    </ul>
+  </section>
+  <section class="grp" id="dati">
+    <div class="grp-hd"><h2>Dati</h2><span class="cnt">0 di 11 pronti</span></div>
+    <p class="grp-intro">Film, trailer, chiavi e scalette.</p>
+    <h3>Contenuti e copie</h3>
+    <ul class="tl">
+      <li><div><b>Video: i DCP di sale, TMS e NAS</b><span>Cosa c&#x27;è dove, la validità dei KDM e i contenuti non usati.</span></div><em>In preparazione</em></li>
+      <li><div><b>Copiare i DCP</b><span>Da una sala, dal TMS, da un NAS o da una cartella FTP verso più destinazioni; la coda delle copie.</span></div><em>In preparazione</em></li>
+      <li><div><b>Chiavette e dischi</b><span>Copiare da e verso una chiavetta USB o un disco collegato al PC.</span></div><em>In preparazione</em></li>
+      <li><div><b>Fare spazio</b><span>Togliere le clip non usate dalle sale e pulire la memoria del TMS.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Chiavi</h3>
+    <ul class="tl">
+      <li><div><b>KDM: validità e caricamento</b><span>Validità per sala, caricamento sui server, KDM che arrivano per email.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Scalette e blocchi</h3>
+    <ul class="tl">
+      <li><div><b>Creare una scaletta</b><span>Contenuti, neri e comandi trascinati nel punto giusto; la durata per sala.</span></div><em>In preparazione</em></li>
+      <li><div><b>Le scalette dei server di sala</b><span>Aprirle, modificarle e salvarle di nuovo in sala.</span></div><em>In preparazione</em></li>
+      <li><div><b>Blocchi</b><span>I trailer della settimana in un colpo solo.</span></div><em>In preparazione</em></li>
+      <li><div><b>Blocchi Dinamici</b><span>Trailer diversi a seconda della sala, dei giorni e dei DCP che li fanno scattare.</span></div><em>In preparazione</em></li>
+      <li><div><b>Doremi Intermission</b><span>L&#x27;intervallo a metà film, con la scaletta dell&#x27;intervallo e il riavvolgimento.</span></div><em>In preparazione</em></li>
+      <li><div><b>Cue e comandi nella scaletta</b><span>Luci, volume, formato e trigger nel punto esatto di una clip.</span></div><em>In preparazione</em></li>
+    </ul>
+  </section>
+  <section class="grp" id="calendario">
+    <div class="grp-hd"><h2>Calendario</h2><span class="cnt">0 di 9 pronti</span></div>
+    <p class="grp-intro">Dal programma della settimana ai server.</p>
+    <h3>Programmazione</h3>
+    <ul class="tl">
+      <li><div><b>La timeline delle sale</b><span>Leggere la programmazione: colori, simboli, inizio film, intervallo e titoli di coda.</span></div><em>In preparazione</em></li>
+      <li><div><b>Programmare uno spettacolo</b><span>Trascinare una playlist su sala e orario, anche col dito; Imposta orario.</span></div><em>In preparazione</em></li>
+      <li><div><b>Spostare, ripetere e scambiare</b><span>Spostare uno spettacolo, ripeterlo su più giorni, scambiare due sale.</span></div><em>In preparazione</em></li>
+      <li><div><b>Modifica solo questo spettacolo</b><span>Cambiare clip e comandi di un solo orario senza toccare la scaletta.</span></div><em>In preparazione</em></li>
+      <li><div><b>Pulisci programmazione</b><span>Togliere in un colpo gli spettacoli di un periodo.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Botteghino</h3>
+    <ul class="tl">
+      <li><div><b>Dal file della cassa ai server</b><span>Importare la settimana, abbinare i film alle scalette, Programma tutti.</span></div><em>In preparazione</em></li>
+      <li><div><b>Risincronizza e la coda d&#x27;invio</b><span>Rimandare gli spettacoli ai server e seguire gli invii sala per sala.</span></div><em>In preparazione</em></li>
+      <li><div><b>Sprogrammare</b><span>Togliere dai server gli spettacoli di un film o di un periodo.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Automatismi</h3>
+    <ul class="tl">
+      <li><div><b>Inizio e Fine giornata</b><span>La scaletta prima del primo spettacolo e dopo l&#x27;ultimo, ogni giorno, da sola.</span></div><em>In preparazione</em></li>
+    </ul>
+  </section>
+  <section class="grp" id="diagnostica">
+    <div class="grp-hd"><h2>Diagnostica</h2><span class="cnt">0 di 5 pronti</span></div>
+    <p class="grp-intro">Capire cosa non va prima del pubblico.</p>
+    <ul class="tl">
+      <li><div><b>Apparati: dischi, lampade e versioni</b><span>Spazio dei server e del TMS, ore di lampada e laser, versioni e schede.</span></div><em>In preparazione</em></li>
+      <li><div><b>Avvisi</b><span>Errori, avvisi e notifiche di tutte le sale: filtri e avvisi già noti da nascondere.</span></div><em>In preparazione</em></li>
+      <li><div><b>I messaggi di proiettori e server</b><span>Cosa vogliono dire i codici e quando preoccuparsi.</span></div><em>In preparazione</em></li>
+      <li><div><b>Collegamenti</b><span>Quando ogni dispositivo ha aperto e chiuso le pagine di GiuLi.</span></div><em>In preparazione</em></li>
+      <li><div><b>Avvisi su Telegram</b><span>Problemi in tempo reale sul telefono e il riepilogo della sera.</span></div><em>In preparazione</em></li>
+    </ul>
+  </section>
+  <section class="grp" id="sistema">
+    <div class="grp-hd"><h2>Sistema</h2><span class="cnt">0 di 12 pronti</span></div>
+    <p class="grp-intro">Per l&#x27;amministratore.</p>
+    <h3>Impianto</h3>
+    <ul class="tl">
+      <li><div><b>Cinema, sale e dispositivi</b><span>Aggiungere server, proiettori e processori audio con il loro indirizzo.</span></div><em>In preparazione</em></li>
+      <li><div><b>Cartelle, NAS e FTP</b><span>Dove GiuLi tiene i DCP del TMS e dove li cerca.</span></div><em>In preparazione</em></li>
+      <li><div><b>Sincronizzazione</b><span>Ogni quanto GiuLi rilegge i server.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Cue e comandi</h3>
+    <ul class="tl">
+      <li><div><b>I comandi rapidi come tasti</b><span>Le parole con cui GiuLi riconosce volume, formato, serranda, luci.</span></div><em>In preparazione</em></li>
+      <li><div><b>Trigger dell&#x27;IMS</b><span>Un segnale fa eseguire al server la macro che scegli.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>Processori audio e proiettori</h3>
+    <ul class="tl">
+      <li><div><b>Dolby CP750, CP850 e CP950</b><span>La configurazione salvata e la pagina di configurazione.</span></div><em>In preparazione</em></li>
+      <li><div><b>JBL CPi2000</b><span>La pagina di configurazione dal browser.</span></div><em>In preparazione</em></li>
+      <li><div><b>Parametri dei proiettori Barco</b><span>La pagina di diagnostica in sola lettura.</span></div><em>In preparazione</em></li>
+    </ul>
+    <h3>PC e GiuLi</h3>
+    <ul class="tl">
+      <li><div><b>Aggiornare GiuLi</b><span>Aggiorna e riavvia: l&#x27;ultima versione con un clic.</span></div><em>In preparazione</em></li>
+      <li><div><b>Licenza</b><span>Cosa copre e come caricarla.</span></div><em>In preparazione</em></li>
+      <li><div><b>Backup</b><span>La copia di ogni notte e come spostare un cinema su un altro PC.</span></div><em>In preparazione</em></li>
+      <li><div><b>Se vieni da un altro TMS</b><span>Importare scalette, blocchi e Blocchi Dinamici dal backup del TMS di prima.</span></div><em>In preparazione</em></li>
+    </ul>
+  </section>
 
   <footer><a href="../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
 </div>
