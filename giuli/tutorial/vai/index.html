@@ -16,11 +16,11 @@ var GUIDE = {
   'pulizia': '../crediti/#crediti', 'intervalli': '../crediti/#intervalli', 'rete': '../#cinema', 'avvisitutti': '../#diagnostica',
   'contenuti': '../video/', 'contenuti-ingest': '../video/#copie', 'kdm': '../kdm/', 'pacchetti': '../blocchi/',
   'playlists': '../scalette/', 'pacchettisala': '../blocchi-dinamici/',
-  'schedule': '../programmazione/', 'botteghino': '../botteghino/', 'risincronizza': '../botteghino/#risincronizza', 'automatismi': '../#calendario',
+  'schedule': '../programmazione/', 'botteghino': '../botteghino/', 'risincronizza': '../botteghino/#risincronizza', 'automatismi': '../automatismi/',
   'rapporti': '../#diagnostica', 'rapporti-avvisi': '../#diagnostica', 'collegamenti': '../#diagnostica',
   'log': '../#sicurezza', 'users': '../#sicurezza',
   'generale': '../#primi-passi',
-  'setup': '../#sistema', 'setup-contenuti': '../#sistema', 'setup-pc': '../#sistema', 'sincronizzazione': '../#sistema', 'automatismi-cue': '../#sistema'
+  'setup': '../#sistema', 'setup-contenuti': '../#sistema', 'setup-pc': '../#sistema', 'sincronizzazione': '../#sistema', 'automatismi-cue': '../cue-comandi/'
 };
 var p = (new URLSearchParams(location.search).get('p') || '').replace(/[^\w-]/g, '');
 location.replace(GUIDE[p] || '../');
