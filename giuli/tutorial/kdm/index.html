@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chiavi (KDM) — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come gestire i KDM con GiuLi: vedere la validità sala per sala, caricare i KDM su tutte le sale in un colpo, riceverli per email e copiarli da una chiavetta.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/kdm/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Dati › Chiavi</span>
+  <h1>Chiavi (KDM): validità e caricamento sui server</h1>
+  <p class="lead">Un film criptato parte solo se il server della sala ha il suo KDM, valido in quel momento. In <b>Dati › Chiavi</b> vedi le chiavi di ogni sala e le carichi su tutte le sale con un gesto; se vuoi, GiuLi le prende da solo dall'email.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#vedere">Vedere i KDM di una sala</a></li>
+      <li><a href="#caricare">Caricare i KDM</a></li>
+      <li><a href="#email">KDM che arrivano per email</a></li>
+      <li><a href="#chiavetta">KDM da una chiavetta</a></li>
+      <li><a href="#domande">Domande frequenti</a></li>
+    </ol>
+  </nav>
+
+<h2 id="vedere">Vedere i KDM di una sala</h2>
+  <p>In Dati › Chiavi scegli la sala: GiuLi legge dal server i KDM attivi o futuri, con il titolo e la scadenza ("Valido fino al…").
+    Quelli che scadono entro 2 giorni sono segnati. I KDM si vedono anche nelle altre pagine:</p>
+  <ul class="plain">
+    <li><b>Scalette</b>: la colonna KDM dice sala per sala se la chiave del film c'è ed è valida;</li>
+    <li><b>Programmazione</b>: uno spettacolo senza KDM valido è rosso con la chiave;</li>
+    <li><b>Video</b>: la validità dei KDM accanto a ogni DCP.</li>
+  </ul>
+  <div class="note"><b>Conta il momento in cui parte il film</b>
+    <p>GiuLi controlla il KDM sul momento in cui parte la clip criptata (inizio dello spettacolo più la sua posizione nella scaletta), non
+      sull'inizio dello spettacolo: un KDM che comincia a valere alle 21:00 va bene per uno spettacolo alle 20:45 con 20 minuti di trailer.</p></div>
+
+  <h2 id="caricare">Caricare i KDM</h2>
+  <ol class="steps">
+    <li><div><b>Premi <kbd>⬆ Carica KDM</kbd></b>
+      <p>Oppure trascina i file sulla pagina. Vanno bene file XML e archivi ZIP con più KDM dentro.</p></div></li>
+    <li><div><b>GiuLi li manda a tutte le sale del cinema</b>
+      <p>Non serve sapere a che sala va ogni chiave: ogni server accetta solo i KDM destinati a lui.</p></div></li>
+    <li><div><b>Leggi l'esito</b>
+      <p>Per ogni KDM e ogni sala un simbolo: ✓ caricato, ✕ rifiutato. I rifiuti sono normali per le sale a cui il KDM non appartiene. Passa
+        sopra un simbolo per il dettaglio.</p></div></li>
+  </ol>
+  <p>In uno ZIP un file rovinato, cifrato o non leggibile si salta e si segnala; gli altri si caricano lo stesso.</p>
+
+  <h2 id="email">KDM che arrivano per email</h2>
+  <p>In Sistema › Automatismi si imposta una casella di posta, meglio se dedicata ai KDM. Ogni 10 minuti GiuLi la guarda, prende i KDM allegati
+    (XML o ZIP) e li carica sui server delle sale, come il caricamento a mano.</p>
+  <ul class="plain">
+    <li>La casella si apre in sola lettura: nessun messaggio viene segnato, spostato o cancellato.</li>
+    <li>Se il server della sala è spento, per esempio con il proiettore in Eco, il KDM resta in attesa e GiuLi riprova.</li>
+    <li>I KDM per altri cinema vengono riconosciuti e lasciati stare.</li>
+    <li>Con Gmail serve una "password per le app".</li>
+  </ul>
+
+  <h2 id="chiavetta">KDM da una chiavetta</h2>
+  <p>Collega la chiavetta al PC: in Dati › Video, nel cerchio della chiavetta, compaiono anche i KDM. Si copiano nel TMS e da lì si mandano
+    alle sale.</p>
+
+  <h2 id="domande">Domande frequenti</h2>
+  <div class="note"><b>Il KDM è caricato ma lo spettacolo è ancora rosso</b>
+    <p>Premi Aggiorna in Programmazione: GiuLi rilegge i KDM dai server. Se resta rosso, il KDM non copre l'orario dello spettacolo.</p></div>
+  <div class="note"><b>Tutte le sale dicono ✕</b>
+    <p>Il KDM non è per questo cinema o per questi server (controlla il destinatario con il distributore), oppure è già scaduto.</p></div>
+  <div class="note"><b>"Server non raggiungibile"</b>
+    <p>Il server della sala è spento o non risponde: ricarica il KDM quando è acceso, oppure lascialo fare all'email, che riprova da sola.</p></div>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
