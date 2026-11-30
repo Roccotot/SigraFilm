@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programmazione — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come programmare gli spettacoli con GiuLi: la timeline delle sale, trascinare le playlist anche col dito, spostare, ripetere e scambiare, Modifica solo questo spettacolo, Pulisci programmazione e l&#x27;invio ai server.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/programmazione/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#calendario">Calendario</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Calendario › Programmazione</span>
+  <h1>Programmazione: gli spettacoli sulla timeline delle sale</h1>
+  <p class="lead">In <b>Calendario › Programmazione</b> ogni sala è una riga e ogni spettacolo un riquadro sulla sua ora. Quello che metti qui, GiuLi lo scrive nel programma del server della sala: è il server a far partire lo spettacolo, anche se il PC di GiuLi è spento.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#leggere">Leggere la timeline</a></li>
+      <li><a href="#programmare">Programmare uno spettacolo</a></li>
+      <li><a href="#spostare">Spostare, ripetere e scambiare</a></li>
+      <li><a href="#menu">Il menu di uno spettacolo</a></li>
+      <li><a href="#solo-questo">Modifica solo questo spettacolo</a></li>
+      <li><a href="#pulisci">Pulisci programmazione</a></li>
+      <li><a href="#invio">L'invio ai server</a></li>
+      <li><a href="#domande">Domande frequenti</a></li>
+    </ol>
+  </nav>
+
+<h2 id="leggere">Leggere la timeline</h2>
+  <p>In alto scegli il giorno: le frecce ◀ ▶ vanno al giorno prima e dopo, <kbd>Oggi</kbd> torna a oggi. La casella della data mostra anche il
+    giorno della settimana. Con <kbd>−</kbd> e <kbd>+</kbd> cambi lo zoom; col mouse anche con Ctrl + rotella sopra la timeline. La giornata
+    del cinema va oltre la mezzanotte: gli spettacoli di notte stanno nel giorno in cui sono cominciati.</p>
+  <ul class="plain">
+    <li><b>La linea gialla</b> è l'ora del PC di GiuLi; <b>quella blu</b> l'ora del server di ogni sala. Se sono lontane, l'orologio del
+      server è sbagliato.</li>
+    <li><b>Il colore del riquadro</b>: verde se i KDM ci sono; rosso con la chiave se ne manca uno; un ⚠ se sul server manca una clip.</li>
+    <li><b>I simboli</b> (passaci sopra per la spiegazione): ⇪ inviato al server; ⚠ da reinviare, perché la playlist è cambiata dopo
+      l'invio, oppure invio non riuscito.</li>
+    <li><b>Dentro ogni riquadro</b> le linee d'inizio del film, dell'intervallo e dei titoli di coda.</li>
+    <li><b>Bordo tratteggiato</b>: modifica non ancora salvata.</li>
+  </ul>
+  <p>In alto ci sono anche due spunte. <kbd>🎬 Inizio film</kbd> scrive sotto l'orario di ogni spettacolo anche l'ora in cui parte il film;
+    senza, le righe delle sale sono più basse. <kbd>☰ Elenco spettacoli</kbd> mostra sotto la timeline l'elenco degli spettacoli del
+    giorno.</p>
+  <p><kbd>Aggiorna</kbd> rilegge subito dai server programma, scalette, KDM e contenuti.</p>
+
+  <h2 id="programmare">Programmare uno spettacolo</h2>
+  <h3>Trascinando una playlist</h3>
+  <ol class="steps">
+    <li><div><b>Apri le playlist da trascinare</b>
+      <p>Con <kbd>☰ Playlist</kbd>: a destra compare l'elenco delle scalette di GiuLi, con la ricerca.</p></div></li>
+    <li><div><b>Trascinala sulla sala, all'orario giusto</b>
+      <p>Mentre trascini, accanto al dito o al mouse una casella grande dice l'orario d'inizio, quello del film e la sala. Di serie si va a
+        scatti di 5 minuti; si può passare al minuto esatto in Sistema › Generale.</p></div></li>
+    <li><div><b>Premi <kbd>Salva e invia ai server</kbd></b>
+      <p>Lo spettacolo nuovo resta tratteggiato finché non salvi. <kbd>Annulla le modifiche</kbd> toglie tutto quello che non hai ancora
+        salvato.</p></div></li>
+  </ol>
+  <div class="note"><b>Col dito sul tablet</b>
+    <p>Dito che va subito su o giù: l'elenco delle playlist scorre. Dito fermo un attimo sulla playlist: si aggancia e si illumina, poi la
+      trascini dove vuoi.</p></div>
+  <h3>Con un clic su un punto libero</h3>
+  <p>Un clic su un punto vuoto della riga di una sala apre <b>Nuovo spettacolo</b>: scegli la playlist, l'ora d'inizio e, se vuoi, un
+    titolo (per esempio il titolo del film). Lo spettacolo va subito al programma del server della sala. Da lì puoi anche creare una serie
+    di spettacoli con la stessa playlist, scrivendo più orari separati da virgola.</p>
+  <h3>Cosa controlla GiuLi prima di mandarlo</h3>
+  <p>Che la scaletta ci sia, che i KDM del film coprano lo spettacolo (conta il momento in cui parte la clip criptata), che le clip siano
+    sul server della sala e che lo spettacolo non si sovrapponga ad altri. Se qualcosa non va lo dice, e puoi scegliere <kbd>Salva comunque</kbd>.
+    Gli spettacoli già passati non si programmano.</p>
+
+  <h2 id="spostare">Spostare, ripetere e scambiare</h2>
+  <div class="combo">
+    <div><div class="hd"><b>Spostare</b></div>
+      <p>Trascina il riquadro a un altro orario o in un'altra sala, poi <kbd>Salva e invia ai server</kbd>. Uno spettacolo già iniziato o che
+        parte entro 2 minuti non si sposta.</p></div>
+    <div><div class="hd"><b>Imposta orario</b></div>
+      <p>Per l'orario esatto: tasto destro sullo spettacolo (sul tablet tieni premuto il dito) › <kbd>Imposta orario…</kbd>. Scrivi l'ora o
+        usa un minuto prima / un minuto dopo. Un orario prima delle 04:00 vale per la notte dopo il giorno in vista. Poi Salva.</p></div>
+    <div><div class="hd"><b>Ripeti programmazione</b></div>
+      <p>Scegli le sale, poi i giorni sul calendario, e premi <kbd>Ripeti</kbd>: la programmazione del giorno in vista viene copiata in quei
+        giorni. Gli spettacoli già passati o che si sovrappongono a quelli già programmati vengono saltati ed elencati.</p></div>
+    <div><div class="hd"><b>Scambia sale</b></div>
+      <p>Scegli la sala DA e la sala A: gli spettacoli passano dall'una all'altra, per esempio quando un film va in una sala più grande.</p></div>
+  </div>
+
+  <h2 id="menu">Il menu di uno spettacolo</h2>
+  <p>Tasto destro sul riquadro, o dito tenuto premuto mezzo secondo sul tablet:</p>
+  <ul class="plain">
+    <li><b>Apri…</b>: il dettaglio, con la playlist come la proietta quella sala a quell'orario, compresi i Blocchi Dinamici;</li>
+    <li><b>Imposta orario…</b>: vedi sopra;</li>
+    <li><b>Risincronizza</b>: rimanda lo spettacolo al server se la playlist o i suoi Blocchi Dinamici sono cambiati;</li>
+    <li><b>Elimina…</b>: lo toglie da GiuLi e dal programma del server. Uno spettacolo in corso non si elimina.</li>
+  </ul>
+  <p>Un clic sul riquadro apre lo stesso dettaglio. Da lì, se l'invio non era riuscito, c'è <kbd>⇪ Riprova invio al server</kbd>.</p>
+  <div class="note"><b>Spettacoli programmati direttamente sul server</b>
+    <p>Compaiono anche quelli messi a mano sul server o da un altro programma. GiuLi li mostra ma non ne ha la playlist: non li reinvia e
+      non li cambia.</p></div>
+
+  <h2 id="solo-questo">Modifica solo questo spettacolo</h2>
+  <p>Serve quando un solo spettacolo deve essere diverso, per esempio un trailer in più per un'anteprima, senza toccare la scaletta usata da
+    tutti gli altri.</p>
+  <ol class="steps">
+    <li><div><b>Apri lo spettacolo e premi <kbd>Modifica solo questo spettacolo</kbd></b>
+      <p>Compare la sua playlist così come la proietta quella sala a quell'orario, con i Blocchi Dinamici già aperti nelle loro clip.</p></div></li>
+    <li><div><b>Cambia le clip e i comandi</b>
+      <p>Su ogni clip: ↑ ↓ per spostarla, ⇄ per cambiarla, + per aggiungerne una sotto, ⚙+ per aggiungerle un comando (scegli il punto,
+        dall'inizio o prima della fine, poi il comando), ✕ per toglierla con i suoi comandi. ✎ cambia un comando già messo. Dopo ogni modifica
+        resti sulla riga toccata, che lampeggia un attimo.</p></div></li>
+    <li><div><b>Premi <kbd>Salva per questo spettacolo</kbd></b>
+      <p>Lo spettacolo va al server con la sua playlist. Nel dettaglio comparirà "Playlist solo di questo spettacolo".</p></div></li>
+  </ol>
+  <p>Per tornare alla scaletta normale: apri lo spettacolo e premi <kbd>Torna alla playlist</kbd>.</p>
+
+  <h2 id="pulisci">Pulisci programmazione</h2>
+  <p>Il tasto con la scopa toglie in un colpo gli spettacoli di GiuLi di alcune sale in alcuni giorni, anche dal programma dei server. Prima di
+    eliminare GiuLi conta quanti sono. Di serie restano quelli già passati; con la spunta <b>Anche quelli già passati</b> se ne vanno anche
+    quelli, e spariscono anche dai rapporti di GiuLi.</p>
+
+  <h2 id="invio">L'invio ai server</h2>
+  <ul class="plain">
+    <li>Gli spettacoli vanno ai server in coda: uno alla volta per sala, sale diverse insieme. La coda si vede in Calendario › Risincronizza.</li>
+    <li>Se cambi una scaletta o un Blocco Dinamico, gli spettacoli futuri già inviati che la usano vengono rimandati da soli. Quelli che
+      partono entro 30 minuti restano come sono: si reinviano a mano.</li>
+    <li><kbd>Risincronizza giornata</kbd> rimanda ai server tutti gli spettacoli di GiuLi del giorno in vista che lo richiedono. Quelli
+      programmati direttamente sui server non si toccano.</li>
+    <li>Se l'invio non riesce, lo spettacolo resta in GiuLi con il ⚠ e il motivo; arriva anche un avviso.</li>
+  </ul>
+
+  <h2 id="domande">Domande frequenti</h2>
+  <div class="note"><b>Lo spettacolo è rosso con la chiave</b>
+    <p>Nella sala manca il KDM del film, o non copre l'orario: senza un KDM valido il film criptato non parte. Caricalo in Dati › Chiavi.</p></div>
+  <div class="note"><b>C'è il ⚠ "da reinviare"</b>
+    <p>La playlist è cambiata dopo l'invio. Si reinvia da solo; se parte entro 30 minuti, usa Risincronizza dal menu dello spettacolo.</p></div>
+  <div class="note"><b>Non riesco a spostare uno spettacolo</b>
+    <p>È già iniziato o parte entro 2 minuti, oppure hai un utente di sola lettura o lo schermo è bloccato col lucchetto.</p></div>
+  <div class="note"><b>Programmare tanti spettacoli dal file della cassa</b>
+    <p>Si fa dal Botteghino: vedi la guida <a href="../botteghino/">Botteghino e Risincronizza</a>.</p></div>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

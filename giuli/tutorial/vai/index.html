@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guida di GiuLi | Sigra Film</title>
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<style>body{margin:0;background:#0a0a0b;color:#c9c9cf;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;padding:40px 16px;text-align:center}a{color:#f9c200}</style>
+<script>
+/* Il "?" in alto a destra di GiuLi apre questa pagina con il nome della pagina di GiuLi (?p=schedule, ?p=setup-pc…): qui si sceglie la
+   guida. Una guida nuova si collega cambiando solo questa tabella, senza aggiornare GiuLi. Senza guida: la sezione giusta dell'indice. */
+var GUIDE = {
+  'dashboard': '../#cinema', 'comandi': '../#cinema', 'monitor': '../#cinema', 'panoramica': '../#cinema',
+  'pulizia': '../#cinema', 'intervalli': '../#cinema', 'rete': '../#cinema', 'avvisitutti': '../#diagnostica',
+  'contenuti': '../#dati', 'contenuti-ingest': '../#dati', 'kdm': '../#dati', 'pacchetti': '../#dati',
+  'playlists': '../scalette/', 'pacchettisala': '../blocchi-dinamici/',
+  'schedule': '../programmazione/', 'botteghino': '../#calendario', 'risincronizza': '../#calendario', 'automatismi': '../#calendario',
+  'rapporti': '../#diagnostica', 'rapporti-avvisi': '../#diagnostica', 'collegamenti': '../#diagnostica',
+  'log': '../#sicurezza', 'users': '../#sicurezza',
+  'generale': '../#primi-passi',
+  'setup': '../#sistema', 'setup-contenuti': '../#sistema', 'setup-pc': '../#sistema', 'sincronizzazione': '../#sistema', 'automatismi-cue': '../#sistema'
+};
+var p = (new URLSearchParams(location.search).get('p') || '').replace(/[^\w-]/g, '');
+location.replace(GUIDE[p] || '../');
+</script>
+</head>
+<body>
+  <p>Apro la guida… Se non si apre, vai ai <a href="../">tutorial di GiuLi</a>.</p>
+</body>
+</html>
