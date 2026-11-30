@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accendere e spegnere — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come accendere tutti i proiettori NEC con GiuLi, spegnere proiettori e server a fine serata sala per sala senza toccare le sale che proiettano o copiano, e riavviare un server.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/accensione/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#cinema">Cinema</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Cinema › Accensione e spegnimento</span>
+  <h1>Accendere e spegnere proiettori e server</h1>
+  <p class="lead">Con GiuLi accendi i proiettori all'apertura e spegni proiettori e server a fine serata, senza girare le cabine. GiuLi non spegne mai una sala che sta proiettando, è in pausa o sta copiando un film.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#dove">Dove sono i tasti</a></li>
+      <li><a href="#accendere">Accendere</a></li>
+      <li><a href="#spegnere">Spegnere a fine serata</a></li>
+      <li><a href="#singolo">Un solo proiettore o un solo server</a></li>
+      <li><a href="#domande">Domande frequenti</a></li>
+    </ol>
+  </nav>
+
+<h2 id="dove">Dove sono i tasti</h2>
+  <p>In alto a destra, accanto al cerchio COPIE, compaiono solo se il cinema ha proiettori NEC o server Doremi / IMS3000:</p>
+  <ul class="plain">
+    <li><kbd>ON</kbd> con l'icona del proiettore: accende tutti i proiettori NEC del cinema;</li>
+    <li><kbd>OFF</kbd> con l'icona del proiettore: spegne i proiettori NEC;</li>
+    <li><kbd>OFF</kbd> con l'icona del server: spegne i server Doremi / IMS3000.</li>
+  </ul>
+  <p>Se non li vuoi in alto, togli la spunta in Sistema › Generale › Barra in alto: restano in Diagnostica › Apparati. I tasti del singolo
+    proiettore o del singolo server sono nel Cruscotto, nel riquadro del dispositivo.</p>
+
+  <h2 id="accendere">Accendere</h2>
+  <p><kbd>ON</kbd> accende in un colpo tutti i proiettori NEC del cinema, senza chiedere conferma: accendere non fa danni. I server non si
+    accendono da GiuLi: per accenderli bisogna andare in sala.</p>
+
+  <h2 id="spegnere">Spegnere a fine serata</h2>
+  <ol class="steps">
+    <li><div><b>Premi <kbd>OFF</kbd> (proiettori o server)</b>
+      <p>Si apre la conferma con l'elenco. Accanto ai dispositivi che si sa già che resteranno accesi c'è il motivo: "resta acceso: proietta"
+        o "resta acceso: copia in corso".</p></div></li>
+    <li><div><b>Conferma con <kbd>Spegni tutti</kbd></b>
+      <p>GiuLi controlla sala per sala in quel momento, leggendo i server: le sale che proiettano, sono in pausa o stanno copiando restano
+        accese, le altre si spengono.</p></div></li>
+    <li><div><b>Leggi l'esito</b>
+      <p>Il messaggio dice quanti dispositivi sono stati spenti, quali sono rimasti accesi e perché, e quali non ci sono riusciti con il
+        motivo (per esempio server non raggiungibile).</p></div></li>
+  </ol>
+  <div class="note"><b>Cosa vuol dire "sta copiando"</b>
+    <p>Una copia di GiuLi da o verso quella sala, anche in coda o in pausa, oppure una copia in corso che il server stesso dice di fare,
+      anche avviata in sala da una chiavetta. Se il server non risponde alla domanda, GiuLi prova a spegnerlo lo stesso, purché lui stesso
+      non abbia copie verso quella sala.</p></div>
+  <div class="note"><b>Spegnere il proiettore lascia raffreddare</b>
+    <p>Lo spegnimento chiude la luce e fa partire il raffreddamento del proiettore: non togliere la corrente subito dopo.</p></div>
+
+  <h2 id="singolo">Un solo proiettore o un solo server</h2>
+  <p>Nel Cruscotto, nel riquadro del dispositivo della sala:</p>
+  <ul class="plain">
+    <li>proiettore NEC: <kbd>Accendi</kbd> e <kbd>Spegni</kbd>; Spegni non va se la sala proietta o è in pausa;</li>
+    <li>server Doremi / IMS3000: <kbd>Riavvia</kbd> e <kbd>Spegni</kbd>, con conferma. Spegni non va mai durante una proiezione; Riavvia
+      ferma la sala per qualche minuto.</li>
+  </ul>
+
+  <h2 id="domande">Domande frequenti</h2>
+  <div class="note"><b>Non vedo ON e OFF in alto</b>
+    <p>Il cinema non ha proiettori NEC o server Doremi / IMS3000, oppure le icone sono spente in Sistema › Generale › Barra in alto.</p></div>
+  <div class="note"><b>"Spenti 0 server su …"</b>
+    <p>Leggi il motivo accanto a ogni server. Se dice che non è raggiungibile, GiuLi non riesce a parlarci: controlla che il server sia
+      acceso e collegato alla rete del cinema.</p></div>
+  <div class="note"><b>Una sala è rimasta accesa</b>
+    <p>Stava proiettando, era in pausa o stava copiando: è voluto. Rifai OFF quando ha finito.</p></div>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
