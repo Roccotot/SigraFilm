@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scalette di GiuLi — Tutorial | Sigra Film</title>
+<meta name="description" content="Come creare, modificare e mandare in sala le scalette con GiuLi: contenuti, neri, comandi nel punto esatto, blocchi, trigger dell'IMS, clip mancanti, trasferimento e scalette già sui server delle sale.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/scalette/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=2">
+<style>
+/* solo per questa guida: indice interno, schema dell'editor, tasti */
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-top:22px}
+.toc b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.toc ol{margin:8px 0 0;padding-left:20px;columns:2 220px;column-gap:28px}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc a{color:var(--text2);text-decoration:none}
+.toc a:hover{color:var(--gold)}
+h2{scroll-margin-top:16px}
+h3{font-family:'Sora',sans-serif;font-size:16px;margin:24px 0 8px}
+p{margin:10px 0}
+kbd{font:inherit;font-size:13px;padding:1px 7px;border:1px solid var(--border);border-radius:6px;background:#111113;white-space:nowrap}
+.ed{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.ed{grid-template-columns:1fr}}
+.ed > div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px}
+.ed h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.tabs span{font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid var(--border);color:var(--text2)}
+.tabs span.on{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#0f0f11;margin-top:4px;font-size:13px;min-width:0}
+.row .sq{width:10px;height:10px;border-radius:3px;flex:none}
+.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.row.cue{margin-left:22px;background:transparent;border:1px dashed var(--border)}
+.row .w{color:var(--red)}
+.cap{font-size:12px;color:var(--muted);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--text2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Dati › Scalette e blocchi</span>
+  <h1>Scalette: crearle, modificarle e mandarle in sala</h1>
+  <p class="lead">La scaletta è quello che il server proietta, in ordine: pubblicità, trailer, neri, comandi per luci e volume, il film. In
+    GiuLi la prepari una volta, la usi negli spettacoli di tutte le sale e GiuLi la scrive sul server di ogni sala quando serve. Si possono
+    anche aprire e modificare le scalette che sono già sui server.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#elenco">L'elenco delle scalette</a></li>
+      <li><a href="#crea">Creare una scaletta</a></li>
+      <li><a href="#contenuti">Mettere i contenuti</a></li>
+      <li><a href="#comandi">Comandi nel punto giusto</a></li>
+      <li><a href="#blocchi">Blocchi, Blocchi Dinamici, intervallo</a></li>
+      <li><a href="#trigger">Trigger dell'IMS</a></li>
+      <li><a href="#mancanti">Le clip che mancano (⚠)</a></li>
+      <li><a href="#salva">Salvare e cambiare una scaletta</a></li>
+      <li><a href="#trasferisci">Mandarla in sala o sulla chiavetta</a></li>
+      <li><a href="#server">Le scalette dei server di sala</a></li>
+      <li><a href="#domande">Domande frequenti</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="elenco">L'elenco delle scalette</h2>
+  <p>Apri <b>Dati › Scalette</b>. In alto ci sono dei cerchi: <b>CUE</b> (i comandi rapidi letti dai server), <b>TMS</b> (le scalette di
+    GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di
+    GiuLi, con queste colonne:</p>
+  <ul class="plain">
+    <li><b>Titolo</b>: il nome della scaletta;</li>
+    <li><b>Film</b>: il film che contiene;</li>
+    <li><b>KDM</b>: per ogni sala se la chiave del film c'è ed è valida; "non serve" se il film non è criptato;</li>
+    <li><b>Programmazioni</b>: quanti spettacoli la usano;</li>
+    <li><b>Ultima modifica</b> e <b>Durata</b>. Il simbolo +📦 vuol dire che contiene Blocchi Dinamici e in alcune sale dura di più.</li>
+  </ul>
+  <p>Un clic sul nome della colonna ordina l'elenco; un altro clic lo ordina al contrario. La casella di ricerca trova le scalette per nome o
+    per film. Spuntando una o più scalette compaiono i tasti <kbd>⇪ Trasferisci…</kbd>, <kbd>⧉ Duplica</kbd> e <kbd>🗑 Elimina</kbd>.</p>
+  <div class="note"><b>Tornare all'elenco</b>
+    <p>Dentro una scaletta, <kbd>← Scalette</kbd> riporta all'elenco. Lo stesso succede ripremendo <b>Scalette</b> nel menu in alto. Se ci
+      sono modifiche non salvate, GiuLi chiede prima se vuoi uscire senza salvare.</p></div>
+
+  <h2 id="crea">Creare una scaletta</h2>
+  <ol class="steps">
+    <li><div><b>Premi <kbd>+ Nuova</kbd> e scrivi il nome</b>
+      <p>Per esempio "Trailer + Film standard". Nello stesso cinema due scalette non possono avere lo stesso nome (maiuscole e spazi non
+        contano): GiuLi te lo dice subito.</p></div></li>
+    <li><div><b>Si apre l'editor</b>
+      <p>A sinistra c'è da dove prendi le cose, a destra la scaletta. Sopra la scaletta ci sono il nome (si cambia scrivendoci), la durata
+        totale 🕓 e una riga per le note.</p></div></li>
+  </ol>
+  <div class="ed" aria-hidden="true">
+    <div><h4>Da dove prendi</h4>
+      <div class="tabs"><span class="on">Video</span><span>Comandi</span><span>Blocchi</span><span>Blocchi Dinamici</span></div>
+      <div class="row"><span class="sq" style="background:#6a3fa0"></span><span class="t">Nero</span><span class="d">00:05</span></div>
+      <div class="row"><span class="sq" style="background:#c2185b"></span><span class="t">PUBBLICITA_APERTURA</span><span class="d">01:00</span></div>
+      <div class="row"><span class="sq" style="background:#1f7ae0"></span><span class="t">TRAILER_A_TLR-1_F_IT</span><span class="d">02:10</span></div>
+      <div class="row"><span class="sq" style="background:#2e7d32"></span><span class="t">FILM_FTR_S_IT-XX</span><span class="d">1:42:56</span></div>
+    </div>
+    <div><h4>La scaletta</h4>
+      <div class="row"><span class="sq" style="background:#c2185b"></span><span class="t">PUBBLICITA_APERTURA</span><span class="d">00:01:00</span></div>
+      <div class="row"><span class="sq" style="background:#8a6d3b"></span><span class="t">📦 Trailer della settimana</span><span class="d">per sala</span></div>
+      <div class="row"><span class="sq" style="background:#6a3fa0"></span><span class="t">Nero</span><span class="d">00:00:05</span></div>
+      <div class="row"><span class="sq" style="background:#2e7d32"></span><span class="t">FILM_FTR_S_IT-XX</span><span class="d">01:42:56</span></div>
+      <div class="row cue"><span class="t">⚙ Luci 50% · prima della fine 00:08:00</span></div>
+      <div class="row"><span class="t" style="color:var(--muted)">Trascina qui per mettere in fondo · ☑ Aggiungi contenuti…</span></div>
+    </div>
+  </div>
+  <p class="cap">Schema dell'editor con dati di esempio.</p>
+
+  <h2 id="contenuti">Mettere i contenuti</h2>
+  <h3>La scheda Video</h3>
+  <p>Ci sono i DCP delle sale, del TMS e delle cartelle FTP del cinema, con il tipo e la durata. Quelli che sono solo nel TMS hanno la
+    scritta TMS; quelli solo in una cartella FTP, la scritta FTP. Per i film, dei pallini dicono in quali sale c'è già. In alto la ricerca e i
+    filtri per tipo (Film, Trailer, Pubblicità…): se ne possono accendere più di uno insieme.</p>
+  <p>In cima c'è il <b>Nero</b>: scrivi la durata (secondi o minuti:secondi, per esempio <kbd>00:05</kbd>) e premi <kbd>Aggiungi</kbd>,
+    oppure trascinalo dove vuoi.</p>
+  <h3>Tre modi per metterli nella scaletta</h3>
+  <ol class="steps">
+    <li><div><b>Trascina</b>
+      <p>Col mouse, oppure col dito sul tablet: tieni premuto un attimo e trascina nel punto giusto della scaletta.</p></div></li>
+    <li><div><b>Un clic</b>
+      <p>Mette il contenuto in fondo alla scaletta.</p></div></li>
+    <li><div><b>Più di uno insieme</b>
+      <p><kbd>Seleziona più contenuti</kbd> (in alto) o <kbd>☑ Aggiungi contenuti…</kbd> (in fondo alla scaletta): spunta i contenuti
+        nell'ordine che vuoi, con ricerca e filtri; vanno in fondo in quell'ordine. È il modo più comodo sul tablet.</p></div></li>
+  </ol>
+  <p>Per cambiare l'ordine trascina una riga della scaletta più su o più giù; per toglierla premi il cestino 🗑 della riga.</p>
+
+  <h2 id="comandi">Comandi nel punto giusto</h2>
+  <p>La scheda <b>Comandi</b> ha i comandi rapidi letti dai server di questo cinema (luci, volume, formato, serranda, tende…), divisi in
+    gruppi, con la ricerca. <kbd>↻</kbd> li rilegge dai server. Se un comando non c'è, <kbd>Cue avanzata…</kbd> permette di scriverne il
+    nome a mano o di scegliere volume, formato audio, mute o un comando di un dispositivo.</p>
+  <p>Il punto in cui il comando parte dipende da dove lo lasci:</p>
+  <div class="combo" style="display:grid;gap:10px">
+    <div class="note" style="margin:0"><b>Tra due righe, o in fondo</b>
+      <p>Parte in quel punto della scaletta.</p></div>
+    <div class="note" style="margin:0"><b>Sopra una clip</b>
+      <p>La clip si illumina tutta. Lasciandolo lì, GiuLi chiede il punto (ore : minuti : secondi) e se contarlo dall'inizio o prima della
+        fine della clip. Per esempio luci al 50% otto minuti prima della fine del film, cioè sui titoli di coda. Il comando va sotto la clip,
+        dopo i suoi altri comandi.</p></div>
+  </div>
+  <p>Per cambiare un comando già messo, aprilo dalla sua riga: in <b>Punto</b> scegli "Nel punto in cui è inserita", "Dall'inizio della clip
+    sopra" o "Prima della fine della clip sopra", e il tempo.</p>
+
+  <h2 id="blocchi">Blocchi, Blocchi Dinamici, intervallo</h2>
+  <div class="note"><b>Scheda Blocchi</b>
+    <p>Un Blocco, per esempio i trailer della settimana, mette nella scaletta tutte le sue clip e i suoi comandi in un colpo. Da lì in poi
+      sono righe normali della scaletta.</p></div>
+  <div class="note"><b>Scheda Blocchi Dinamici</b>
+    <p>Resta una riga sola e in ogni sala mette le clip giuste. Sotto la scaletta GiuLi scrive la durata sala per sala. Tutto spiegato nella
+      guida dei <a href="../blocchi-dinamici/">Blocchi Dinamici</a>.</p></div>
+  <div class="note"><b>Doremi Intermission (scheda Comandi)</b>
+    <p>L'intervallo a metà film: va trascinato sotto il film. A un punto del film il server proietta un'altra scaletta, poi riprende, anche
+      tornando indietro di qualche secondo. Solo per Doremi e IMS3000.</p></div>
+
+  <h2 id="trigger">Trigger dell'IMS</h2>
+  <p>Sotto il nome della scaletta c'è la riga <b>⚡ Trigger dell'IMS</b>. Lì scrivi: al segnale esterno …, il server esegue la macro ….
+    Valgono solo in questa scaletta. Quelli che devono valere in tutte le scalette si impostano una volta in Sistema › Cue e comandi e qui
+    compaiono con la scritta "da Automatismi: in tutte le playlist".</p>
+
+  <h2 id="mancanti">Le clip che mancano (⚠)</h2>
+  <p>Su ogni clip della scaletta GiuLi controlla dove c'è:</p>
+  <div class="legend"><span><i style="background:var(--red)"></i>⚠ rosso: non è nel TMS</span><span><i style="background:#f08c00"></i>⚠ arancione: è nel TMS, manca solo in qualche sala</span></div>
+  <p>Passandoci sopra leggi in quali sale manca. Toccando il ⚠ si apre un menu con la spiegazione e <kbd>Copia questa clip…</kbd>: scegli solo
+    da dove copiarla, e la copia parte. La segui con il cerchio COPIE in alto.</p>
+
+  <h2 id="salva">Salvare e cambiare una scaletta</h2>
+  <ul class="plain">
+    <li><kbd>Salva</kbd> (anche Invio nel nome o nelle note). Finché non salvi accanto ai tasti c'è la scritta "non salvata".</li>
+    <li><kbd>Salva con nome…</kbd> crea una scaletta nuova con questo contenuto; quella aperta resta com'era.</li>
+    <li><kbd>Elimina</kbd> toglie la scaletta da GiuLi.</li>
+  </ul>
+  <div class="note"><b>Se la scaletta è già in programma</b>
+    <p>Salvando, gli spettacoli futuri già mandati ai server con questa scaletta vengono rimandati alle sale da soli, uno alla volta per
+      sala. Li segui in Calendario › Risincronizza. Quelli che partono entro 30 minuti restano come sono: se serve, reinviali a mano dalla
+      Programmazione.</p></div>
+  <div class="note"><b>Una sola volta, solo per uno spettacolo</b>
+    <p>Se vuoi cambiare la scaletta di un solo orario senza toccare le altre, non modificarla qui: apri lo spettacolo in Programmazione e usa
+      "Modifica solo questo spettacolo".</p></div>
+
+  <h2 id="trasferisci">Mandarla in sala o sulla chiavetta</h2>
+  <p>Gli spettacoli programmati da GiuLi scrivono la scaletta sul server da soli. Se vuoi metterla su un server senza programmare niente, o
+    portarla via su una chiavetta:</p>
+  <ol class="steps">
+    <li><div><b>Premi <kbd>Trasferisci…</kbd></b>
+      <p>Dall'editor, o dall'elenco dopo aver spuntato una o più scalette.</p></div></li>
+    <li><div><b>Scegli le destinazioni</b>
+      <p>Una o più sale, e se è collegata una chiavetta USB anche quella. Sulla chiavetta va nella cartella PLAYLIST, nel formato dei server
+        Doremi e IMS3000.</p></div></li>
+    <li><div><b>Se vuoi, copia anche i contenuti</b>
+      <p>Con la spunta "Copia anche i DCP delle playlist che sono nel TMS" partono anche le copie delle clip che mancano.</p></div></li>
+  </ol>
+
+  <h2 id="server">Le scalette dei server di sala</h2>
+  <p>Tocca in alto il numero della sala: compare l'elenco delle scalette che sono sul suo server, con la colonna <b>Stato</b> (⚠ se al server
+    manca una clip della scaletta) e quanti spettacoli la usano nei prossimi 31 giorni.</p>
+  <ul class="plain">
+    <li>Spuntandole: <kbd>⧉ Copia in sala…</kbd> le crea sul server di altre sale; <kbd>⇩ Copia in GiuLi</kbd> ne fa scalette di GiuLi con
+      gli stessi contenuti; <kbd>🗑 Elimina dalla sala</kbd> le toglie da quel server.</li>
+    <li>Aprendone una vedi clip e comandi, anche i Doremi Intermission.</li>
+  </ul>
+  <h3>Modificare una scaletta del server</h3>
+  <ol class="steps">
+    <li><div><b>Aprila e premi <kbd>Modifica</kbd></b>
+      <p>Si apre nello stesso editor delle scalette di GiuLi, con tutte le schede.</p></div></li>
+    <li><div><b>Cambia quello che serve</b>
+      <p>Il ⚠ in questo caso guarda solo il server di quella sala.</p></div></li>
+    <li><div><b>Premi <kbd>⇪ Salva in sala</kbd></b>
+      <p>GiuLi crea sul server la scaletta modificata e poi toglie quella di prima. Si può solo se quella scaletta non è caricata né
+        programmata sul server. <kbd>Annulla modifica</kbd> o <kbd>← Scalette di …</kbd> lasciano il server com'era.</p></div></li>
+  </ol>
+
+  <h2 id="domande">Domande frequenti</h2>
+  <div class="note"><b>Nella scheda Comandi non c'è niente</b>
+    <p>GiuLi non ha ancora letto i comandi dai server: premi ↻ con i server accesi, oppure usa "Cue avanzata…" e scrivi il nome a mano, esatto
+      come sul server.</p></div>
+  <div class="note"><b>Nella scheda Video manca un DCP</b>
+    <p>GiuLi mostra i DCP letti dalle sale, dal TMS e dalle cartelle FTP. Apri Dati › Video con i server accesi per rileggerli.</p></div>
+  <div class="note"><b>La colonna KDM è rossa per una sala</b>
+    <p>In quella sala la chiave del film manca o è scaduta: senza un KDM valido il film criptato non parte. Caricala in Dati › Chiavi.</p></div>
+  <div class="note"><b>La durata cambia da sala a sala</b>
+    <p>È normale se la scaletta ha Blocchi Dinamici: sotto la scaletta c'è la durata di ogni sala, e in Programmazione ogni spettacolo ha la
+      sua.</p></div>
+  <div class="note"><b>"Salva in sala" non va</b>
+    <p>Quella scaletta è caricata o programmata sul server. Togli prima lo spettacolo o scarica la scaletta, oppure salvala come scaletta di
+      GiuLi e programma quella.</p></div>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
