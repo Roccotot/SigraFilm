@@ -1,0 +1,45 @@
+/* Tutorial di GiuLi (www.sigrafilm.it/giuli/tutorial/): stessi colori e caratteri della pagina di GiuLi, una colonna da leggere anche sul telefono */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:600 800;font-display:swap;src:url(../assets/sora-latin.woff2) format('woff2')}
+:root{--bg:#0a0a0b;--panel:#141416;--border:#26262a;--text:#f2f2f3;--text2:#c9c9cf;--muted:#8e8e97;--gold:#f9c200;--gold-dim:rgba(249,194,0,.12);--gold-line:rgba(249,194,0,.34);--red:#ef5b5f;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--gold)}
+.wrap{max-width:680px;margin:0 auto;padding-block:20px 48px}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.top a.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:'Sora',sans-serif;font-weight:700;font-size:18px}
+.top img{width:36px;height:36px}
+.top .crumbs{margin-left:auto;font-size:14px;color:var(--muted)}
+.top .crumbs a{color:var(--text2);text-decoration:none}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Sora',sans-serif;font-size:clamp(26px,6vw,36px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
+.lead{color:var(--text2);margin:0 0 8px}
+h2{font-family:'Sora',sans-serif;font-size:20px;margin:34px 0 12px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold-dim);color:var(--gold);font-weight:700;font-family:'Sora',sans-serif}
+.steps b{display:block}
+.steps p{margin:2px 0 0;color:var(--text2)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--border);font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle;color:var(--text2)}
+.pill.on{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.pill svg{width:15px;height:15px}
+.figs{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.fig{display:grid;gap:4px;justify-items:center;font-size:13px;color:var(--muted)}
+.fig svg{width:110px;height:110px;border-radius:12px;background:#0f0f11;border:1px solid var(--border)}
+.dot{fill:#6b6b73}.dot.on{fill:var(--gold)}
+.ln{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.bad .dot.on{fill:var(--red)}.bad .ln{stroke:var(--red)}
+.note{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:12px}
+.note p{margin:4px 0 0;color:var(--text2)}
+ul.plain{margin:8px 0 0;padding-left:20px;color:var(--text2)}
+ul.plain li{margin:4px 0}
+.list{display:grid;gap:12px;margin-top:20px}
+.card{display:block;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text);text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--gold-line)}
+.card b{font-family:'Sora',sans-serif;font-size:18px}
+.card p{margin:4px 0 0;color:var(--text2)}
+footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px}
+footer a{color:var(--text2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
