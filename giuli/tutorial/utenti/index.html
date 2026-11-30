@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utenti, ruoli e Log — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Gli utenti di GiuLi: i ruoli sola lettura, operatore e amministratore, come crearli e cambiare le password, e il Log con tutte le azioni fatte, da chi, quando e da dove.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/utenti/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#sicurezza">Sicurezza della postazione</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Sicurezza della postazione</span>
+  <h1>Utenti, ruoli e Log</h1>
+  <p class="lead">Ognuno entra in GiuLi con il suo nome. Il <b>ruolo</b> decide cosa può fare; il <b>Log</b> scrive da solo ogni azione, così si sa sempre chi ha fatto cosa.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#ruoli">I tre ruoli</a></li>
+      <li><a href="#utenti">Creare e modificare gli utenti</a></li>
+      <li><a href="#log">Il Log: chi ha fatto cosa</a></li>
+      <li><a href="#sicurezza">Altre protezioni</a></li>
+    </ol>
+  </nav>
+
+<h2 id="ruoli">I tre ruoli</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Ruolo</th><th>Può</th><th>Per chi</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sola lettura</b></td><td>vedere tutte le pagine; in Crediti spuntare le sale pulite e scrivere gli spettatori. Nessun comando.</td><td class="why">maschere, bar, cassa, direzione</td></tr>
+      <tr><td><b>Operatore</b></td><td>comandare le sale, preparare scalette e blocchi, programmare, copiare DCP, caricare KDM.</td><td class="why">chi lavora in cabina</td></tr>
+      <tr><td><b>Amministratore</b></td><td>tutto, compreso Sistema: impianto, utenti, impostazioni, aggiornamenti, licenza.</td><td class="why">il responsabile tecnico</td></tr>
+    </tbody>
+  </table></div>
+  <p>Le pagine riservate all'amministratore, come Utenti e Impianto, agli altri non compaiono nel menu.</p>
+
+  <h2 id="utenti">Creare e modificare gli utenti</h2>
+  <p>In <b>Sistema › Utenti</b> (solo amministratore):</p>
+  <ul class="plain">
+    <li>aggiungi un utente con nome, ruolo e una password temporanea, che l'utente cambierà;</li>
+    <li>aprendo un utente cambi il ruolo o imposti una nuova password (lasciala vuota per non cambiarla);</li>
+    <li>togliendo un utente o cambiandogli la password, i suoi dispositivi collegati escono.</li>
+  </ul>
+  <p>Ognuno cambia la propria password con <b>Cambia password</b>, in basso a destra: servono la password attuale e la nuova due volte.</p>
+  <div class="note"><b>Un utente per persona</b>
+    <p>Meglio non condividere lo stesso utente: il Log scrive il nome, e le impostazioni personali (lingua, colori, sequenza del lucchetto)
+      seguono l'utente.</p></div>
+
+  <h2 id="log">Il Log: chi ha fatto cosa</h2>
+  <p>In <b>Diagnostica › Log</b> ci sono le azioni fatte con GiuLi, giorno per giorno: comandi alle sale, scalette, spettacoli, copie, KDM,
+    impostazioni, accessi. Per ognuna: chi, quando, da quale indirizzo, su quale sala, e se è riuscita o no (con il motivo).</p>
+  <ul class="plain">
+    <li>filtro per utente e <b>Solo non riuscite</b> per trovare subito i problemi;</li>
+    <li>si registrano anche gli accessi con password sbagliata e il blocco e lo sblocco del lucchetto;</li>
+    <li>le azioni si tengono per un anno.</li>
+  </ul>
+
+  <h2 id="sicurezza">Altre protezioni</h2>
+  <ul class="plain">
+    <li><b>Il lucchetto</b> accanto al logo mette GiuLi in sola lettura quando ti allontani: vedi <a href="../lucchetto/">Il lucchetto</a>.</li>
+    <li><b>Troppi tentativi</b>: dopo 5 password sbagliate di fila dallo stesso indirizzo bisogna aspettare un minuto.</li>
+    <li><b>Le conferme</b>: i comandi che possono disturbare una proiezione chiedono sempre conferma, e lo spegnimento non avviene mai su una
+      sala che proietta.</li>
+  </ul>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
