@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blocchi e Doremi Intermission — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come usare i Blocchi di GiuLi per mettere in un colpo i trailer della settimana nelle scalette, e il Doremi Intermission per l&#x27;intervallo a metà film con la sua scaletta e il riavvolgimento.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/blocchi/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Dati › Scalette e blocchi</span>
+  <h1>Blocchi e Doremi Intermission</h1>
+  <p class="lead">Due aiuti per preparare le scalette: il <b>Blocco</b> mette in un colpo un gruppo di clip, per esempio i trailer della settimana; il <b>Doremi Intermission</b> ferma il film a un punto, proietta l'intervallo e poi riprende.</p>
+
+
+<h2 id="blocchi">Blocchi</h2>
+  <p>Un Blocco è un gruppo di clip e comandi che metti spesso insieme. Si preparano in <b>Dati › Blocchi</b>.</p>
+  <ol class="steps">
+    <li><div><b>Premi <kbd>+ Nuova</kbd> e dai un nome</b>
+      <p>Per esempio "Trailer della settimana".</p></div></li>
+    <li><div><b>Riempilo</b>
+      <p>Come una scaletta: dalla scheda Video (con il Nero in cima) e dalla scheda Comandi, trascinando o con un clic. Salva.</p></div></li>
+    <li><div><b>Usalo in una scaletta</b>
+      <p>Nell'editor della scaletta, scheda <b>Blocchi</b>: trascinalo nel punto giusto, o un clic per metterlo in fondo.</p></div></li>
+  </ol>
+  <div class="note"><b>Il Blocco si copia nella scaletta</b>
+    <p>Messo in una scaletta, il Blocco diventa le sue clip: da lì in poi sono righe normali, che puoi spostare o togliere. Se poi cambi il
+      Blocco, le scalette in cui l'avevi già messo restano come sono. Se vuoi che una modifica arrivi da sola in tutte le scalette, usa un
+      <a href="../blocchi-dinamici/">Blocco Dinamico</a>.</p></div>
+  <p>Nell'elenco dei Blocchi, spuntandoli, ci sono <kbd>⧉ Duplica</kbd> ed <kbd>🗑 Elimina</kbd>. Un Blocco si può anche mettere dentro un
+    Blocco Dinamico (scheda Blocchi del suo editor).</p>
+
+  <h2 id="intermission">Doremi Intermission: l'intervallo a metà film</h2>
+  <p>Con il Doremi Intermission il server proietta il film fino a un punto, poi un'altra scaletta (l'intervallo: pubblicità, luci, musica), poi
+    riprende il film, anche tornando indietro di qualche secondo. Funziona sui server Doremi e IMS3000.</p>
+  <h3>Mettere l'intervallo</h3>
+  <ol class="steps">
+    <li><div><b>Prepara la scaletta dell'intervallo</b>
+      <p>Una scaletta normale, per esempio "Intervallo pubblicità", con le clip e i comandi da proiettare durante la pausa.</p></div></li>
+    <li><div><b>Apri la scaletta del film, scheda Comandi</b>
+      <p>In cima c'è <b>⏸ Doremi Intermission</b> (playlist dentro la playlist).</p></div></li>
+    <li><div><b>Trascinalo sopra il film</b>
+      <p>La clip del film si illumina tutta: lasciandolo lì, l'intervallo si aggancia a quel film. Deve stare sotto il film, non sotto un nero
+        o un trailer.</p></div></li>
+    <li><div><b>Scegli scaletta, punto e ritorno</b>
+      <p><b>Show da inserire</b>: la scaletta dell'intervallo. <b>Punto nella clip (dall'inizio)</b>: ore, minuti e secondi in cui fermare il
+        film. <b>Torna indietro di</b>: quanti secondi riproiettare alla ripresa, per non perdere niente. Il ritorno non può superare il punto.</p></div></li>
+  </ol>
+  <h3>Cosa succede in sala</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Momento</th><th>Il server proietta</th></tr></thead>
+    <tbody>
+      <tr><td>prima del punto</td><td>la prima parte del film</td></tr>
+      <tr><td>al punto</td><td>la scaletta dell'intervallo, dall'inizio alla fine</td></tr>
+      <tr><td>dopo l'intervallo</td><td>il film dal punto, meno i secondi del ritorno, fino alla fine</td></tr>
+    </tbody>
+  </table></div>
+  <p>I comandi del film (luci sui titoli di coda e simili) restano nel punto giusto, prima o dopo l'intervallo. La durata dello spettacolo
+    comprende l'intervallo.</p>
+  <h3>Dove si vede</h3>
+  <ul class="plain">
+    <li>In <b>Programmazione</b> e nel <b>Cruscotto</b>: il segnaposto INT con orario e conto alla rovescia.</li>
+    <li>In <b>Cinema › Intervalli</b>: gli orari degli intervalli per il bar, con l'avviso 5 minuti prima.</li>
+    <li>Nelle <b>scalette dei server</b>: GiuLi legge anche i Doremi Intermission messi da altri programmi.</li>
+  </ul>
+  <div class="note"><b>Se vieni da un altro TMS</b>
+    <p>Importando dal TMS di prima, l'intervallo dei film diventa il Doremi Intermission della scaletta, con la sua scaletta dell'intervallo.</p></div>
+  <div class="note"><b>Stop durante il film</b>
+    <p>Lo Stop riporta all'inizio della scaletta, come sempre, anche se il film è diviso dall'intervallo.</p></div>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
