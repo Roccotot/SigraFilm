@@ -100,3 +100,8 @@ kbd{font:inherit;font-size:13px;padding:1px 7px;border:1px solid var(--border);b
 .s.on{background:var(--gold);color:#1a1200}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border);color:var(--text2);white-space:nowrap}
 .dot-l{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+/* bandierina per l'altra lingua, in alto a destra */
+.top .crumbs{display:flex;align-items:center;gap:10px}
+.top .lang{display:inline-flex;margin-left:6px;border-radius:3px;overflow:hidden;opacity:.85}
+.top .lang:hover{opacity:1}
+.top .lang img{display:block;width:22px;height:16px}

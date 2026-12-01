@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KDMs — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to manage KDMs with GiuLi: seeing validity screen by screen, uploading KDMs to all screens in one go, receiving them by email and copying them from a USB drive.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/kdm/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/kdm/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/kdm/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#dati">Data</a> <a class="lang" href="../../kdm/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Data › KDM</span>
+  <h1>KDMs: validity and upload to the servers</h1>
+  <p class="lead">An encrypted film starts only if the screen server has its KDM, valid at that moment. In <b>Data › KDM</b> you see the keys of each screen and upload them to all screens in one gesture; if you want, GiuLi takes them from the email by itself.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#vedere">Seeing a screen's KDMs</a></li>
+      <li><a href="#caricare">Uploading KDMs</a></li>
+      <li><a href="#email">KDMs arriving by email</a></li>
+      <li><a href="#chiavetta">KDMs from a USB drive</a></li>
+      <li><a href="#domande">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+<h2 id="vedere">Seeing a screen's KDMs</h2>
+  <p>In Data › KDM choose the screen: GiuLi reads from the server the active or future KDMs, with title and expiry ("Valid until…"). Those
+    expiring within 2 days are marked. KDMs are also visible in other pages:</p>
+  <ul class="plain">
+    <li><b>Shows</b>: the KDM column tells you screen by screen whether the film key is there and valid;</li>
+    <li><b>Scheduling</b>: a show without a valid KDM is red with a key;</li>
+    <li><b>Clips</b>: the KDM validity next to each DCP.</li>
+  </ul>
+  <div class="note"><b>What counts is the moment the film starts</b>
+    <p>GiuLi checks the KDM at the moment the encrypted clip starts (show start plus its position in the playlist), not at the start of the show:
+      a KDM valid from 21:00 is fine for a 20:45 show with 20 minutes of trailers.</p></div>
+
+  <h2 id="caricare">Uploading KDMs</h2>
+  <ol class="steps">
+    <li><div><b>Press <kbd>⬆ Upload KDM</kbd></b>
+      <p>Or drag the files onto the page. XML files and ZIP archives with several KDMs inside are fine.</p></div></li>
+    <li><div><b>GiuLi sends them to all the cinema's screens</b>
+      <p>You do not need to know which screen each key is for: every server accepts only the KDMs addressed to it.</p></div></li>
+    <li><div><b>Read the outcome</b>
+      <p>For each KDM and each screen a symbol: ✓ loaded, ✕ rejected. Rejections are normal for the screens the KDM does not belong to. Hover a
+        symbol for the details.</p></div></li>
+  </ol>
+  <p>In a ZIP, a damaged, encrypted or unreadable file is skipped and reported; the others are loaded anyway.</p>
+
+  <h2 id="email">KDMs arriving by email</h2>
+  <p>In System › Automations you set a mailbox, preferably one dedicated to KDMs. Every 10 minutes GiuLi looks at it, takes the attached KDMs
+    (XML or ZIP) and loads them onto the screen servers, like a manual upload.</p>
+  <ul class="plain">
+    <li>The mailbox is opened read-only: no message is marked, moved or deleted.</li>
+    <li>If the screen server is off, for example with the projector in Eco, the KDM waits and GiuLi tries again.</li>
+    <li>KDMs for other cinemas are recognised and left alone.</li>
+    <li>With Gmail an "app password" is needed.</li>
+  </ul>
+
+  <h2 id="chiavetta">KDMs from a USB drive</h2>
+  <p>Connect the drive to the PC: in Data › Clips, in the drive circle, the KDMs appear too. They are copied to the TMS and from there sent to the
+    screens.</p>
+
+  <h2 id="domande">Frequently asked questions</h2>
+  <div class="note"><b>The KDM is loaded but the show is still red</b>
+    <p>Press Refresh in Scheduling: GiuLi reads the KDMs from the servers again. If it stays red, the KDM does not cover the show time.</p></div>
+  <div class="note"><b>Every screen says ✕</b>
+    <p>The KDM is not for this cinema or these servers (check the recipient with the distributor), or it has already expired.</p></div>
+  <div class="note"><b>"Server not reachable"</b>
+    <p>The screen server is off or does not answer: upload the KDM again when it is on, or leave it to the email, which retries by itself.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

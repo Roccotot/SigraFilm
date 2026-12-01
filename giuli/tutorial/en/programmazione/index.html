@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scheduling — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to schedule shows with GiuLi: the screens timeline, dragging playlists by finger too, moving, repeating and swapping, Edit this show only, Clear schedule, skipping a show, CSV import and sending to the servers.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/programmazione/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/programmazione/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/programmazione/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#calendario">Calendar</a> <a class="lang" href="../../programmazione/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Calendar › Scheduling</span>
+  <h1>Scheduling: shows on the screens timeline</h1>
+  <p class="lead">In <b>Calendar › Scheduling</b> every screen is a row and every show a box at its time. What you put here, GiuLi writes into the schedule of the screen server: it is the server that starts the show, even if the GiuLi PC is switched off.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#leggere">Reading the timeline</a></li>
+      <li><a href="#programmare">Scheduling a show</a></li>
+      <li><a href="#spostare">Moving, repeating and swapping</a></li>
+      <li><a href="#menu">The menu of a show</a></li>
+      <li><a href="#solo-questo">Edit this show only</a></li>
+      <li><a href="#pulisci">Clear schedule</a></li>
+      <li><a href="#csv">Importing shows from a file</a></li>
+      <li><a href="#invio">Sending to the servers</a></li>
+      <li><a href="#domande">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+<h2 id="leggere">Reading the timeline</h2>
+  <p>At the top you choose the day: the ◀ ▶ arrows go to the previous and next day, <kbd>Today</kbd> goes back to today. The date box also
+    shows the day of the week. With <kbd>−</kbd> and <kbd>+</kbd> you change the zoom; with a mouse also with Ctrl + wheel over the timeline.
+    The cinema day goes past midnight: late-night shows belong to the day they started.</p>
+  <ul class="plain">
+    <li><b>The yellow line</b> is the time of the GiuLi PC; <b>the blue one</b> the time of each screen server. If they are far apart, the
+      server clock is wrong.</li>
+    <li><b>The box colour</b>: green if the KDMs are there; red with a key if one is missing; a ⚠ if a clip is missing on the server.</li>
+    <li><b>The symbols</b> (hover for the explanation): ⇪ sent to the server; ⚠ to be resent, because the playlist changed after sending, or
+      sending failed.</li>
+    <li><b>Inside each box</b> the lines for the feature start, the intermission and the end credits.</li>
+    <li><b>Dashed border</b>: change not saved yet.</li>
+  </ul>
+  <p>At the top there are also two ticks. <kbd>🎬 Feature start</kbd> writes under the time of each show also the time the feature starts;
+    without it, the screen rows are lower. <kbd>☰ Show list</kbd> shows the list of the day's shows under the timeline.</p>
+  <p><kbd>Refresh</kbd> reads schedule, playlists, KDMs and content from the servers again straight away.</p>
+
+  <h2 id="programmare">Scheduling a show</h2>
+  <h3>By dragging a playlist</h3>
+  <ol class="steps">
+    <li><div><b>Open the playlists to drag</b>
+      <p>With <kbd>☰ Playlist</kbd>: the list of GiuLi playlists appears on the right, with a search box.</p></div></li>
+    <li><div><b>Drag it onto the screen, at the right time</b>
+      <p>While you drag, a large box next to your finger or mouse shows the start time, the feature time and the screen. By default it moves in
+        5-minute steps; you can switch to the exact minute in System › General.</p></div></li>
+    <li><div><b>Press <kbd>Save and send to the servers</kbd></b>
+      <p>The new show stays dashed until you save. <kbd>Discard the changes</kbd> removes everything you have not saved yet.</p></div></li>
+  </ol>
+  <div class="note"><b>By finger on a tablet</b>
+    <p>Finger moving straight up or down: the playlist list scrolls. Finger still for a moment on the playlist: it hooks and lights up, then
+      you drag it wherever you want.</p></div>
+  <h3>With a click on an empty spot</h3>
+  <p>A click on an empty spot of a screen row opens <b>New show</b>: choose the playlist, the start time and, if you want, a title (for
+    example the film title). The show goes straight to the schedule of the screen server. From there you can also create a series of shows
+    with the same playlist, writing several times separated by commas.</p>
+  <h3>What GiuLi checks before sending it</h3>
+  <p>That the playlist exists, that the film KDMs cover the show (what counts is the moment the encrypted clip starts), that the clips are on
+    the screen server and that the show does not overlap others. If something is wrong it says so, and you can choose <kbd>Save anyway</kbd>.
+    Past shows cannot be scheduled.</p>
+
+  <h2 id="spostare">Moving, repeating and swapping</h2>
+  <div class="combo">
+    <div><div class="hd"><b>Moving</b></div>
+      <p>Drag the box to another time or another screen, then <kbd>Save and send to the servers</kbd>. A show that has already started or starts
+        within 2 minutes cannot be moved.</p></div>
+    <div><div class="hd"><b>Set time</b></div>
+      <p>For the exact time: right click on the show (on a tablet keep your finger pressed) › <kbd>Set time…</kbd>. Type the time or use one
+        minute earlier / one minute later. A time before 04:00 belongs to the night after the day shown. Then Save.</p></div>
+    <div><div class="hd"><b>Repeat scheduling</b></div>
+      <p>Choose the screens, then the days on the calendar, and press <kbd>Repeat</kbd>: the schedule of the day shown is copied to those days.
+        Past shows and shows overlapping those already scheduled are skipped and listed.</p></div>
+    <div><div class="hd"><b>Swap screens</b></div>
+      <p>Choose the FROM screen and the TO screen: the shows move from one to the other, for example when a film goes to a bigger screen.</p></div>
+  </div>
+
+  <h2 id="menu">The menu of a show</h2>
+  <p>Right click on the box, or finger held for half a second on a tablet:</p>
+  <ul class="plain">
+    <li><b>Open…</b>: the details, with the playlist as that screen plays it at that time, dynamic blocks included;</li>
+    <li><b>Set time…</b>: see above;</li>
+    <li><b>Resync</b>: sends the show to the server again if the playlist or its dynamic blocks have changed;</li>
+    <li><b>Delete…</b>: removes it from GiuLi and from the server schedule. A show in progress cannot be deleted.</li>
+  </ul>
+  <p>A click on the box opens the same details. From there, if sending failed, there is <kbd>⇪ Retry sending to the server</kbd>, and there is
+    <kbd>Skip</kbd>: the show stays in GiuLi marked as skipped, it is removed from the server schedule, and the screen's Start and End of day
+    are recalculated. Useful for example when a show does not take place but you want to keep a record of it.</p>
+  <div class="note"><b>Shows scheduled directly on the server</b>
+    <p>Those put on the server by hand or by another program appear too. GiuLi shows them but does not have their playlist: it does not resend
+      or change them.</p></div>
+
+  <h2 id="solo-questo">Edit this show only</h2>
+  <p>Useful when a single show must be different, for example an extra trailer for a preview, without touching the playlist used by all the
+    other shows.</p>
+  <ol class="steps">
+    <li><div><b>Open the show and press <kbd>Edit this show only</kbd></b>
+      <p>Its playlist appears as that screen plays it at that time, with the dynamic blocks already opened into their clips.</p></div></li>
+    <li><div><b>Change clips and commands</b>
+      <p>On each clip: ↑ ↓ to move it, ⇄ to change it, + to add one below, ⚙+ to add a command to it (choose the point, from the start or
+        before the end, then the command), ✕ to remove it with its commands. ✎ changes a command already placed. After each change you stay on
+        the row you touched, which flashes for a moment.</p></div></li>
+    <li><div><b>Press <kbd>Save for this show</kbd></b>
+      <p>The show goes to the server with its own playlist. Its details will show "Playlist of this show only".</p></div></li>
+  </ol>
+  <p>To go back to the normal playlist: open the show and press <kbd>Back to the playlist</kbd>.</p>
+
+  <h2 id="pulisci">Clear schedule</h2>
+  <p>The broom button removes in one go the GiuLi shows of some screens on some days, from the server schedules too. Before deleting, GiuLi
+    counts how many there are. By default past shows stay; with the tick <b>Also past ones</b> those go too, and they also disappear from the
+    GiuLi reports.</p>
+
+  <h2 id="csv">Importing shows from a file</h2>
+  <p>If the shows come from a spreadsheet and not from the Box office, <kbd>Import shows (CSV)</kbd> loads them in one go. The file has five
+    columns, separated by semicolons or commas, and the first row names them like this: <kbd>cinema;screen;start;playlist;title</kbd>. For
+    example <kbd>Example Cinema;Screen 1;2026-12-05 20:30;Trailers + Standard film;Film title</kbd>. The start is written YYYY-MM-DD HH:MM; the
+    title can be left empty. Screen and playlist must already exist in GiuLi with the same name. Wrong rows are listed; the others become
+    shows and go to the servers.</p>
+  <p>For the box office week the <a href="../botteghino/">Box office</a> is easier.</p>
+
+  <h2 id="invio">Sending to the servers</h2>
+  <ul class="plain">
+    <li>Shows go to the servers in a queue: one at a time per screen, different screens together. The queue is visible in Calendar › Resync.</li>
+    <li>If you change a playlist or a dynamic block, the future shows already sent that use it are resent by themselves. Those starting within
+      30 minutes stay as they are: resend them by hand.</li>
+    <li><kbd>Resync the day</kbd> sends again all the GiuLi shows of the day shown that need it. Those scheduled directly on the servers are
+      not touched.</li>
+    <li>If sending fails, the show stays in GiuLi with the ⚠ and the reason; an alert arrives too.</li>
+  </ul>
+
+  <h2 id="domande">Frequently asked questions</h2>
+  <div class="note"><b>The show is red with a key</b>
+    <p>The film KDM is missing in that screen, or it does not cover the time: without a valid KDM the encrypted film does not start. Load it in
+      Data › KDM.</p></div>
+  <div class="note"><b>There is the ⚠ "to be resent"</b>
+    <p>The playlist changed after sending. It is resent by itself; if it starts within 30 minutes, use Resync from the show menu.</p></div>
+  <div class="note"><b>I cannot move a show</b>
+    <p>It has already started or starts within 2 minutes, or you have a read-only user, or the screen is locked with the padlock.</p></div>
+  <div class="note"><b>Scheduling many shows from the box office file</b>
+    <p>That is done from the Box office: see the guide <a href="../botteghino/">Box office and Resync</a>.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shows (playlists) — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to create, edit and send playlists to the screens with GiuLi: content, blacks, commands at the exact point, blocks, IMS triggers, missing clips, transfer and playlists already on the screen servers.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/scalette/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/scalette/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/scalette/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#dati">Data</a> <a class="lang" href="../../scalette/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Data › Playlists and blocks</span>
+  <h1>Playlists: creating them, editing them and sending them to the screens</h1>
+  <p class="lead">The playlist is what the server plays, in order: adverts, trailers, blacks, commands for lights and volume, the film. In GiuLi (<b>Data › Shows</b>) you prepare it once, use it in the shows of all screens, and GiuLi writes it on each screen server when needed. Playlists already on the servers can be opened and edited too.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#elenco">The playlist list</a></li>
+      <li><a href="#crea">Creating a playlist</a></li>
+      <li><a href="#contenuti">Adding content</a></li>
+      <li><a href="#comandi">Commands at the right point</a></li>
+      <li><a href="#blocchi">Blocks, dynamic blocks, intermission</a></li>
+      <li><a href="#trigger">IMS triggers</a></li>
+      <li><a href="#mancanti">Missing clips (⚠)</a></li>
+      <li><a href="#salva">Saving and changing a playlist</a></li>
+      <li><a href="#trasferisci">Sending it to a screen or a USB drive</a></li>
+      <li><a href="#server">Playlists on the screen servers</a></li>
+      <li><a href="#domande">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+<style>
+/* solo per questa guida: indice interno, schema dell'editor, tasti */
+.ed{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.ed{grid-template-columns:1fr}}
+.ed > div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px}
+.ed h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.tabs span{font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid var(--border);color:var(--text2)}
+.tabs span.on{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#0f0f11;margin-top:4px;font-size:13px;min-width:0}
+.row .sq{width:10px;height:10px;border-radius:3px;flex:none}
+.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.row.cue{margin-left:22px;background:transparent;border:1px dashed var(--border)}
+.row .w{color:var(--red)}
+.cap{font-size:12px;color:var(--muted);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--text2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+</style>
+  <h2 id="elenco">The playlist list</h2>
+  <p>Open <b>Data › Shows</b>. At the top there are circles: <b>CUE</b> (the quick commands read from the servers), <b>TMS</b> (the GiuLi
+    playlists) and one circle per screen (the playlists on that screen's server). Below, with TMS chosen, the list of GiuLi playlists, with these
+    columns:</p>
+  <ul class="plain">
+    <li><b>Title</b>: the playlist name;</li>
+    <li><b>Film</b>: the film it contains;</li>
+    <li><b>KDM</b>: for each screen whether the film key is there and valid; "not needed" if the film is not encrypted;</li>
+    <li><b>Schedules</b>: how many shows use it;</li>
+    <li><b>Last modified</b> and <b>Duration</b>. The +📦 symbol means it contains dynamic blocks and lasts longer in some screens.</li>
+  </ul>
+  <p>A click on the column name sorts the list; another click sorts it the other way round. The search box finds playlists by name or by film.
+    Ticking one or more playlists, the buttons <kbd>⇪ Transfer…</kbd>, <kbd>⧉ Duplicate</kbd> and <kbd>🗑 Delete</kbd> appear.</p>
+  <div class="note"><b>Back to the list</b>
+    <p>Inside a playlist, <kbd>← Shows</kbd> takes you back to the list. The same happens pressing <b>Shows</b> again in the top menu. If there are
+      unsaved changes, GiuLi first asks whether you want to leave without saving.</p></div>
+
+  <h2 id="crea">Creating a playlist</h2>
+  <ol class="steps">
+    <li><div><b>Press <kbd>+ New</kbd> and write the name</b>
+      <p>For example "Trailers + Standard film". In the same cinema two playlists cannot have the same name (capitals and spaces do not count):
+        GiuLi tells you straight away.</p></div></li>
+    <li><div><b>The editor opens</b>
+      <p>On the left is where you take things from, on the right the playlist. Above the playlist there are the name (changed by typing in it), the
+        total duration 🕓 and a line for notes.</p></div></li>
+  </ol>
+  <div class="ed" aria-hidden="true">
+    <div><h4>Where you take from</h4>
+      <div class="tabs"><span class="on">Clips</span><span>Commands</span><span>Blocks</span><span>Dynamic blocks</span></div>
+      <div class="row"><span class="sq" style="background:#6a3fa0"></span><span class="t">Black</span><span class="d">00:05</span></div>
+      <div class="row"><span class="sq" style="background:#c2185b"></span><span class="t">OPENING_ADVERT</span><span class="d">01:00</span></div>
+      <div class="row"><span class="sq" style="background:#1f7ae0"></span><span class="t">TRAILER_A_TLR-1_F_EN</span><span class="d">02:10</span></div>
+      <div class="row"><span class="sq" style="background:#2e7d32"></span><span class="t">FILM_FTR_S_EN-XX</span><span class="d">1:42:56</span></div>
+    </div>
+    <div><h4>The playlist</h4>
+      <div class="row"><span class="sq" style="background:#c2185b"></span><span class="t">OPENING_ADVERT</span><span class="d">00:01:00</span></div>
+      <div class="row"><span class="sq" style="background:#8a6d3b"></span><span class="t">📦 Trailers of the week</span><span class="d">per screen</span></div>
+      <div class="row"><span class="sq" style="background:#6a3fa0"></span><span class="t">Black</span><span class="d">00:00:05</span></div>
+      <div class="row"><span class="sq" style="background:#2e7d32"></span><span class="t">FILM_FTR_S_EN-XX</span><span class="d">01:42:56</span></div>
+      <div class="row cue"><span class="t">⚙ Lights 50% · before the end 00:08:00</span></div>
+      <div class="row"><span class="t" style="color:var(--muted)">Drag here to put at the end · ☑ Add content…</span></div>
+    </div>
+  </div>
+  <p class="cap">Diagram of the editor with example data.</p>
+
+  <h2 id="contenuti">Adding content</h2>
+  <h3>The Clips tab</h3>
+  <p>It has the DCPs of the screens, the TMS and the cinema's FTP folders, with type and length. Those only in the TMS are marked TMS; those only in
+    an FTP folder, FTP. For films, dots tell you which screens already have it. At the top the search and the type filters (Feature, Trailer,
+    Advert…): you can switch on more than one at once.</p>
+  <p>At the top there is the <b>Black</b>: write the length (seconds or minutes:seconds, for example <kbd>00:05</kbd>) and press <kbd>Add</kbd>,
+    or drag it wherever you want.</p>
+  <h3>Three ways to put them in the playlist</h3>
+  <ol class="steps">
+    <li><div><b>Drag</b>
+      <p>With the mouse, or with your finger on a tablet: keep it pressed for a moment and drag to the right point of the playlist.</p></div></li>
+    <li><div><b>One click</b>
+      <p>Puts the content at the end of the playlist.</p></div></li>
+    <li><div><b>Several at once</b>
+      <p><kbd>Select several contents</kbd> (at the top) or <kbd>☑ Add content…</kbd> (at the bottom of the playlist): tick the content in the order
+        you want, with search and filters; it goes to the end in that order. It is the most convenient way on a tablet.</p></div></li>
+  </ol>
+  <p>To change the order drag a playlist row up or down; to remove it press the row's bin 🗑.</p>
+
+  <h2 id="comandi">Commands at the right point</h2>
+  <p>The <b>Commands</b> tab has the quick commands read from this cinema's servers (lights, volume, format, douser, curtains…), split into groups,
+    with search. <kbd>↻</kbd> reads them from the servers again. If a command is missing, <kbd>Advanced cue…</kbd> lets you type its name by hand or
+    choose volume, audio format, mute or a device command.</p>
+  <p>The point where the command starts depends on where you drop it:</p>
+  <div class="combo">
+    <div><div class="hd"><b>Between two rows, or at the end</b></div>
+      <p>It starts at that point of the playlist.</p></div>
+    <div><div class="hd"><b>Over a clip</b></div>
+      <p>The clip lights up entirely. Dropping it there, GiuLi asks for the point (hours : minutes : seconds) and whether to count it from the start
+        or before the end of the clip. For example lights at 50% eight minutes before the end of the film, that is on the end credits. The command
+        goes under the clip, after its other commands.</p></div>
+  </div>
+  <p>To change a command already placed, open it from its row: in <b>Point</b> choose "At the point where it is inserted", "From the start of the
+    clip above" or "Before the end of the clip above", and the time.</p>
+
+  <h2 id="blocchi">Blocks, dynamic blocks, intermission</h2>
+  <div class="note"><b>Blocks tab</b>
+    <p>A Block, for example the week's trailers, puts all its clips and commands into the playlist in one go. From then on they are normal playlist
+      rows.</p></div>
+  <div class="note"><b>Dynamic blocks tab</b>
+    <p>It stays a single row and puts the right clips in each screen. Under the playlist GiuLi writes the duration screen by screen. All explained in
+      the <a href="../blocchi-dinamici/">Dynamic blocks</a> guide.</p></div>
+  <div class="note"><b>Doremi Intermission (Commands tab)</b>
+    <p>The break in the middle of the film: drag it under the film. At a point of the film the server plays another playlist, then resumes, going
+      back a few seconds too. Only for Doremi and IMS3000.</p></div>
+
+  <h2 id="trigger">IMS triggers</h2>
+  <p>Under the playlist name there is the <b>⚡ IMS triggers</b> row. There you write: on external signal …, the server runs the macro …. They apply
+    only to this playlist. Those that must apply to all playlists are set once in System › Cues and commands and appear here marked "from
+    Automations: in all playlists".</p>
+
+  <h2 id="mancanti">Missing clips (⚠)</h2>
+  <p>On every clip of the playlist GiuLi checks where it is:</p>
+  <div class="legend"><span><i style="background:var(--red)"></i>red ⚠: not in the TMS</span><span><i style="background:#f08c00"></i>orange ⚠: in the TMS, missing only in some screens</span></div>
+  <p>Hover it to read which screens are missing it. Tapping the ⚠ opens a menu with the explanation and <kbd>Copy this clip…</kbd>: you only choose
+    where to copy it from, and the copy starts. You follow it with the COPIES circle at the top.</p>
+
+  <h2 id="salva">Saving and changing a playlist</h2>
+  <ul class="plain">
+    <li><kbd>Save</kbd> (also Enter in the name or notes). Until you save, next to the buttons there is "not saved".</li>
+    <li><kbd>Save as…</kbd> creates a new playlist with this content; the open one stays as it was.</li>
+    <li><kbd>Delete</kbd> removes the playlist from GiuLi.</li>
+  </ul>
+  <div class="note"><b>If the playlist is already scheduled</b>
+    <p>When you save, the future shows already sent to the servers with this playlist are sent to the screens again by themselves, one at a time per
+      screen. You follow them in Calendar › Resync. Those starting within 30 minutes stay as they are: if needed, resend them by hand from
+      Scheduling.</p></div>
+  <div class="note"><b>Once only, just for one show</b>
+    <p>If you want to change the playlist of a single show without touching the others, do not edit it here: open the show in Scheduling and use
+      "Edit this show only".</p></div>
+
+  <h2 id="trasferisci">Sending it to a screen or a USB drive</h2>
+  <p>Shows scheduled by GiuLi write the playlist on the server by themselves. If you want to put it on a server without scheduling anything, or take
+    it away on a USB drive:</p>
+  <ol class="steps">
+    <li><div><b>Press <kbd>Transfer…</kbd></b>
+      <p>From the editor, or from the list after ticking one or more playlists.</p></div></li>
+    <li><div><b>Choose the destinations</b>
+      <p>One or more screens, and if a USB drive is connected that too. On the drive it goes into the PLAYLIST folder, in the format of Doremi and
+        IMS3000 servers.</p></div></li>
+    <li><div><b>If you want, copy the content too</b>
+      <p>With the tick "Also copy the DCPs of the playlists that are in the TMS" the copies of the missing clips start as well.</p></div></li>
+  </ol>
+
+  <h2 id="server">Playlists on the screen servers</h2>
+  <p>Tap the screen number at the top: the list of playlists on its server appears, with the <b>Status</b> column (⚠ if the server is missing a clip
+    of the playlist) and how many shows use it in the next 31 days.</p>
+  <ul class="plain">
+    <li>Ticking them: <kbd>⧉ Copy to screen…</kbd> creates them on other screens' servers; <kbd>⇩ Copy to GiuLi</kbd> makes GiuLi playlists with the
+      same content; <kbd>🗑 Delete from screen</kbd> removes them from that server.</li>
+    <li>Opening one you see clips and commands, Doremi Intermissions too.</li>
+  </ul>
+  <h3>Editing a server playlist</h3>
+  <ol class="steps">
+    <li><div><b>Open it and press <kbd>Edit</kbd></b>
+      <p>It opens in the same editor as the GiuLi playlists, with all the tabs.</p></div></li>
+    <li><div><b>Change what you need</b>
+      <p>In this case the ⚠ only looks at that screen's server.</p></div></li>
+    <li><div><b>Press <kbd>⇪ Save to screen</kbd></b>
+      <p>GiuLi creates the edited playlist on the server and then removes the previous one. This is possible only if that playlist is neither loaded
+        nor scheduled on the server. <kbd>Cancel edit</kbd> or <kbd>← Shows of …</kbd> leave the server as it was.</p></div></li>
+  </ol>
+
+  <h2 id="domande">Frequently asked questions</h2>
+  <div class="note"><b>There is nothing in the Commands tab</b>
+    <p>GiuLi has not read the commands from the servers yet: press ↻ with the servers on, or use "Advanced cue…" and type the name by hand, exactly as
+      on the server.</p></div>
+  <div class="note"><b>A DCP is missing in the Clips tab</b>
+    <p>GiuLi shows the DCPs read from the screens, the TMS and the FTP folders. Open Data › Clips with the servers on to read them again.</p></div>
+  <div class="note"><b>The KDM column is red for a screen</b>
+    <p>In that screen the film key is missing or expired: without a valid KDM the encrypted film does not start. Load it in Data › KDM.</p></div>
+  <div class="note"><b>The duration changes from screen to screen</b>
+    <p>That is normal if the playlist has dynamic blocks: under the playlist there is each screen's duration, and in Scheduling each show has its own.</p></div>
+  <div class="note"><b>"Save to screen" does not work</b>
+    <p>That playlist is loaded or scheduled on the server. First remove the show or unload the playlist, or save it as a GiuLi playlist and schedule
+      that one.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automations — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="GiuLi automations: the playlist before the first show and after the last one in each screen, removing old playlists from the servers and KDMs from email.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/automatismi/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/automatismi/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/automatismi/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#calendario">Calendar</a> <a class="lang" href="../../automatismi/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Calendar › Automations</span>
+  <h1>Automations: Start and End of day and cleaning the servers</h1>
+  <p class="lead">In <b>System › Automations</b> you set the things GiuLi does by itself every day. Only an administrator changes them; operators see what is set.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#pre-post">Start and End of day (PRE and POST)</a></li>
+      <li><a href="#pulizia">Old playlists on the servers</a></li>
+      <li><a href="#email">KDMs from email</a></li>
+      <li><a href="#cue">Cues and commands</a></li>
+    </ol>
+  </nav>
+
+<h2 id="pre-post">Start and End of day (PRE and POST)</h2>
+  <p>Many cinemas start a playlist before the first show (lights, music, adverts in the screen) and one after the last (lights on, projector in
+    Eco). GiuLi puts them into the server schedules by itself, every day, in every chosen screen.</p>
+  <ol class="steps">
+    <li><div><b>PRE — before the first show</b>
+      <p>Choose the playlist and how many minutes before the day's first show it must start.</p></div></li>
+    <li><div><b>POST — after the last show</b>
+      <p>Choose the playlist and how many minutes after the end of the day's last show it must start.</p></div></li>
+    <li><div><b>Choose the screens</b>
+      <p>Without a choice they apply to all screens with a server; otherwise only to the chosen ones.</p></div></li>
+    <li><div><b>Check the next days</b>
+      <p>Below, the <b>Next days</b> list tells you for each screen and day when PRE and POST will start and whether they are scheduled, already
+        past or whether sending failed. <kbd>Apply now</kbd> puts them right straight away.</p></div></li>
+  </ol>
+  <div class="note"><b>They update by themselves</b>
+    <p>If the schedule changes (a show moved, added or removed), GiuLi moves PRE and POST. If a new show overlaps a PRE or POST already on the
+      server, GiuLi moves them first and then sends the show.</p></div>
+
+  <h2 id="pulizia">Old playlists on the servers</h2>
+  <p>Every show sent by GiuLi leaves its playlist on the server. With <b>Delete the show playlists from the servers after the screening</b> GiuLi
+    removes them by itself: the day after, after 3 days or after a week. That way the server list stays clean.</p>
+
+  <h2 id="email">KDMs from email</h2>
+  <p>This is also where you set the mailbox GiuLi takes KDMs from: see the guide <a href="../kdm/#email">KDMs</a>.</p>
+
+  <h2 id="cue">Cues and commands</h2>
+  <p>In the page next to it, <b>System › Cues and commands</b>, there are the words GiuLi uses to recognise the quick commands (volume, format,
+    douser, lights…) and turn them into buttons with icons, the end credits and intermission markers, and the IMS triggers valid in all
+    playlists. See the guide <a href="../cue-comandi/">Cues and commands</a>.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

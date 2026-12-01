@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turning on and off — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to turn on all NEC projectors with GiuLi, turn projectors and servers off at the end of the evening screen by screen without touching the screens that are playing or copying, and restart a server.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/accensione/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/accensione/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/accensione/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#cinema">Cinema</a> <a class="lang" href="../../accensione/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Cinemas › Power on and off</span>
+  <h1>Turning projectors and servers on and off</h1>
+  <p class="lead">With GiuLi you turn the projectors on at opening and turn projectors and servers off at the end of the evening, without walking round the booths. GiuLi never turns off a screen that is playing, paused or copying a film.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#dove">Where the buttons are</a></li>
+      <li><a href="#accendere">Turning on</a></li>
+      <li><a href="#spegnere">Turning off at the end of the evening</a></li>
+      <li><a href="#singolo">A single projector or server</a></li>
+      <li><a href="#domande">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+<h2 id="dove">Where the buttons are</h2>
+  <p>At the top right, next to the COPIES circle; they appear only if the cinema has NEC projectors or Doremi / IMS3000 servers:</p>
+  <ul class="plain">
+    <li><kbd>ON</kbd> with the projector icon: turns on all the cinema's NEC projectors;</li>
+    <li><kbd>OFF</kbd> with the projector icon: turns off the NEC projectors;</li>
+    <li><kbd>OFF</kbd> with the server icon: shuts down the Doremi / IMS3000 servers.</li>
+  </ul>
+  <p>If you do not want them at the top, untick them in System › General › Top bar: they stay in Diagnostics › Equipment. The buttons of a single
+    projector or server are in the Dashboard, in the device box.</p>
+
+  <h2 id="accendere">Turning on</h2>
+  <p><kbd>ON</kbd> turns on all the cinema's NEC projectors in one go, without asking for confirmation: turning on does no harm. Servers cannot be
+    turned on from GiuLi: to turn them on you have to go to the booth.</p>
+
+  <h2 id="spegnere">Turning off at the end of the evening</h2>
+  <ol class="steps">
+    <li><div><b>Press <kbd>OFF</kbd> (projectors or servers)</b>
+      <p>The confirmation opens with the list. Next to the devices already known to stay on there is the reason: "stays on: playing" or "stays
+      on: copy in progress".</p></div></li>
+    <li><div><b>Confirm with <kbd>Turn all off</kbd></b>
+      <p>GiuLi checks screen by screen at that moment, reading the servers: screens playing, paused or copying stay on, the others are turned
+        off.</p></div></li>
+    <li><div><b>Read the outcome</b>
+      <p>The message says how many devices were turned off, which stayed on and why, and which did not manage, with the reason (for example
+        server not reachable).</p></div></li>
+  </ol>
+  <div class="note"><b>What "copying" means</b>
+    <p>A GiuLi copy from or to that screen, even queued or paused, or a copy in progress that the server itself reports, even started in the
+      booth from a USB drive. If the server does not answer the question, GiuLi tries to turn it off anyway, as long as GiuLi itself has no copies
+      to that screen.</p></div>
+  <div class="note"><b>Turning off the projector lets it cool down</b>
+    <p>Turning off closes the light and starts the projector cooling: do not cut the power straight after.</p></div>
+
+  <h2 id="singolo">A single projector or server</h2>
+  <p>In the Dashboard, in the device box of the screen:</p>
+  <ul class="plain">
+    <li>NEC projector: <kbd>On</kbd> and <kbd>Off</kbd>; Off does not work if the screen is playing or paused;</li>
+    <li>Doremi / IMS3000 server: <kbd>Restart</kbd> and <kbd>Shut down</kbd>, with confirmation. Shut down never works during a show; Restart
+      stops the screen for a few minutes.</li>
+  </ul>
+
+  <h2 id="domande">Frequently asked questions</h2>
+  <div class="note"><b>I do not see ON and OFF at the top</b>
+    <p>The cinema has no NEC projectors or Doremi / IMS3000 servers, or the icons are turned off in System › General › Top bar.</p></div>
+  <div class="note"><b>"0 servers out of … turned off"</b>
+    <p>Read the reason next to each server. If it says it is not reachable, GiuLi cannot talk to it: check that the server is on and connected to
+      the cinema network.</p></div>
+  <div class="note"><b>A screen stayed on</b>
+    <p>It was playing, paused or copying: that is intended. Press OFF again when it has finished.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

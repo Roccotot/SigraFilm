@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dynamic blocks — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How GiuLi dynamic blocks work: one playlist that puts the right trailers in every screen. Combinations, screens, trigger DCPs, dates, validity, Save and sync, with a complete example.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/blocchi-dinamici/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/blocchi-dinamici/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/blocchi-dinamici/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#dati">Data</a> <a class="lang" href="../../blocchi-dinamici/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Data › Playlists and blocks</span>
+  <h1>Dynamic blocks: one playlist, the right trailers in every screen</h1>
+  <p class="lead">A dynamic block is a piece of playlist that changes by itself depending on the screen it goes to: in the children's screen it puts the animation trailers, in the others the adult ones, before a horror film the horror trailers, at Christmas the Christmas ones. You prepare the playlist only once and GiuLi, when it sends the show to the server, puts the right clips in every screen.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#differenza">Block or dynamic block?</a></li>
+      <li><a href="#pezzi">The parts: combinations, screens, DCPs, dates</a></li>
+      <li><a href="#esempio">A complete example</a></li>
+      <li><a href="#crea">Creating a dynamic block</a></li>
+      <li><a href="#scaletta">Putting it in a playlist</a></li>
+      <li><a href="#scelta">How GiuLi chooses the combination</a></li>
+      <li><a href="#controlli">The checks when you save</a></li>
+      <li><a href="#modifiche">Changing a block already scheduled</a></li>
+      <li><a href="#casi">Typical cases and problems</a></li>
+    </ol>
+  </nav>
+
+<style>
+/* solo per questa guida: indice interno, schema della scelta, tabelle dell'esempio, etichette delle sale */
+.s{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#26262a;color:var(--text);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;vertical-align:middle}
+.s.on{background:var(--gold);color:#1a1200}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border);color:var(--text2);white-space:nowrap}
+.tag.trig{border-color:rgba(249,194,0,.5);color:var(--gold)}
+.tag.date{border-color:#3b5bdb;color:#91a7ff}
+.combo{display:grid;gap:10px;margin-top:12px}
+.combo > div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.combo .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.combo .hd b{font-family:'Sora',sans-serif}
+.combo p{margin:4px 0 0;color:var(--text2);font-size:14px}
+.tw{overflow-x:auto;margin-top:12px;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#111113}
+tr:last-child td{border-bottom:0}
+td.why{color:var(--muted)}
+.flow{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.flow li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding-bottom:14px}
+.flow li::before{content:attr(data-n);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold-dim);color:var(--gold);font-weight:700;font-family:'Sora',sans-serif;grid-row:1/3}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--border)}
+.flow b{display:block}
+.flow span{color:var(--text2);font-size:15px}
+.flow .no{color:var(--red)}
+.warn{border-color:rgba(239,91,95,.45)}
+.warn b{color:var(--red)}
+</style>
+  <h2 id="differenza">Block or dynamic block?</h2>
+  <p>In <b>Data</b> there are two things that look alike:</p>
+  <div class="combo">
+    <div><div class="hd"><b>Block</b></div>
+      <p>A group of clips and commands, for example the week's trailers. Dragged into a playlist, it copies its clips into it: from then on the
+        playlist is the same in every screen.</p></div>
+    <div><div class="hd"><b>Dynamic block</b></div>
+      <p>It stays in the playlist as a single item, with its name. It "opens" into the real clips only when the playlist goes to a screen server,
+        and it opens differently screen by screen. If you change the dynamic block, every playlist containing it changes.</p></div>
+  </div>
+  <p>Use the Block when you want the same clips everywhere; the dynamic block when the same playlist must play different things in different
+    screens, on different days or before different films.</p>
+
+  <h2 id="pezzi">The parts: combinations, screens, DCPs, dates</h2>
+  <p>A dynamic block is made of one or more <b>combinations</b>. Each combination has:</p>
+  <ul class="plain">
+    <li><b>its screens</b>: where it applies;</li>
+    <li><b>its clips and commands</b>: what it puts in those screens (trailers, adverts, blacks, lights, volume…);</li>
+    <li><b>trigger DCPs</b>, if you want: the combination applies only to playlists containing at least one of these DCPs, usually the film.
+      Without trigger DCPs it is a <b>normal</b> combination;</li>
+    <li><b>dates</b>, if you want: from day… to day…. Without dates it always applies.</li>
+  </ul>
+  <p>On top of that, the whole block has a <b>validity</b>: dates and times when it applies. Outside them, it puts nothing in any screen. What
+    counts is the start time of the show. Empty means always.</p>
+  <div class="note"><b>The rule in short</b>
+    <p>In each screen the combination with a trigger DCP present in the playlist wins; if there is none, the screen's normal combination. Between
+      two combinations of the same kind, the one with dates wins over the one without, which acts as the fallback on the other days. If there is
+      nothing for the screen, the block puts nothing in that screen. The full rule is <a href="#scelta">further down</a>.</p></div>
+
+  <h2 id="esempio">A complete example</h2>
+  <p>A cinema with 5 screens. Screen <span class="s">4</span> is the children's screen. The block is called <b>Trailers of the week</b> and has four
+    combinations:</p>
+  <div class="combo">
+    <div><div class="hd"><b>Combination 1</b><span class="s on">1</span><span class="s on">2</span><span class="s on">3</span><span class="tag">normal</span></div>
+      <p>Trailer A, Trailer B, Trailer C.</p></div>
+    <div><div class="hd"><b>Combination 2</b><span class="s on">4</span><span class="tag">normal</span></div>
+      <p>Two animation trailers.</p></div>
+    <div><div class="hd"><b>Combination 3</b><span class="s on">4</span><span class="tag">normal</span><span class="tag date">📅 from 19/12 to 06/01</span></div>
+      <p>Christmas trailers for children. During the Christmas days it takes the place of combination 2.</p></div>
+    <div><div class="hd"><b>Combination 4</b><span class="s on">1</span><span class="s on">2</span><span class="s on">3</span><span class="s on">4</span><span class="s on">5</span><span class="tag trig">⚡ HORROR_FTR</span></div>
+      <p>Three horror trailers. It applies only to playlists containing the film HORROR_FTR.</p></div>
+  </div>
+  <p>The <b>Standard evening</b> playlist is: opening advert, then the dynamic block <b>Trailers of the week</b>, then the film. Here is what each
+    screen plays:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Show</th><th>Screen</th><th>The block puts</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>10/12 · film COMEDY</td><td><span class="s">2</span></td><td>Trailers A, B, C</td><td class="why">the screen's normal combination (1)</td></tr>
+      <tr><td>10/12 · film ANIMATION</td><td><span class="s">4</span></td><td>animation trailers</td><td class="why">the screen's normal combination (2)</td></tr>
+      <tr><td>24/12 · film ANIMATION</td><td><span class="s">4</span></td><td>Christmas trailers</td><td class="why">the combination with dates (3) wins over the one without (2)</td></tr>
+      <tr><td>10/12 · film HORROR_FTR</td><td><span class="s">1</span></td><td>horror trailers</td><td class="why">the film is a trigger DCP: 4 wins over the normal one</td></tr>
+      <tr><td>10/12 · film COMEDY</td><td><span class="s">5</span></td><td>nothing</td><td class="why">screen 5 has no normal combination and HORROR_FTR is not in the playlist</td></tr>
+      <tr><td>10/12 · film HORROR_FTR</td><td><span class="s">5</span></td><td>horror trailers</td><td class="why">combination 4 includes screen 5 too</td></tr>
+    </tbody>
+  </table></div>
+  <p>To make screen <span class="s">5</span> play something on normal days too, just put it in combination 1, or create a normal combination of its
+    own.</p>
+
+  <h2 id="crea">Creating a dynamic block</h2>
+  <ol class="steps">
+    <li><div><b>Open Data › Dynamic blocks and press <kbd>+ New</kbd></b>
+      <p>Write a name that says what it is for, for example "Trailers of the week" or "Children's screen trailers". The editor opens with
+        combination 1, still empty.</p></div></li>
+    <li><div><b>Choose the combination's screens</b>
+      <p>Tap the screen numbers: those lit belong to the combination. <kbd>All</kbd> lights them all in one go, pressed again turns them off. A
+        screen already in another normal combination of the same period is marked: tapping it moves it into this one, and if you remove it it goes
+        back where it was.</p></div></li>
+    <li><div><b>Add clips and commands</b>
+      <p>On the left there are three tabs: <b>Clips</b> (the DCPs of the screens, the TMS and the FTP folders), <b>Commands</b> (blacks, lights,
+        volume and the other quick commands) and <b>Blocks</b> (to put a normal Block inside). Drag with the mouse or with your finger into the list
+        on the right, at the right point. At the bottom, <kbd>☑ Add content…</kbd> chooses several at once, with search and type filters.</p></div></li>
+    <li><div><b>If needed, add the trigger DCPs</b>
+      <p>With <kbd>+ Trigger DCP</kbd> choose one or more DCPs, usually the film or its versions (OV, VF, 2D, 3D). The combination applies only to
+        playlists containing them. Each DCP is removed with the ✕ next to it.</p></div></li>
+    <li><div><b>If needed, give the combination dates</b>
+      <p>In the <b>Valid from … to …</b> row. With dates the combination applies only on those days (the start day of the show counts) and wins over
+        the one without dates for the same screens.</p></div></li>
+    <li><div><b>Add the other combinations</b>
+      <p><kbd>+ Combination</kbd> creates an empty one. <kbd>⧉ Duplicate combination</kbd> creates one with the same clips, commands, trigger DCPs
+        and dates, but without screens: handy for an almost identical variant. At the top the combinations are tabs with their number; on each one
+        you see the screens, the dates (📅), the trigger DCPs (⚡) or "normal", how many clips and how long it lasts.</p></div></li>
+    <li><div><b>If needed, set the block validity</b>
+      <p>In <b>Block validity</b>: from date, to date, from time, to time. For example adult trailers only after 20:00. Times with "from" after "to"
+        (20:00 → 02:00) go past midnight. <kbd>✕ Always active</kbd> empties everything.</p></div></li>
+    <li><div><b>Save</b>
+      <p><kbd>Save</kbd> or <kbd>Save and sync</kbd>, at the top or at the bottom of the editor. The difference is explained in
+        <a href="#modifiche">Changing a block already scheduled</a>.</p></div></li>
+  </ol>
+  <div class="note"><b>Removing a combination</b>
+    <p>With <kbd>Remove combination</kbd> under the tabs, or right click on the tab (on a tablet keep your finger pressed) › Delete combination.
+      The screens you had moved into it go back to the combination they came from. The last remaining combination cannot be removed.</p></div>
+  <div class="note"><b>Two reminders under the screens</b>
+    <p>GiuLi writes which screens have no normal combination (there, without a trigger DCP, the block puts nothing) and in which playlists the
+      block has already been put.</p></div>
+
+  <h2 id="scaletta">Putting it in a playlist</h2>
+  <ol class="steps">
+    <li><div><b>Open the playlist in Data › Shows</b>
+      <p>On the left choose the <b>Dynamic blocks</b> tab.</p></div></li>
+    <li><div><b>Drag the block to the right point</b>
+      <p>Usually between the advert and the film. A single row with the block name stays in the playlist: hover it to see what it puts screen by
+        screen.</p></div></li>
+    <li><div><b>Check the duration screen by screen</b>
+      <p>Under the playlist GiuLi writes "With dynamic blocks the duration changes from screen to screen", with each screen's duration. In
+        Scheduling each show has its real duration, and opening it you see the playlist as that screen plays it at that time.</p></div></li>
+  </ol>
+  <p>The same dynamic block can be in many playlists. Change it once, and it changes in all of them.</p>
+
+  <h2 id="scelta">How GiuLi chooses the combination</h2>
+  <p>For each show GiuLi looks at the screen, the day and the start time, and asks these questions in order:</p>
+  <ol class="flow">
+    <li data-n="1"><b>Does the block apply at that time?</b><span>Block validity (dates and times). <span style="color:var(--red)">No: it puts nothing in this screen.</span></span></li>
+    <li data-n="2"><b>Which combinations count?</b><span>Only those that include this screen and apply on that day (without dates, or with dates that include it).</span></li>
+    <li data-n="3"><b>Does the playlist contain a trigger DCP of one of these?</b><span>Yes: that one wins. If there are several, those with dates first, then in tab order.</span></li>
+    <li data-n="4"><b>Otherwise: is there a normal combination?</b><span>Yes: it wins; the one with dates before the one without, which acts as fallback.</span></li>
+    <li data-n="5"><b>None of this</b><span style="color:var(--red)">In this screen the block puts nothing. The rest of the playlist runs normally.</span></li>
+  </ol>
+  <div class="note"><b>The trigger DCP must be in the playlist</b>
+    <p>GiuLi looks at the clips of the playlist itself, for example the film. A clip inside another dynamic block does not trigger anything.</p></div>
+
+  <h2 id="controlli">The checks when you save</h2>
+  <p>When saving, GiuLi refuses a block in which a screen would not know what to play, and says which screen and which combinations to fix:</p>
+  <div class="note warn"><b>A screen in two normal combinations on the same days</b>
+    <p>For example screen 2 in combination 1 and in 3, both without dates. Remove the screen from one of them, or give one of them dates that do not
+      overlap. One with dates and one without are fine: the one with dates applies on its days, the other on the remaining ones.</p></div>
+  <div class="note warn"><b>The same trigger DCP in two combinations with a screen in common, on the same days</b>
+    <p>Remove the screen or the DCP from one of them. While you choose it, GiuLi already warns you in the DCP list.</p></div>
+  <div class="note warn"><b>Start date after the end date</b>
+    <p>Fix the dates of the combination indicated.</p></div>
+
+  <h2 id="modifiche">Changing a block already scheduled</h2>
+  <p>When you save a dynamic block, the future shows <b>already sent to the servers</b> with a playlist containing it are sent to the screens
+    again with the new clips. Sends go into a queue: one at a time per screen, different screens together. You follow them in Calendar › Resync.</p>
+  <div class="combo">
+    <div><div class="hd"><b>Save</b></div>
+      <p>Saves and queues the resends; you can carry on working.</p></div>
+    <div><div class="hd"><b>Save and sync</b></div>
+      <p>Saves, waits for the resends and at the end tells you how many shows were updated, which were already up to date and which failed, with
+        the reason.</p></div>
+  </div>
+  <div class="note"><b>Shows starting within 30 minutes are not touched</b>
+    <p>Removing and putting back a show on the server right before it starts is the worst moment to lose it. The previous version stays on the
+      server; if needed, resend it by hand from Scheduling.</p></div>
+
+  <h2 id="casi">Typical cases and problems</h2>
+  <div class="note"><b>Different trailers for the children's screen</b>
+    <p>One normal combination with the adult screens and one with the children's screen.</p></div>
+  <div class="note"><b>Trailers tied to a film</b>
+    <p>A combination with the film as trigger DCP and all the screens where it may play. Add all versions of the film (OV, VF, 2D, 3D): it is
+      enough that one is in the playlist.</p></div>
+  <div class="note"><b>Trailers for a holiday or a period</b>
+    <p>Duplicate the normal combination, give it the dates of the period and change the clips. When the period is over, the one without dates comes
+      back by itself.</p></div>
+  <div class="note"><b>Adverts only in the evening</b>
+    <p>A separate dynamic block with validity from 20:00, put in the playlist next to the other one.</p></div>
+  <div class="note"><b>In one screen the block puts nothing</b>
+    <p>Check that the screen is in a normal combination (the reminder under the screens says so), that the day is within the combination dates
+      and the start time within the block validity.</p></div>
+  <div class="note"><b>The server still has the old version</b>
+    <p>If the show started within 30 minutes that is normal: resend it by hand from Scheduling. Otherwise look in Calendar › Resync: the screen
+      queue tells you whether it is waiting or why it failed.</p></div>
+  <div class="note"><b>A clip missing in a screen</b>
+    <p>In the editor a red ⚠ marks the missing clip: tapping it you choose where to copy it from. Before sending the shows, check that the clips of
+      each combination are in that combination's screens.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

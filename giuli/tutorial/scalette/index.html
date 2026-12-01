@@ -3,54 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scalette di GiuLi — Tutorial | Sigra Film</title>
-<meta name="description" content="Come creare, modificare e mandare in sala le scalette con GiuLi: contenuti, neri, comandi nel punto esatto, blocchi, trigger dell'IMS, clip mancanti, trasferimento e scalette già sui server delle sale.">
+<title>Scalette — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come creare, modificare e mandare in sala le scalette con GiuLi: contenuti, neri, comandi nel punto esatto, blocchi, trigger dell&#x27;IMS, clip mancanti, trasferimento e scalette già sui server delle sale.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/scalette/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/scalette/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/scalette/">
 <link rel="icon" href="../../assets/icon.png">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="stylesheet" href="../tutorial.css?v=3">
-<style>
-/* solo per questa guida: indice interno, schema dell'editor, tasti */
-.toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-top:22px}
-.toc b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.toc ol{margin:8px 0 0;padding-left:20px;columns:2 220px;column-gap:28px}
-.toc li{margin:3px 0;break-inside:avoid}
-.toc a{color:var(--text2);text-decoration:none}
-.toc a:hover{color:var(--gold)}
-h2{scroll-margin-top:16px}
-h3{font-family:'Sora',sans-serif;font-size:16px;margin:24px 0 8px}
-p{margin:10px 0}
-kbd{font:inherit;font-size:13px;padding:1px 7px;border:1px solid var(--border);border-radius:6px;background:#111113;white-space:nowrap}
-.ed{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;margin-top:14px}
-@media (max-width:560px){.ed{grid-template-columns:1fr}}
-.ed > div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px}
-.ed h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-.tabs span{font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid var(--border);color:var(--text2)}
-.tabs span.on{border-color:var(--gold);color:var(--gold)}
-.row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#0f0f11;margin-top:4px;font-size:13px;min-width:0}
-.row .sq{width:10px;height:10px;border-radius:3px;flex:none}
-.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .d{color:var(--muted);font-variant-numeric:tabular-nums}
-.row.cue{margin-left:22px;background:transparent;border:1px dashed var(--border)}
-.row .w{color:var(--red)}
-.cap{font-size:12px;color:var(--muted);margin-top:8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--text2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
-</style>
+<link rel="stylesheet" href="../tutorial.css?v=4">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
-    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a></span>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a> <a class="lang" href="../../en/scalette/" hreflang="en" title="English"><img src="../../assets/flag-gb.svg" alt="English" width="22" height="16"></a></span>
   </header>
 
   <span class="eyebrow">Tutorial · Dati › Scalette e blocchi</span>
   <h1>Scalette: crearle, modificarle e mandarle in sala</h1>
-  <p class="lead">La scaletta è quello che il server proietta, in ordine: pubblicità, trailer, neri, comandi per luci e volume, il film. In
-    GiuLi la prepari una volta, la usi negli spettacoli di tutte le sale e GiuLi la scrive sul server di ogni sala quando serve. Si possono
-    anche aprire e modificare le scalette che sono già sui server.</p>
+  <p class="lead">La scaletta è quello che il server proietta, in ordine: pubblicità, trailer, neri, comandi per luci e volume, il film. In GiuLi la prepari una volta, la usi negli spettacoli di tutte le sale e GiuLi la scrive sul server di ogni sala quando serve. Si possono anche aprire e modificare le scalette che sono già sui server.</p>
 
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
@@ -68,6 +39,25 @@ kbd{font:inherit;font-size:13px;padding:1px 7px;border:1px solid var(--border);b
     </ol>
   </nav>
 
+<style>
+/* solo per questa guida: indice interno, schema dell'editor, tasti */
+.ed{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.ed{grid-template-columns:1fr}}
+.ed > div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px}
+.ed h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.tabs span{font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid var(--border);color:var(--text2)}
+.tabs span.on{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#0f0f11;margin-top:4px;font-size:13px;min-width:0}
+.row .sq{width:10px;height:10px;border-radius:3px;flex:none}
+.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.row.cue{margin-left:22px;background:transparent;border:1px dashed var(--border)}
+.row .w{color:var(--red)}
+.cap{font-size:12px;color:var(--muted);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--text2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+</style>
   <h2 id="elenco">L'elenco delle scalette</h2>
   <p>Apri <b>Dati › Scalette</b>. In alto ci sono dei cerchi: <b>CUE</b> (i comandi rapidi letti dai server), <b>TMS</b> (le scalette di
     GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Servers and projectors — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="What GiuLi does with each screen server (Doremi, Dolby IMS3000, Barco ICMP, Christie IMB-S4), each projector (Barco DP and Series 4, Cinemeccanica, NEC, Christie) and the sound processors: commands, WAKE UP, Eco, standby and limits.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/server-proiettori/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/server-proiettori/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/server-proiettori/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#sistema">System</a> <a class="lang" href="../../server-proiettori/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · System › Sound processors and projectors</span>
+  <h1>Servers and projectors: what GiuLi does with each model</h1>
+  <p class="lead">GiuLi talks to the machines the cinema already has, each with its own protocol. Not all of them can do the same things: here, model by model, is what you can do from GiuLi.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#server">Screen servers</a></li>
+      <li><a href="#proiettori">Projectors</a></li>
+      <li><a href="#audio">Sound processors</a></li>
+      <li><a href="#altri">Other devices</a></li>
+    </ol>
+  </nav>
+
+<h2 id="server">Screen servers</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Function</th><th>Doremi · IMS3000</th><th>Barco ICMP</th><th>Christie IMB-S4</th></tr></thead>
+    <tbody>
+      <tr><td>Playback status, current playlist</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>Play, Pause, Stop, Load, quick commands</td><td>yes</td><td>yes</td><td>yes (macros too)</td></tr>
+      <tr><td>Schedule sent to the server</td><td>yes</td><td>yes</td><td>—</td></tr>
+      <tr><td>Server playlists: reading</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>Server playlists: editing</td><td>yes</td><td>yes</td><td>not yet</td></tr>
+      <tr><td>DCP copies and KDMs</td><td>yes</td><td>yes</td><td>not yet</td></tr>
+      <tr><td>Doremi Intermission and IMS triggers</td><td>yes</td><td>—</td><td>—</td></tr>
+      <tr><td>Restart</td><td>yes</td><td>yes</td><td>—</td></tr>
+      <tr><td>Shut down (Turn all off too)</td><td>yes</td><td>— (Restart only)</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>To control a server its management credentials are needed, set in System › Setup. Without them, GiuLi sees it but does not control it.</p>
+
+  <h2 id="proiettori">Projectors</h2>
+  <div class="combo">
+    <div><div class="hd"><b>Barco DP (series 1 and 2)</b></div>
+      <p>Status, lamp (two lamps too), hours and life, messages with the same text as their software, format in use, full read-only diagnostics.
+        Lamp, shutter and channel from the screen buttons.</p></div>
+    <div><div class="hd"><b>Barco Series 4 (SP2K, SP4K)</b></div>
+      <p>Like the DPs, plus <kbd>WAKE UP</kbd>, which wakes the projector from Eco (turning on takes a few minutes), and putting it in Eco. A
+        projector with the light on is never sent to Eco. The format in use is read from the last macros run.</p></div>
+    <div><div class="hd"><b>Cinemeccanica</b></div>
+      <p>Status, lamp, messages, format in use and full read-only diagnostics.</p></div>
+    <div><div class="hd"><b>NEC</b></div>
+      <p>Status, lamp or laser, format in use. On and Off from the Dashboard, and all together with ON and OFF at the top (see
+        <a href="../accensione/">Turning on and off</a>).</p></div>
+    <div><div class="hd"><b>Christie (Series 2 and Series 4)</b></div>
+      <p>Light, shutter, <kbd>WAKE UP</kbd> from standby (then the light with Lamp On) and <kbd>STANDBY</kbd>; the channels become the format
+        buttons, with the one in use in green. In Diagnostics storage, RAID, batteries and laser hours.</p></div>
+  </div>
+  <div class="note"><b>WAKE UP only when needed</b>
+    <p>GiuLi does not wake projectors by itself and does not poll them continuously: WAKE UP starts only when you press it, with the confirmation
+      in the Controls and Monitor pages.</p></div>
+
+  <h2 id="audio">Sound processors</h2>
+  <ul class="plain">
+    <li><b>Dolby CP750, CP850, CP950</b>: volume, mute and format; the copy of the configuration saved on the PC (see
+      <a href="../audio-proiettori/">Sound processors and projectors</a>).</li>
+    <li><b>JBL CPi2000</b>: status and configuration page in the browser.</li>
+  </ul>
+
+  <h2 id="altri">Other devices</h2>
+  <p>Other network devices (lights, curtains, automation) can be added with <b>custom commands</b>: texts sent to the device port, which become
+    buttons (System › Setup). Do you have a different model? Ask Sigra Film: we will check it together.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

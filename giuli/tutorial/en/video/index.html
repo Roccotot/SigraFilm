@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clips and copies — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to use Data › Clips and Data › Ingest in GiuLi: seeing the DCPs of screens, TMS, NAS, FTP folders and USB drives, copying them to several destinations, following the copy queue, making room and checking DCPs.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/video/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/video/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/video/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#dati">Data</a> <a class="lang" href="../../video/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Data › Content and copies</span>
+  <h1>Clips and copies: the DCPs of screens, TMS, NAS and USB drives</h1>
+  <p class="lead">In <b>Data › Clips</b> you see all the cinema's DCPs, wherever they are, and copy them where they are needed: to the screens, the TMS, a USB drive. In <b>Data › Ingest</b> you follow the copies, which GiuLi queues and starts together whenever it can.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#dove">Where the DCPs are</a></li>
+      <li><a href="#copiare">Copying</a></li>
+      <li><a href="#copie">Following the copies</a></li>
+      <li><a href="#chiavette">USB drives and disks</a></li>
+      <li><a href="#spazio">Making room</a></li>
+      <li><a href="#controllo">Checked DCPs</a></li>
+      <li><a href="#domande">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+<h2 id="dove">Where the DCPs are</h2>
+  <p>At the top of Data › Clips there are circles, one for each place with content:</p>
+  <ul class="plain">
+    <li><b>All</b>: the content of all screens, without duplicates, with the screens where it is missing;</li>
+    <li><b>TMS</b>: the cinema's CONTENT folder on the GiuLi PC (on several disks too);</li>
+    <li><b>one per screen</b>: the content of that screen's server;</li>
+    <li><b>the cinema's NAS and FTP folders</b>, read with all their subfolders;</li>
+    <li><b>USB drives and disks</b> connected to the PC, when there are any.</li>
+  </ul>
+  <p>The list is sorted by tapping the column name and filtered by title and type (Feature, Trailer, Advert…). For each DCP you see the length,
+    the KDM validity screen by screen ("not needed" if it is not encrypted) and which screens already have it. A screen's <b>Unused</b> filter
+    shows the clips that no playlist on its server uses.</p>
+
+  <h2 id="copiare">Copying</h2>
+  <ol class="steps">
+    <li><div><b>Tick the content</b>
+      <p>One or more, from any circle: a screen, the TMS, a NAS, an FTP folder, a USB drive.</p></div></li>
+    <li><div><b>Press the Copy button (the two sheets)</b>
+      <p>The choice of destinations opens: tap one or more dots, that is the screens, the TMS or the USB drive.</p></div></li>
+    <li><div><b>Start</b>
+      <p>Copies go into a queue. Those that do not get in each other's way start together: two different screens, two different TMS disks.</p></div></li>
+  </ol>
+  <p>The source is never touched: it is copied, not moved. When a playlist goes to a screen that does not have all its clips, the missing copies
+    start by themselves.</p>
+  <div class="note"><b>Copy everything to the TMS</b>
+    <p>From a screen circle, <kbd>Copy everything to the TMS</kbd> brings into the TMS everything that is not there yet. That way the TMS becomes
+      the cinema's archive.</p></div>
+
+  <h2 id="copie">Following the copies</h2>
+  <p>The <b>COPIES</b> circle at the top, on every page, tells you how many copies there are and how far they have got; tap it to open
+    <b>Data › Ingest</b>.</p>
+  <ul class="plain">
+    <li>Each copy has source, destination, percentage, speed and estimated end time.</li>
+    <li>Copies to the TMS can be <b>paused</b> and resume from the point reached. While paused they let the other queued copies start.</li>
+    <li>An interrupted copy is restarted from its source (FTP folder, screen or USB drive) and resumes from there.</li>
+    <li><kbd>Cancel queued copies</kbd> removes those waiting for their turn; those in progress carry on.</li>
+  </ul>
+
+  <h2 id="chiavette">USB drives and disks</h2>
+  <p>Connect a USB drive or a disk to the GiuLi PC, an internal disk too: its circle appears. GiuLi shows the DCPs, KDMs and playlists on it,
+    first those not yet in the TMS, and copies them with one click.</p>
+  <p>The other way round, to take a playlist to a server on a USB drive: in Data › Shows, <kbd>Transfer…</kbd> and choose the USB drive. It goes into
+    the PLAYLIST folder with its clips. Remove the drive only when the copies have finished.</p>
+
+  <h2 id="spazio">Making room</h2>
+  <div class="combo">
+    <div><div class="hd"><b>Deleting clips</b></div>
+      <p>Tick the clips, press the bin and choose where to delete them from: one or more screens and/or the TMS. While a screen is playing, only
+        what is in the playlist in progress is blocked.</p></div>
+    <div><div class="hd"><b>A screen's unused clips 🧹</b></div>
+      <p>In a screen circle, the broom deletes in one go the clips that no playlist on its server uses. It shows the list first: untick those to
+        keep. Never those of the playlist being played.</p></div>
+    <div><div class="hd"><b>Clean up TMS storage 🧹</b></div>
+      <p>In the TMS circle, the broom finds half-finished copies, incomplete DCPs and files that are not DCPs. Folders and files that are not DCPs
+        are not ticked: check yourself whether they are needed before deleting them.</p></div>
+  </div>
+
+  <h2 id="controllo">Checked DCPs</h2>
+  <p>Every DCP copied to the TMS is checked straight away in a quick way (sizes and small files). For the full check, tick the TMS DCPs and
+    press ✓ <b>Verify</b>: GiuLi compares the files with the PKL hashes, read-only. If there are incomplete or damaged DCPs the page says so.</p>
+
+  <h2 id="domande">Frequently asked questions</h2>
+  <div class="note"><b>A screen does not show its content</b>
+    <p>The server is off or GiuLi cannot reach it. With the server on, press ↻ Refresh.</p></div>
+  <div class="note"><b>"Unused" is not reliable</b>
+    <p>GiuLi could not read all the screen's playlists: try again with ↻ Refresh.</p></div>
+  <div class="note"><b>An FTP folder asks for the password</b>
+    <p>It is set in System › Content › FTP folders.</p></div>
+  <div class="note"><b>"The same DCP is already complete in the TMS"</b>
+    <p>Half-finished copies of the same DCP can be deleted with Clean up TMS storage to free space.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

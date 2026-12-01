@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Common problems — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="What to do when GiuLi does not answer, a screen is red, a command does not start, a show does not reach the server, a copy stops or a KDM is missing, and how to ask Sigra Film for support.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/problemi/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/problemi/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/problemi/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#primi-passi">Getting started</a> <a class="lang" href="../../problemi/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Getting started</span>
+  <h1>Common problems: what to do when something goes wrong</h1>
+  <p class="lead">The most important rule: <b>shows already scheduled start anyway</b>, because they are in the screen server schedules. A GiuLi problem does not stop the evening. Below are the most frequent cases and what to check.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#giuli">GiuLi does not open or does not answer</a></li>
+      <li><a href="#sala">A screen is red or "not connected"</a></li>
+      <li><a href="#comandi">A command does not start</a></li>
+      <li><a href="#spettacoli">A show does not reach the server</a></li>
+      <li><a href="#orologio">"Server clock"</a></li>
+      <li><a href="#copie">A copy has stopped</a></li>
+      <li><a href="#assistenza">Asking for support</a></li>
+    </ol>
+  </nav>
+
+<h2 id="giuli">GiuLi does not open or does not answer</h2>
+  <div class="note"><b>"GiuLi is not answering"</b>
+    <p>The page waits and retries by itself: as soon as the network is back you are in without signing in again. If it lasts, check that the
+      GiuLi PC is on and that the tablet is on the cinema network (or over VPN).</p></div>
+  <div class="note"><b>The dot at the top right is not green</b>
+    <p>The page has lost the connection with GiuLi: the data on screen may be old. It usually comes back by itself within a few seconds;
+      otherwise reload the page.</p></div>
+  <div class="note"><b>Every night at 4:00</b>
+    <p>GiuLi restarts by itself: for a few seconds the page does not answer. That is normal.</p></div>
+  <div class="note"><b>It asks for the licence</b>
+    <p>The licence has expired or the PC has changed: call Sigra Film. Shows already on the servers start anyway.</p></div>
+
+  <h2 id="sala">A screen is red or "not connected"</h2>
+  <ul class="plain">
+    <li>The device is off, in standby or disconnected from the network: check in the booth.</li>
+    <li>A projector in Eco or standby answers little: WAKE UP wakes it (see <a href="../server-proiettori/">Servers and projectors</a>).</li>
+    <li>"Credentials are needed": the server user and password are missing or have changed (System › Setup).</li>
+    <li>The details are in Diagnostics › Alerts; in Diagnostics › Connections you see whether a tablet is losing the network.</li>
+  </ul>
+
+  <h2 id="comandi">A command does not start</h2>
+  <ul class="plain">
+    <li><b>Schedule padlock ✋ closed</b>: with the server schedule enabled, Play, Pause, Stop and the device commands are blocked. Tap it to unlock
+      them (see <a href="../cinema/#cruscotto">Cinema</a>).</li>
+    <li><b>Yellow padlock next to the logo</b>: GiuLi is read-only on that device; tap it and draw the pattern (see
+      <a href="../lucchetto/">The padlock</a>).</li>
+    <li><b>Read-only user</b>: ask the administrator.</li>
+    <li><b>Shut down refused</b>: the screen is playing or paused; GiuLi never turns it off.</li>
+  </ul>
+
+  <h2 id="spettacoli">A show does not reach the server</h2>
+  <ul class="plain">
+    <li>In Scheduling it has the ⚠: open the show, read the reason and try <kbd>⇪ Retry sending to the server</kbd>.</li>
+    <li>In Calendar › Resync the screen queue tells you whether it is waiting for its turn or why it failed.</li>
+    <li>If it started within 30 minutes, GiuLi does not touch it: resend it by hand from the show menu (Resync).</li>
+    <li>Red with a key: the KDM is missing (see <a href="../kdm/">KDMs</a>).</li>
+  </ul>
+
+  <h2 id="orologio">"Server clock"</h2>
+  <p>A server's time differs from the PC time: shows would start early or late. In Scheduling the blue line (server time) is far from the yellow one
+    (PC time). Have the server time corrected.</p>
+
+  <h2 id="copie">A copy has stopped</h2>
+  <ul class="plain">
+    <li>It is waiting for its turn: copies to the same screen or the same disk go one at a time.</li>
+    <li>It is paused: resume it from Data › Ingest, it continues from the point reached.</li>
+    <li>It failed: restart it; it resumes from its source. If the source is a USB drive, it must still be connected.</li>
+  </ul>
+
+  <h2 id="assistenza">Asking for support</h2>
+  <p>The <b>HELP</b> button at the top right opens the Sigra Film support page. Before calling, note the screen, the time and the alert text: in
+    Diagnostics › Log you also find what was done and by whom. If the cinema has the VPN, many problems are solved remotely.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

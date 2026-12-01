@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Box office and Resync — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to schedule the week with the GiuLi Box office: the box office sessions file, linking films to playlists, Schedule all, Unschedule, Resync and the sending queue to the screens.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/botteghino/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/botteghino/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/botteghino/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#calendario">Calendar</a> <a class="lang" href="../../botteghino/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Calendar › Box office</span>
+  <h1>Box office and Resync: from the box office file to the servers</h1>
+  <p class="lead">The box office already makes the week's schedule. With the <b>Box office</b> GiuLi reads the sessions file, you link each film to its playlist once, and with one button all the shows go to the screen servers. <b>Resync</b> then lets you send them again and follow the sends.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#prima">First time: the cinema code</a></li>
+      <li><a href="#carica">Loading the sessions file</a></li>
+      <li><a href="#abbina">Linking films to playlists</a></li>
+      <li><a href="#programma">Scheduling: Schedule all</a></li>
+      <li><a href="#sprogramma">Removing shows: Unschedule</a></li>
+      <li><a href="#risincronizza">Resync</a></li>
+      <li><a href="#domande">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+<h2 id="prima">First time: the cinema code</h2>
+  <p>The box office sessions file often contains several cinemas. GiuLi takes the rows of its own thanks to the <b>cinema code</b>: it is
+    written once in System › Setup, by editing the cinema. If it is missing, the Box office page says so.</p>
+
+  <h2 id="carica">Loading the sessions file</h2>
+  <ol class="steps">
+    <li><div><b>Open Calendar › Box office</b>
+      <p>There are two tabs: <b>Current week</b> and <b>Next week</b>. The programming week starts on the day the cinema's programme
+        changes.</p></div></li>
+    <li><div><b>Press <kbd>Load sessions file…</kbd></b>
+      <p>Or drag the file straight onto the page. GiuLi shows the week's films, each with its sessions.</p></div></li>
+  </ol>
+  <p>If the box office changes something later, load the file again: GiuLi marks the shows <b>changed in the file</b> and those <b>no longer in
+    the file</b>, so you see straight away what to fix.</p>
+
+  <h2 id="abbina">Linking films to playlists</h2>
+  <p>Each film has a menu with the cinema's playlists. GiuLi suggests one from the title, marked "suggested from the title: check and confirm":
+    if it is right confirm it, otherwise choose another. Only GiuLi playlists are in the Box office, not the copies of server playlists opened
+    with Edit.</p>
+  <p>The link is remembered: the following week the same film already has its playlist. With <kbd>Shows ▾</kbd> you see day, time and screen of
+    each session of the film.</p>
+
+  <h2 id="programma">Scheduling: Schedule all</h2>
+  <ol class="steps">
+    <li><div><b>Check the list</b>
+      <p>Each film says whether it is "to schedule", "Scheduled ✓" or "all scheduled".</p></div></li>
+    <li><div><b>Press <kbd>SCHEDULE ALL</kbd></b>
+      <p>All the films with a chosen playlist become shows and go to the screen servers. You can also schedule one film at a time.</p></div></li>
+    <li><div><b>If there are problems, you decide</b>
+      <p>If a KDM is missing or two shows overlap, GiuLi says so and asks whether to schedule anyway (<kbd>Schedule anyway</kbd>): the server
+        might not play them.</p></div></li>
+  </ol>
+  <div class="note"><b>Sends go into a queue</b>
+    <p>One at a time per screen, different screens together: even a whole week of a multiplex does not block GiuLi or the servers. Next to the
+      films "sending to the servers queued" or "in progress" appears; the details are in Resync.</p></div>
+
+  <h2 id="sprogramma">Removing shows: Unschedule</h2>
+  <p>Next to "Scheduled" there is the red button <kbd>Unschedule (n)</kbd>, where n is the number of shows. After confirming, it removes the
+    film's shows that have not started yet from GiuLi and from the server schedules; the film goes back to "to schedule". Useful for example
+    if you chose the wrong playlist: unschedule, choose the right one and schedule again.</p>
+  <p>To start again from scratch with another file there is <kbd>Clear the list</kbd>.</p>
+
+  <h2 id="risincronizza">Resync</h2>
+  <p>In <b>Calendar › Resync</b> the page is split in two. On the left shows are sent to the servers again, on the right you follow the sending
+    queue.</p>
+  <h3>Sending shows again</h3>
+  <ol class="steps">
+    <li><div><b>Choose the week</b>
+      <p>Current or next week, as in the Box office. Under each week there is how many shows it has.</p></div></li>
+    <li><div><b>Choose how to see them</b>
+      <p><kbd>By day</kbd>, <kbd>By screen</kbd> or <kbd>By title</kbd>.</p></div></li>
+    <li><div><b>Tap one or more boxes</b>
+      <p>By default only the shows that need updating are sent; with the tick <b>Also those already aligned</b> the others too.</p></div></li>
+    <li><div><b>Press <kbd>Resync</kbd></b>
+      <p>Or <kbd>Unschedule</kbd>, in red, to remove them from GiuLi and from the servers.</p></div></li>
+  </ol>
+  <p>Only GiuLi shows not yet started count: the schedule written directly on the servers is not touched.</p>
+  <h3>The sending queue</h3>
+  <p>On the right, screen by screen: the show being sent and since when, those queued in order and the <b>Latest sends</b> with the outcome
+    (done, failed with the reason, or nothing to send because the server was already up to date).</p>
+
+  <h2 id="domande">Frequently asked questions</h2>
+  <div class="note"><b>The Box office shows nothing</b>
+    <p>Check the cinema code in System › Setup and that the file has sessions in that week.</p></div>
+  <div class="note"><b>A film does not get scheduled</b>
+    <p>No playlist is chosen in its menu, or there are problems (KDM, overlaps) and you answered not to schedule.</p></div>
+  <div class="note"><b>I changed the playlist of a film already scheduled</b>
+    <p>If you edited the playlist itself, the shows update by themselves. If you want to use another playlist, Unschedule the film, choose the
+      new one and schedule again.</p></div>
+  <div class="note"><b>A show was not updated</b>
+    <p>If it started within 30 minutes GiuLi does not touch it, so as not to risk losing it: resend it by hand from Scheduling. Otherwise look
+      at the reason in Latest sends.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

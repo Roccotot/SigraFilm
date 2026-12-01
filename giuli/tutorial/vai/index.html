@@ -22,8 +22,9 @@ var GUIDE = {
   'generale': '../primi-passi/#impostazioni',
   'setup': '../impianto/', 'setup-contenuti': '../impianto/#contenuti', 'setup-pc': '../pc-giuli/', 'sincronizzazione': '../impianto/#sincronizzazione', 'automatismi-cue': '../cue-comandi/'
 };
-var p = (new URLSearchParams(location.search).get('p') || '').replace(/[^\w-]/g, '');
-location.replace(GUIDE[p] || '../');
+var q = new URLSearchParams(location.search), p = (q.get('p') || '').replace(/[^\w-]/g, '');
+var base = q.get('l') === 'en' ? '../en/' : '../';          // GiuLi in inglese: le guide in inglese (stesse cartelle sotto en/)
+location.replace((GUIDE[p] || '../').replace(/^\.\.\//, base));
 </script>
 </head>
 <body>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setup — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to configure GiuLi in System › Setup and Content: cinemas, screens and devices with addresses and credentials, the box office code, TMS folders on several disks, FTP folders, DCP checks and synchronisation.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/impianto/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/impianto/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/impianto/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#sistema">System</a> <a class="lang" href="../../impianto/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · System › Setup</span>
+  <h1>Setup: cinemas, screens, devices and content</h1>
+  <p class="lead">In <b>System › Setup</b> the administrator tells GiuLi how the cinema is made: the screens and, for each screen, server, projector and audio. In <b>System › Content</b> where the TMS DCPs are kept and where they come from.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#impianto">Cinema → screens → devices</a></li>
+      <li><a href="#contenuti">TMS content</a></li>
+      <li><a href="#sincronizzazione">Synchronisation</a></li>
+      <li><a href="#altro-tms">Coming from another TMS</a></li>
+    </ol>
+  </nav>
+
+<h2 id="impianto">Cinema → screens → devices</h2>
+  <p>The setup is a tree: the cinema, its screens, the devices of each screen. If it is empty, start by adding a cinema.</p>
+  <ol class="steps">
+    <li><div><b>The cinema</b>
+      <p>Name and city (with several cinemas the menu is split by city). Here there is also the box office <b>cinema code</b>, that is the code of
+        the cinema in the box office sessions file, and the <b>first day of the programming week</b>, which decides where the week starts in the
+        Box office.</p></div></li>
+    <li><div><b>The screens</b>
+      <p>Name, seats and the <b>label in the circles</b>: at most 2 characters (7, 12, A). Empty means the number written in the name.</p></div></li>
+    <li><div><b>The devices of each screen</b>
+      <p>Type (server, projector, audio), model and IP address. GiuLi connects straight away and starts reading them. <kbd>Test the connection</kbd>
+        checks, read-only, that it answers.</p></div></li>
+  </ol>
+  <h3>Credentials</h3>
+  <p>For some things GiuLi needs the device user and password: the server <b>management credentials</b>, to read playback and control it; those for
+    <b>content management</b> (FTP), for copies. They are stored only on that PC and are not shown again: to leave them unchanged, leave the field
+    empty.</p>
+  <h3>Special cases</h3>
+  <ul class="plain">
+    <li><b>Lamp from a GPO</b>: for projectors whose light is driven by a GPO output (for example some lasers), GiuLi reads the lamp from the state of
+      that GPO. For Barco DP and Cinemeccanica.</li>
+    <li><b>Custom commands</b>: for other network devices, text commands sent to the device port, which become buttons.</li>
+    <li><b>Projector diagnostics</b>: opened from the device, after saving it.</li>
+  </ul>
+
+  <h2 id="contenuti">TMS content</h2>
+  <p>In <b>System › Content</b>:</p>
+  <ul class="plain">
+    <li><b>TMS content folder</b>: where GiuLi keeps the DCPs. Empty means the cinema's CONTENT folder inside GiuLi; better a folder on a large disk,
+      for example E:\CONTENT. With a click on one of the PC disks the field becomes CONTENT on that disk.</li>
+    <li><b>Several disks</b>: you can set several folders, on different disks, without RAID. GiuLi sees them as one; each disk copies on its own,
+      and the versions of the same film stay on the same disk. Removing a folder leaves the DCPs on the disk.</li>
+    <li><b>Check of the DCPs copied to the TMS</b>: quick (right size of all files and hash of the small files, a few seconds) or full (hash of all
+      files, minutes for a film).</li>
+    <li><b>FTP folders</b>: external FTP servers to take content from, for example distributors'. The password stays only on that PC.</li>
+    <li><b>TMS FTP server</b>: the screens download DCPs from the TMS through GiuLi.</li>
+  </ul>
+
+  <h2 id="sincronizzazione">Synchronisation</h2>
+  <p>In <b>System › Synchronization</b> you choose how often GiuLi reads the servers again. Readings are always read-only; shorter intervals give
+    fresher data but more traffic to the servers. The important actions, such as Refresh in Scheduling, read again straight away anyway.</p>
+
+  <h2 id="altro-tms">Coming from another TMS</h2>
+  <p>From System › PC and GiuLi you import blocks, dynamic blocks and playlists from the previous TMS: see <a href="../pc-giuli/#importa">PC and GiuLi</a>.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

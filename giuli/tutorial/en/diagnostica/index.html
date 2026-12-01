@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnostics — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="GiuLi Diagnostics: disk space, lamp and laser hours, versions and serial numbers; the alerts of all screens with filters and hidden alerts; projector and server messages; connections; alerts on Telegram.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/diagnostica/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/diagnostica/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/diagnostica/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#diagnostica">Diagnostics</a> <a class="lang" href="../../diagnostica/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Diagnostics</span>
+  <h1>Diagnostics: equipment, alerts and connections</h1>
+  <p class="lead">The <b>Diagnostics</b> section is for seeing problems before they reach the screen: how much space is left, how many hours the lamp has, which messages projectors and servers give. Everything read-only: from here GiuLi changes nothing on the devices.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#apparati">Equipment</a></li>
+      <li><a href="#avvisi">Alerts</a></li>
+      <li><a href="#messaggi">Projector and server messages</a></li>
+      <li><a href="#collegamenti">Connections</a></li>
+      <li><a href="#telegram">Alerts on Telegram</a></li>
+      <li><a href="#orologi">Server clocks</a></li>
+    </ol>
+  </nav>
+
+<h2 id="apparati">Equipment</h2>
+  <p>In <b>Diagnostics › Equipment</b>, screen by screen, what the devices say about themselves:</p>
+  <ul class="plain">
+    <li><b>TMS — content space</b> at the top: how much space is left on the GiuLi PC, to know how many more DCPs fit;</li>
+    <li><b>servers</b>: disk space, software version, serial number;</li>
+    <li><b>projectors</b>: lamp or laser hours against the expected life, with a bar that turns yellow and then red; strikes, watts and amps, lamp
+      type, part and serial number; software and component versions, boards. Projectors with two lamps too, each with its own hours;</li>
+    <li><b>sound processors</b>: the copy of the configuration saved on the PC, to download.</li>
+  </ul>
+  <p>With the projector off the last values read remain. For Barco and Cinemeccanica there is also the full projector diagnostics, read-only:
+    status, versions, macros, messages, maintenance.</p>
+
+  <h2 id="avvisi">Alerts</h2>
+  <p>In <b>Diagnostics › Alerts</b> all the cinema's alerts in one list: devices not answering, wrong server clocks, shows not sent, KDMs, and the
+    messages of projectors and servers. The number of alerts also appears on the Diagnostics menu and at the top of the Dashboard.</p>
+  <ul class="plain">
+    <li><b>Filters</b>: city, cinema, device type, level (error, warning, notice), code, device, message text.</li>
+    <li><b>Colours</b>: errors red, warnings yellow, notices informative only.</li>
+    <li><b>With several cinemas</b> there is also Global › Alerts, with the alerts of all cinemas.</li>
+  </ul>
+  <h3>Hiding an alert you already know about</h3>
+  <p>An error you already know, for example a projector being installed, can be hidden with the alert's 🙈 button: write a reason if you want
+    (for example "laser installation") and confirm. It will no longer appear anywhere: Alerts, menu numbers, Dashboard, Sites and Telegram. You
+    find it again with the <b>🙈 Hidden</b> filter, from where you can make it visible again; you can also make the whole device visible again.</p>
+
+  <h2 id="messaggi">Projector and server messages</h2>
+  <p>GiuLi reads the active messages of Barco and Cinemeccanica projectors and of Doremi and Dolby servers, with the same code and text as their
+    own software, even from projectors without a web page. In the Dashboard each screen has a badge: hover it to read them all.</p>
+  <div class="note"><b>Scheduled maintenance is yellow</b>
+    <p>A message such as "Maintenance Program" says that the server maintenance has not been done on time: it is a warning, it does not block
+      the screening. Call support to schedule it.</p></div>
+  <div class="note"><b>"Message text not available"</b>
+    <p>Some projectors with old software only give the message number: the text can be read in their own software.</p></div>
+
+  <h2 id="collegamenti">Connections</h2>
+  <p><b>Diagnostics › Connections</b> records, day by day, when each PC, tablet or phone opened and closed the GiuLi pages and when it lost the
+    connection. With <b>Lost connections only</b> you see just the problems; there is also an address filter. It helps to understand whether a
+    tablet is losing the cinema network or whether GiuLi restarted.</p>
+
+  <h2 id="telegram">Alerts on Telegram</h2>
+  <p>GiuLi sends new errors and warnings to Telegram, in real time, and every evening the summary of the next day's schedule for each cinema. It is
+    set up once, by an administrator, in System › PC and GiuLi:</p>
+  <ol class="steps">
+    <li><div><b>Create the bot</b>
+      <p>On Telegram write to @BotFather, send /newbot, choose a name and copy into GiuLi the token it gives you.</p></div></li>
+    <li><div><b>Find the chat</b>
+      <p>Send any message to your bot (or add it to a group and write in the group), then press "Find chat" and choose yours.</p></div></li>
+    <li><div><b>Test</b>
+      <p>Send the test message and choose the time of the next-day summary. The summary can also be previewed and sent straight away.</p></div></li>
+  </ol>
+  <p>Hidden alerts do not reach Telegram. Internet is needed only for this and for KDMs by email: the rest of GiuLi works on the cinema network.</p>
+
+  <h2 id="orologi">Server clocks</h2>
+  <p>GiuLi compares the time of each server with the PC time and warns if shows would start early or late. In Scheduling the blue line is the
+    server time, the yellow one the PC time.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

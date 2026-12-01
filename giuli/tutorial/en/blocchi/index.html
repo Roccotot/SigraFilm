@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blocks and Doremi Intermission — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to use GiuLi Blocks to put the week&#x27;s trailers into playlists in one go, and Doremi Intermission for the break in the middle of the film with its own playlist and the rewind.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/blocchi/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/blocchi/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/blocchi/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#dati">Data</a> <a class="lang" href="../../blocchi/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Data › Playlists and blocks</span>
+  <h1>Blocks and Doremi Intermission</h1>
+  <p class="lead">Two helpers for preparing playlists: a <b>Block</b> puts a group of clips in one go, for example the week's trailers; the <b>Doremi Intermission</b> stops the film at a point, plays the intermission and then resumes.</p>
+
+
+<h2 id="blocchi">Blocks</h2>
+  <p>A Block is a group of clips and commands you often put together. They are prepared in <b>Data › Blocks</b>.</p>
+  <ol class="steps">
+    <li><div><b>Press <kbd>+ New</kbd> and give it a name</b>
+      <p>For example "Trailers of the week".</p></div></li>
+    <li><div><b>Fill it</b>
+      <p>Like a playlist: from the Clips tab (with the Black at the top) and from the Commands tab, by dragging or with a click. Save.</p></div></li>
+    <li><div><b>Use it in a playlist</b>
+      <p>In the playlist editor, <b>Blocks</b> tab: drag it to the right point, or a click to put it at the end.</p></div></li>
+  </ol>
+  <div class="note"><b>The Block is copied into the playlist</b>
+    <p>Once in a playlist, the Block becomes its clips: from then on they are normal playlist rows, which you can move or remove. If you later
+      change the Block, the playlists where you had already put it stay as they are. If you want a change to reach all playlists by itself, use a
+      <a href="../blocchi-dinamici/">Dynamic block</a>.</p></div>
+  <p>In the Blocks list, after ticking them, there are <kbd>⧉ Duplicate</kbd> and <kbd>🗑 Delete</kbd>. A Block can also go inside a dynamic block
+    (Blocks tab of its editor).</p>
+
+  <h2 id="intermission">Doremi Intermission: the break in the middle of the film</h2>
+  <p>With the Doremi Intermission the server plays the film up to a point, then another playlist (the intermission: adverts, lights, music), then
+    resumes the film, going back a few seconds too. It works on Doremi and IMS3000 servers.</p>
+  <h3>Adding the intermission</h3>
+  <ol class="steps">
+    <li><div><b>Prepare the intermission playlist</b>
+      <p>A normal playlist, for example "Intermission adverts", with the clips and commands to play during the break.</p></div></li>
+    <li><div><b>Open the film playlist, Commands tab</b>
+      <p>At the top there is <b>⏸ Doremi Intermission</b> (playlist inside the playlist).</p></div></li>
+    <li><div><b>Drag it over the film</b>
+      <p>The film clip lights up entirely: dropping it there, the intermission hooks to that film. It must be under the film, not under a black
+        or a trailer.</p></div></li>
+    <li><div><b>Choose playlist, point and rewind</b>
+      <p><b>Show to insert</b>: the intermission playlist. <b>Point in the clip (from the start)</b>: hours, minutes and seconds at which to stop
+        the film. <b>Go back by</b>: how many seconds to replay when resuming, so nothing is missed. The rewind cannot go past the point.</p></div></li>
+  </ol>
+  <h3>What happens in the screen</h3>
+  <div class="tw"><table>
+    <thead><tr><th>When</th><th>The server plays</th></tr></thead>
+    <tbody>
+      <tr><td>before the point</td><td>the first part of the film</td></tr>
+      <tr><td>at the point</td><td>the intermission playlist, from start to end</td></tr>
+      <tr><td>after the intermission</td><td>the film from the point, minus the rewind seconds, to the end</td></tr>
+    </tbody>
+  </table></div>
+  <p>The film commands (lights on the end credits and the like) stay at the right point, before or after the intermission. The show length
+    includes the intermission.</p>
+  <h3>Where you see it</h3>
+  <ul class="plain">
+    <li>In <b>Scheduling</b> and the <b>Dashboard</b>: the INT marker with time and countdown.</li>
+    <li>In <b>Cinemas › Intermissions</b>: the intermission times for the bar, with the warning 5 minutes before.</li>
+    <li>In the <b>server playlists</b>: GiuLi also reads Doremi Intermissions placed by other programs.</li>
+  </ul>
+  <div class="note"><b>Coming from another TMS</b>
+    <p>When importing from the previous TMS, the film intermissions become the Doremi Intermission of the playlist, with its intermission
+      playlist.</p></div>
+  <div class="note"><b>Stop during the film</b>
+    <p>Stop takes you back to the start of the playlist, as always, even if the film is split by the intermission.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

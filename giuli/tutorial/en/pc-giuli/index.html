@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC and GiuLi — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="System › PC and GiuLi: updating GiuLi with Update and restart, the nightly restart, the licence, the nightly backup and restore, the PC network and firewall, Telegram and importing from another TMS.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/pc-giuli/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/pc-giuli/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/pc-giuli/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#sistema">System</a> <a class="lang" href="../../pc-giuli/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · System › PC and GiuLi</span>
+  <h1>PC and GiuLi: updates, licence, backup and network</h1>
+  <p class="lead">In <b>System › PC and GiuLi</b> the administrator takes care of the PC GiuLi runs on: updates, licence, backup, network. None of this stops the screens: the servers play by themselves.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#aggiornare">Updating GiuLi</a></li>
+      <li><a href="#licenza">Licence</a></li>
+      <li><a href="#backup">Backup</a></li>
+      <li><a href="#rete">PC network and firewall</a></li>
+      <li><a href="#avvisi">Telegram and KDMs from email</a></li>
+      <li><a href="#importa">Coming from another TMS</a></li>
+      <li><a href="#riavvia">Restarting GiuLi</a></li>
+    </ol>
+  </nav>
+
+<h2 id="aggiornare">Updating GiuLi</h2>
+  <p>The first tab tells you which version is on the PC and whether there is a new one. With <kbd>Update and restart</kbd> GiuLi installs the new
+    version and restarts: for a few seconds the page does not answer, then it reloads by itself.</p>
+  <ul class="plain">
+    <li>The screens keep working and the PC data (cinemas, playlists, schedule, licence, credentials) are not touched.</li>
+    <li>GiuLi installs only versions signed by Sigra Film, checks every file and, if something goes wrong halfway, puts the previous ones back.</li>
+    <li>It works even if the PC is many versions behind: the package contains the whole program.</li>
+    <li>If a version needed new libraries, the button says so and the update is done by hand with the installation folder.</li>
+  </ul>
+  <div class="note"><b>The nightly restart</b>
+    <p>Every day at 4:00 GiuLi restarts by itself (only GiuLi, not the PC). If copies or a backup are in progress it waits for them to finish, at
+      most until 6:00.</p></div>
+
+  <h2 id="licenza">Licence</h2>
+  <p>The licence comes from Sigra Film as a .lic file and is valid only for that PC (installation code): it says how many cinemas and screens and
+    until when. It is loaded on this page; a new licence replaces the current one and is valid straight away. Without a licence GiuLi shows only
+    the page to load it. Shows already on the servers start anyway.</p>
+
+  <h2 id="backup">Backup</h2>
+  <ul class="plain">
+    <li>With <b>Automatic backup every day</b> GiuLi saves all data every night, including the sound processor configurations, and keeps the last
+      14 days. You can choose the folder, better on another disk.</li>
+    <li>A backup can also be started by hand.</li>
+    <li><b>Restore</b>: stop GiuLi, extract the zip into the giuli folder (it overwrites data and cinemas) and restart.</li>
+    <li>To move a cinema to another PC, just copy its folder.</li>
+  </ul>
+
+  <h2 id="rete">PC network and firewall</h2>
+  <ul class="plain">
+    <li><b>Network</b>: the PC address can be changed from here. After the change GiuLi asks for a confirmation: if nobody confirms, it puts the
+      previous network back by itself, so you are never locked out.</li>
+    <li><b>Firewall</b>: <kbd>Open the ports in the firewall</kbd> opens the ports needed to open GiuLi from other PCs and the phone and to let the
+      screens download DCPs. If GiuLi is not running as administrator, it shows the script to paste into PowerShell.</li>
+  </ul>
+
+  <h2 id="avvisi">Telegram and KDMs from email</h2>
+  <p>Here you also set the Telegram alerts (see <a href="../diagnostica/#telegram">Diagnostics</a>) and the KDM mailbox (see
+    <a href="../kdm/#email">KDMs</a>).</p>
+
+  <h2 id="importa">Coming from another TMS</h2>
+  <p>GiuLi imports blocks, dynamic blocks and playlists from the TMS that was there before, if its format is supported, including the film
+    intermissions (they become Doremi Intermissions):</p>
+  <ul class="plain">
+    <li><b>from the backup file</b> of the old TMS database: choose the file;</li>
+    <li><b>from the TMS on the cinema network</b>: GiuLi reads the backup straight from the old TMS and the confirmation tells you how old it is.</li>
+  </ul>
+  <p>There is always a preview first: nothing is written until you press Import or Load. Those with the same name are rewritten; with Load from
+    the network TMS, playlists, blocks and dynamic blocks become those of the TMS and the old ones are lost, and GiuLi asks first.</p>
+
+  <h2 id="riavvia">Restarting GiuLi</h2>
+  <p>Restarting GiuLi by hand is here: for a few seconds the page does not answer, the screens keep working.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The padlock — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="How to set GiuLi to read-only when you step away from the workstation, automatically too after a few minutes without use, and how to unlock it with your pattern, as on a phone.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/lucchetto/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/lucchetto/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/lucchetto/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#sicurezza">Workstation security</a> <a class="lang" href="../../lucchetto/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Workstation security</span>
+  <h1>The padlock: GiuLi read-only when you step away</h1>
+  <p class="lead">Next to the GiuLi logo, at the top left, there is a padlock. If you leave the workstation, press it: from that PC or tablet everything can still be seen, but nobody can send commands to the screens. When you come back, you unlock it by drawing your pattern, as on a phone.</p>
+
+
+<h2>The first time: set your pattern</h2>
+  <ol class="steps">
+    <li><div><b>Press the padlock next to the logo</b>
+      <p>It is the button with the open padlock <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/></svg></span>. The first time, GiuLi asks you to choose a pattern.</p></div></li>
+    <li><div><b>Draw the pattern by joining at least 4 dots</b>
+      <p>Keep your finger (or the mouse) pressed and go over the dots without lifting. For example an L.</p>
+      <div class="figs">
+        <div class="fig"><svg viewBox="0 0 120 120" role="img" aria-label="Example of an L-shaped pattern"><polyline class="ln" points="20,20 20,60 20,100 60,100 100,100"/>
+          <circle class="dot on" cx="20" cy="20" r="7"/><circle class="dot" cx="60" cy="20" r="6"/><circle class="dot" cx="100" cy="20" r="6"/>
+          <circle class="dot on" cx="20" cy="60" r="7"/><circle class="dot" cx="60" cy="60" r="6"/><circle class="dot" cx="100" cy="60" r="6"/>
+          <circle class="dot on" cx="20" cy="100" r="7"/><circle class="dot on" cx="60" cy="100" r="7"/><circle class="dot on" cx="100" cy="100" r="7"/></svg>example</div>
+      </div></div></li>
+    <li><div><b>Draw it a second time to confirm</b>
+      <p>If the two patterns match, GiuLi saves it and locks the screen straight away. If they differ, it asks you to do it again.</p></div></li>
+  </ol>
+
+  <h2>Every time you step away</h2>
+  <ol class="steps">
+    <li><div><b>Press the padlock</b>
+      <p>The button turns yellow, with the padlock closed <span class="pill on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>. The command buttons turn grey.</p></div></li>
+    <li><div><b>When you come back, press the padlock again</b>
+      <p>Draw your pattern: GiuLi unlocks and the commands are active again.</p>
+      <div class="figs">
+        <div class="fig bad"><svg viewBox="0 0 120 120" role="img" aria-label="Wrong pattern, in red"><polyline class="ln" points="20,20 60,20 100,20 100,60"/>
+          <circle class="dot on" cx="20" cy="20" r="7"/><circle class="dot on" cx="60" cy="20" r="7"/><circle class="dot on" cx="100" cy="20" r="7"/>
+          <circle class="dot" cx="20" cy="60" r="6"/><circle class="dot" cx="60" cy="60" r="6"/><circle class="dot on" cx="100" cy="60" r="7"/>
+          <circle class="dot" cx="20" cy="100" r="6"/><circle class="dot" cx="60" cy="100" r="6"/><circle class="dot" cx="100" cy="100" r="6"/></svg>wrong: it turns red</div>
+      </div></div></li>
+  </ol>
+
+  <h2 id="automatica">Automatic read-only</h2>
+  <p class="lead">If you want, GiuLi switches to read-only by itself when nobody uses it for a while. It is off by default.</p>
+  <ol class="steps">
+    <li><div><b>Open System › General › Screen lock</b>
+      <p>You need to have set your pattern first: without it, the tick box stays grey.</p></div></li>
+    <li><div><b>Tick "Automatic read-only after"</b>
+      <p>In the box next to it, write the minutes you want, from 1 to 240 (10 by default).</p></div></li>
+    <li><div><b>From then on it works by itself</b>
+      <p>If for those minutes nobody touches the screen, clicks, types or scrolls the page, the padlock closes and a notice appears. You unlock it as always, with your pattern.</p></div></li>
+  </ol>
+  <div class="note"><b>It belongs to your user</b>
+    <p>The choice follows you on every PC and tablet where you sign in with your name. If you were editing something without saving, the page stays as it is: after unlocking, press Save.</p></div>
+
+  <h2>Good to know</h2>
+  <div class="note"><b>It applies only to that PC or tablet</b>
+    <p>The lock stays even if someone reloads the page. The other connected devices keep working normally.</p></div>
+  <div class="note"><b>The pattern is yours</b>
+    <p>It is tied to your user: the same on every PC and tablet where you sign in with your name. Each operator has their own.</p></div>
+  <div class="note"><b>Five wrong patterns in a row</b>
+    <p>GiuLi makes you wait 30 seconds before trying again.</p></div>
+  <div class="note"><b>Forgot your pattern?</b>
+    <p>At the bottom right press <b>Sign out</b> and sign in again with user and password: the new session starts unlocked.</p></div>
+  <div class="note"><b>To change it</b>
+    <p>System › General › <b>Screen lock</b> › Change the pattern. It asks for the current one (or your password), then the new one twice.</p></div>
+  <div class="note"><b>What you can still do while locked</b>
+    <ul class="plain">
+      <li>Look at every page: Dashboard, Scheduling, Shows, Diagnostics…</li>
+      <li>Change the language and the page zoom.</li>
+      <li>Sign out.</li>
+    </ul>
+    <p>Play, Stop, sending to the servers, copies, playlist changes and every other command: no.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

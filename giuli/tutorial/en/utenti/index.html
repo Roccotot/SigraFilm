@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Users, roles and Log — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="GiuLi users: the read-only, operator and administrator roles, how to create them and change passwords, and the Log with every action done, by whom, when and from where.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/utenti/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/utenti/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/utenti/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#sicurezza">Workstation security</a> <a class="lang" href="../../utenti/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Workstation security</span>
+  <h1>Users, roles and Log</h1>
+  <p class="lead">Everyone signs in to GiuLi with their own name. The <b>role</b> decides what they can do; the <b>Log</b> records every action by itself, so you always know who did what.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#ruoli">The three roles</a></li>
+      <li><a href="#utenti">Creating and editing users</a></li>
+      <li><a href="#log">The Log: who did what</a></li>
+      <li><a href="#sicurezza">Other protections</a></li>
+    </ol>
+  </nav>
+
+<h2 id="ruoli">The three roles</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Role</th><th>Can</th><th>For</th></tr></thead>
+    <tbody>
+      <tr><td><b>Read only</b></td><td>see every page; in Credits tick the cleaned screens and write the audience. No commands.</td><td class="why">ushers, bar, box office, management</td></tr>
+      <tr><td><b>Operator</b></td><td>control the screens, prepare playlists and blocks, schedule, copy DCPs, upload KDMs.</td><td class="why">those working in the booth</td></tr>
+      <tr><td><b>Administrator</b></td><td>everything, including System: setup, users, settings, updates, licence.</td><td class="why">the technical manager</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pages reserved for the administrator, such as Users and Setup, do not appear in the others' menu.</p>
+
+  <h2 id="utenti">Creating and editing users</h2>
+  <p>In <b>System › Users</b> (administrator only):</p>
+  <ul class="plain">
+    <li>add a user with name, role and a temporary password, which the user will change;</li>
+    <li>opening a user you change the role or set a new password (leave it empty not to change it);</li>
+    <li>when you remove a user or change their password, their signed-in devices are signed out.</li>
+  </ul>
+  <p>Everyone changes their own password with <b>Change password</b>, at the bottom right: you need the current password and the new one twice.</p>
+  <div class="note"><b>One user per person</b>
+    <p>Better not to share the same user: the Log records the name, and the personal settings (language, colours, padlock pattern) follow the user.</p></div>
+
+  <h2 id="log">The Log: who did what</h2>
+  <p>In <b>Diagnostics › Log</b> there are the actions done with GiuLi, day by day: commands to the screens, playlists, shows, copies, KDMs,
+    settings, sign-ins. For each one: who, when, from which address, on which screen, and whether it succeeded or not (with the reason).</p>
+  <ul class="plain">
+    <li>filter by user and <b>Failed only</b> to find problems straight away;</li>
+    <li>sign-ins with a wrong password and padlock locking and unlocking are recorded too;</li>
+    <li>actions are kept for a year.</li>
+  </ul>
+
+  <h2 id="sicurezza">Other protections</h2>
+  <ul class="plain">
+    <li><b>The padlock</b> next to the logo sets GiuLi to read-only when you step away: see <a href="../lucchetto/">The padlock</a>.</li>
+    <li><b>Too many attempts</b>: after 5 wrong passwords in a row from the same address you have to wait a minute.</li>
+    <li><b>Confirmations</b>: commands that could disturb a screening always ask for confirmation, and turning off never happens on a screen that
+      is playing.</li>
+  </ul>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cues and commands — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="System › Cues and commands in GiuLi: how GiuLi turns the server quick commands into buttons with icons, the end credits and intermission markers, and the IMS triggers valid in all playlists.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/cue-comandi/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/cue-comandi/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/cue-comandi/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#sistema">System</a> <a class="lang" href="../../cue-comandi/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · System › Cues and commands</span>
+  <h1>Cues and commands: buttons, markers and IMS triggers</h1>
+  <p class="lead">In <b>System › Cues and commands</b> you tell GiuLi how to read the server commands: which become buttons with icons, which mark the end credits and the intermission, which external signals start a macro. Only an administrator changes them.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#tasti">Quick commands as buttons</a></li>
+      <li><a href="#segnaposti">End credits and intermission markers</a></li>
+      <li><a href="#trigger">IMS triggers</a></li>
+      <li><a href="#cue-sale">The CUE circle in Shows</a></li>
+    </ol>
+  </nav>
+
+<h2 id="tasti">Quick commands as buttons</h2>
+  <p>GiuLi recognises the server quick commands (macros) by their name and draws them as buttons with an icon, in the Dashboard and in Controls.
+    For each family there are the words it looks for: volume, format (Flat, Scope, 2D, 3D), HDMI, douser, lamp, lights, alarm, curtains,
+    playback. Words are matched whole and in any order; whatever is left in the name stays written small under the icon.</p>
+  <ul class="plain">
+    <li><b>Volume</b>: "Volume 3.5", "VOL 35", "volume=3.5" become the 3.5 square. A whole number of 10 or more is in tenths (35 = 3.5).</li>
+    <li><b>Words to exclude</b>: if the name contains one of these words it stays a written button, for example intermissions and restarts.</li>
+    <li><b>3D formats in Controls</b>: usually hidden because they are rarely used; in the Dashboard they are always there.</li>
+    <li><b>Colours</b>: active commands visible (lamp on in yellow, douser open and format in use in green) or all grey.</li>
+  </ul>
+  <p>If you change something and do not like it, <kbd>Restore the default words</kbd> goes back to the starting ones.</p>
+
+  <h2 id="segnaposti">End credits and intermission markers</h2>
+  <p>The end credits and intermission markers, in the Dashboard, in Scheduling and in the Credits and Intermissions pages, come from the commands
+    the server has in its playlists. Here you tell GiuLi which they are:</p>
+  <ul class="plain">
+    <li><b>END CREDITS CUE</b>: the name of the command that starts on the end credits, for example "Light 50"; there is room for a second name;</li>
+    <li><b>INTERMISSION CUE</b>: the one for the intermission, for example "Intermission", again with an optional second name;</li>
+    <li><b>if the end credits command appears several times</b> in the playlist: only the last one of the film counts, or all are shown, with a
+      marker each (the time left is the one to the next). For the intermission the first one from the start of the film counts.</li>
+  </ul>
+
+  <h2 id="trigger">IMS triggers</h2>
+  <p>On Doremi and IMS3000 servers an external signal (for example a button or an alarm connected to the server) can make it run a macro. Each
+    row says: <b>on signal</b> …, <b>run the macro</b> ….</p>
+  <ul class="plain">
+    <li>Those set here apply to <b>all the cinema's playlists</b>: GiuLi writes them into the playlists it sends to the servers.</li>
+    <li>Those of a single playlist are set in the playlist itself, ⚡ IMS triggers row (see <a href="../scalette/#trigger">Shows</a>).</li>
+    <li>If the trigger format of an IMS has not been checked yet, GiuLi keeps them aside and writes them as soon as it finds an IMS switched on.</li>
+  </ul>
+
+  <h2 id="cue-sale">The CUE circle in Shows</h2>
+  <p>In Data › Shows the <b>CUE</b> circle shows all the quick commands read from the cinema's servers, screen by screen: useful to know which
+    screen has which command before putting it in a playlist.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

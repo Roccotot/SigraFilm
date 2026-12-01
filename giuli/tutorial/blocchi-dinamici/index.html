@@ -3,23 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blocchi Dinamici di GiuLi — Tutorial | Sigra Film</title>
+<title>Blocchi Dinamici — Tutorial di GiuLi | Sigra Film</title>
 <meta name="description" content="Come funzionano i Blocchi Dinamici di GiuLi: una scaletta sola che in ogni sala mette i trailer giusti. Combinazioni, sale, DCP innescanti, date, validità, Salva e sincronizza, con un esempio completo.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/blocchi-dinamici/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/blocchi-dinamici/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/blocchi-dinamici/">
 <link rel="icon" href="../../assets/icon.png">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="stylesheet" href="../tutorial.css?v=3">
+<link rel="stylesheet" href="../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a> <a class="lang" href="../../en/blocchi-dinamici/" hreflang="en" title="English"><img src="../../assets/flag-gb.svg" alt="English" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Dati › Scalette e blocchi</span>
+  <h1>Blocchi Dinamici: una scaletta, i trailer giusti in ogni sala</h1>
+  <p class="lead">Un Blocco Dinamico è un pezzo di scaletta che cambia da solo a seconda della sala in cui va: nella sala bambini mette i trailer d'animazione, nelle altre quelli per adulti, prima di un film horror i trailer horror, a Natale quelli di Natale. Prepari la scaletta una volta sola e GiuLi, quando manda lo spettacolo al server, mette in ogni sala le clip giuste.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#differenza">Blocco o Blocco Dinamico?</a></li>
+      <li><a href="#pezzi">I pezzi: combinazioni, sale, DCP, date</a></li>
+      <li><a href="#esempio">Un esempio completo</a></li>
+      <li><a href="#crea">Creare un Blocco Dinamico</a></li>
+      <li><a href="#scaletta">Metterlo in una scaletta</a></li>
+      <li><a href="#scelta">Come GiuLi sceglie la combinazione</a></li>
+      <li><a href="#controlli">I controlli quando salvi</a></li>
+      <li><a href="#modifiche">Cambiare un blocco già in programma</a></li>
+      <li><a href="#casi">Casi tipici e problemi</a></li>
+    </ol>
+  </nav>
+
 <style>
 /* solo per questa guida: indice interno, schema della scelta, tabelle dell'esempio, etichette delle sale */
-.toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-top:22px}
-.toc b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.toc ol{margin:8px 0 0;padding-left:20px;columns:2 220px;column-gap:28px}
-.toc li{margin:3px 0;break-inside:avoid}
-.toc a{color:var(--text2);text-decoration:none}
-.toc a:hover{color:var(--gold)}
-h2{scroll-margin-top:16px}
-h3{font-family:'Sora',sans-serif;font-size:16px;margin:24px 0 8px}
-p{margin:10px 0}
 .s{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#26262a;color:var(--text);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;vertical-align:middle}
 .s.on{background:var(--gold);color:#1a1200}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border);color:var(--text2);white-space:nowrap}
@@ -45,36 +64,7 @@ td.why{color:var(--muted)}
 .flow .no{color:var(--red)}
 .warn{border-color:rgba(239,91,95,.45)}
 .warn b{color:var(--red)}
-kbd{font:inherit;font-size:13px;padding:1px 7px;border:1px solid var(--border);border-radius:6px;background:#111113;white-space:nowrap}
 </style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
-    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a></span>
-  </header>
-
-  <span class="eyebrow">Tutorial · Dati › Scalette e blocchi</span>
-  <h1>Blocchi Dinamici: una scaletta, i trailer giusti in ogni sala</h1>
-  <p class="lead">Un Blocco Dinamico è un pezzo di scaletta che cambia da solo a seconda della sala in cui va: nella sala bambini mette i
-    trailer d'animazione, nelle altre quelli per adulti, prima di un film horror i trailer horror, a Natale quelli di Natale. Prepari la
-    scaletta una volta sola e GiuLi, quando manda lo spettacolo al server, mette in ogni sala le clip giuste.</p>
-
-  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
-    <ol>
-      <li><a href="#differenza">Blocco o Blocco Dinamico?</a></li>
-      <li><a href="#pezzi">I pezzi: combinazioni, sale, DCP, date</a></li>
-      <li><a href="#esempio">Un esempio completo</a></li>
-      <li><a href="#crea">Creare un Blocco Dinamico</a></li>
-      <li><a href="#scaletta">Metterlo in una scaletta</a></li>
-      <li><a href="#scelta">Come GiuLi sceglie la combinazione</a></li>
-      <li><a href="#controlli">I controlli quando salvi</a></li>
-      <li><a href="#modifiche">Cambiare un blocco già in programma</a></li>
-      <li><a href="#casi">Casi tipici e problemi</a></li>
-    </ol>
-  </nav>
-
   <h2 id="differenza">Blocco o Blocco Dinamico?</h2>
   <p>In <b>Dati</b> ci sono due cose che si somigliano:</p>
   <div class="combo">
