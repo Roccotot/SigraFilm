@@ -70,7 +70,9 @@
     <li><b>Last modified</b> and <b>Duration</b>. The +📦 symbol means it contains dynamic blocks and lasts longer in some screens.</li>
   </ul>
   <p>A <b>⚠</b> next to the name says that the playlist is missing at least one clip: red if a clip is not in the TMS, orange if it is in the TMS
-    but missing in some screens (GiuLi copies it by itself when sending). Hover it to read which clips are missing and where.</p>
+    but missing in some screens (GiuLi copies it by itself when sending). Hover it to read which clips are missing and where;
+    tapping it opens the list of missing clips with the copies to make, one tick per clip, and <kbd>⧉ Start copies</kbd>. Clips not in the TMS are
+    copied to the TMS, those missing only in some screens are copied there; GiuLi chooses the source (FTP first, then the TMS or another screen).</p>
   <p>A click on the column name sorts the list; another click sorts it the other way round. The search box finds playlists by name or by film.
     Ticking one or more playlists, the buttons <kbd>⇪ Transfer…</kbd>, <kbd>⧉ Duplicate</kbd> and <kbd>🗑 Delete</kbd> appear.</p>
   <div class="note"><b>Back to the list</b>
@@ -159,8 +161,8 @@
   <h2 id="mancanti">Missing clips (⚠)</h2>
   <p>On every clip of the playlist GiuLi checks where it is:</p>
   <div class="legend"><span><i style="background:var(--red)"></i>red ⚠: not in the TMS</span><span><i style="background:#f08c00"></i>orange ⚠: in the TMS, missing only in some screens</span></div>
-  <p>Hover it to read which screens are missing it. Tapping the ⚠ opens a menu with the explanation and <kbd>Copy this clip…</kbd>: you only choose
-    where to copy it from, and the copy starts. You follow it with the COPIES circle at the top.</p>
+  <p>Hover it to read which screens are missing it. Tapping the ⚠ opens a menu with the explanation and <kbd>Copy this clip…</kbd>: the copy starts
+    straight away. GiuLi chooses where to copy it from: an FTP folder that has it first, then the TMS, then another screen. You follow it with the COPIES circle at the top.</p>
 
   <h2 id="salva">Saving and changing a playlist</h2>
   <ul class="plain">
