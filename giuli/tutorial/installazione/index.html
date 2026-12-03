@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installare GiuLi — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Installare GiuLi su un PC Windows: scaricare GiuLi-Setup.exe, l&#x27;avviso di Windows, le scelte dell&#x27;installatore, il primo accesso e la licenza di Sigra Film.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/installazione/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/installazione/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/installazione/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#primi-passi">Primi passi</a> <a class="lang" href="../en/installazione/" hreflang="en" title="English"><img src="../../assets/flag-gb.svg" alt="English" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Primi passi</span>
+  <h1>Installare GiuLi</h1>
+  <p class="lead">GiuLi si installa su un PC Windows nella rete del cinema, in pochi minuti. Poi si apre dal browser di quel PC, degli altri PC
+    e del tablet. Una configurazione guidata ti fa preparare cinema, sale e dispositivi anche prima di avere la licenza di Sigra Film, che serve per farlo funzionare.</p>
+
+  <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
+    <ol>
+      <li><a href="#pc">Il PC</a></li>
+      <li><a href="#installare">Installare</a></li>
+      <li><a href="#licenza">Primo accesso, configurazione guidata e licenza</a></li>
+      <li><a href="#dopo">Dopo l'installazione</a></li>
+      <li><a href="#togliere">Togliere GiuLi</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="pc">Il PC</h2>
+  <ul class="plain">
+    <li>Windows 10 o 11 a 64 bit, sempre acceso, collegato alla rete dei server di sala.</li>
+    <li>Per installare serve un utente amministratore di Windows. Internet serve solo per scaricare l'installatore: il Python e le librerie
+      che usa GiuLi sono già dentro.</li>
+    <li>Se GiuLi è già installato su quel PC non serve reinstallarlo: si aggiorna da <b>Sistema › PC e GiuLi</b> con
+      <a href="../pc-giuli/#aggiornare">Aggiorna e riavvia</a>. Se trova GiuLi già installato in un'altra cartella, l'installatore lo dice e si
+      ferma, così non nasce una seconda copia senza i dati del cinema; per reinstallarlo davvero si sceglie quella stessa cartella.</li>
+  </ul>
+
+  <h2 id="installare">Installare</h2>
+  <ol class="steps">
+    <li><div><b>Scarica GiuLi-Setup.exe</b>
+      <p>Dalla <a href="../../#scarica">pagina di GiuLi</a>, con <kbd>Scarica GiuLi per Windows</kbd>. È sempre l'ultima versione.</p></div></li>
+    <li><div><b>Aprilo con un doppio clic</b>
+      <p>Se Windows mostra <b>Windows ha protetto il PC</b>, tocca <b>Ulteriori informazioni</b> e poi <kbd>Esegui comunque</kbd>.
+        Succede con i programmi scaricati da internet che Windows non conosce ancora. Poi Windows chiede il permesso di amministratore: <kbd>Sì</kbd>.</p></div></li>
+    <li><div><b>Scegli la cartella</b>
+      <p>Va bene quella proposta, nella cartella dei programmi: <b>C:\Program Files\SigraFilm\GiuLi</b> (in Esplora file "Programmi").
+        GiuLi tiene i dati del cinema in questa cartella.</p></div></li>
+    <li><div><b>Le due scelte</b>
+      <p><b>Avvia GiuLi all'accesso a Windows</b>: consigliato, così dopo un riavvio del PC GiuLi riparte da solo.<br>
+        <b>Apri nel firewall di Windows le porte di GiuLi</b>: consigliato, serve per aprire GiuLi dagli altri PC e dal tablet e per far
+        scaricare i DCP alle sale dal TMS. Vale solo per le reti locali; il firewall resta acceso.</p></div></li>
+    <li><div><b>Fine</b>
+      <p>Con <b>Apri GiuLi</b> spuntato, GiuLi parte e si apre il browser. Sul Desktop c'è il collegamento <b>GiuLi</b>.</p></div></li>
+  </ol>
+
+  <h2 id="licenza">Primo accesso, configurazione guidata e licenza</h2>
+  <ol class="steps">
+    <li><div><b>Entra</b>
+      <p>Il primo accesso è con utente <b>admin</b> e password <b>admin</b>.</p></div></li>
+    <li><div><b>Segui la configurazione guidata</b>
+      <p>Al primo accesso GiuLi propone la <b>configurazione guidata</b>, un passo alla volta: il nome del cinema, quante sale ha, poi per
+        ogni sala il <b>proiettore</b>, il <b>server</b> e l'<b>audio</b> (modello, indirizzo IP, utente e password dove servono).
+        Quello che non c'è o che non sai ancora lo salti con <kbd>Salta</kbd>; alla fine controlli il riepilogo e salvi.
+        Si può fare anche dopo, dal tasto <kbd>Configurazione guidata</kbd> in basso, o aggiungere tutto a mano in <b>Sistema › Impianto</b>.</p></div></li>
+    <li><div><b>Guarda la Panoramica</b>
+      <p>Anche senza licenza GiuLi legge gli apparecchi e mostra la <b>Panoramica</b> con lo stato delle sale, solo da guardare: serve a
+        controllare che indirizzi e dati siano giusti. Indirizzi IP e dispositivi si correggono in <b>Sistema › Impianto</b>. Le altre pagine
+        si attivano con la licenza.</p></div></li>
+    <li><div><b>Manda il codice impianto a Sigra Film</b>
+      <p>In basso c'è il <b>codice impianto</b> di questo PC, con il tasto <kbd>Copia</kbd>. Scrivi ad assistenza@sigrafilm.it con il
+        codice impianto, il nome del cinema e quante sale vuoi collegare. Riceverai la licenza come file .lic.</p></div></li>
+    <li><div><b>Carica la licenza</b>
+      <p>Sempre in basso, con <kbd>Carica licenza…</kbd>. GiuLi la controlla e funziona subito al completo, senza riavvio, con tutto quello
+        che hai già configurato.</p></div></li>
+    <li><div><b>Cambia la password</b>
+      <p>Cambia subito la password di admin, come spiegato in <a href="../primi-passi/#entrare">Entrare in GiuLi</a>.</p></div></li>
+  </ol>
+  <div class="note"><b>La licenza vale per quel PC</b>
+    <p>Il codice impianto cambia se cambi PC: per spostare GiuLi su un altro computer chiedi a Sigra Film una licenza nuova.</p></div>
+
+  <h2 id="dopo">Dopo l'installazione</h2>
+  <ul class="plain">
+    <li><b>Cinema, sale e dispositivi</b>: quelli della configurazione guidata si correggono, e se ne aggiungono altri, in
+      <b>Sistema › Impianto</b> (vedi <a href="../impianto/">Impianto</a>).</li>
+    <li><b>Dagli altri PC e dal tablet</b>: nel browser scrivi <b>http://</b> seguito dall'indirizzo del PC di GiuLi e <b>:8600</b>, per
+      esempio http://192.168.1.20:8600/.</li>
+    <li><b>Aggiornamenti</b>: in <b>Sistema › PC e GiuLi</b>, con <kbd>Aggiorna e riavvia</kbd>. Non serve scaricare di nuovo l'installatore.</li>
+    <li>Se GiuLi si chiude, si riapre con il collegamento sul Desktop. Gli spettacoli già mandati ai server partono comunque: sono i
+      server a proiettarli.</li>
+  </ul>
+
+  <h2 id="togliere">Togliere GiuLi</h2>
+  <p>Da <b>Impostazioni di Windows › App</b>, su <b>GiuLi</b> › <kbd>Disinstalla</kbd>. Si tolgono il programma, i collegamenti e le
+    regole del firewall di GiuLi; i dati del cinema (cartella giuli\CINEMA e giuli\data) restano nella cartella di installazione, così una
+    nuova installazione nella stessa cartella li ritrova.</p>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

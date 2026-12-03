@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installing GiuLi — GiuLi tutorials | Sigra Film</title>
+<meta name="description" content="Installing GiuLi on a Windows PC: downloading GiuLi-Setup.exe, the Windows warning, the installer choices, the first sign-in and the Sigra Film licence.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/installazione/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/installazione/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/installazione/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorials</a> › <a href="../#primi-passi">Getting started</a> <a class="lang" href="../../installazione/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Getting started</span>
+  <h1>Installing GiuLi</h1>
+  <p class="lead">GiuLi is installed on a Windows PC on the cinema network, in a few minutes. Then it opens in the browser of that PC, of the
+    other PCs and of the tablet. A guided setup lets you prepare cinemas, screens and devices even before you have the Sigra Film licence, which is needed to make it work.</p>
+
+  <nav class="toc" aria-label="In this guide"><b>In this guide</b>
+    <ol>
+      <li><a href="#pc">The PC</a></li>
+      <li><a href="#installare">Installing</a></li>
+      <li><a href="#licenza">First sign-in, guided setup and licence</a></li>
+      <li><a href="#dopo">After installing</a></li>
+      <li><a href="#togliere">Removing GiuLi</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="pc">The PC</h2>
+  <ul class="plain">
+    <li>Windows 10 or 11, 64-bit, always on, connected to the network of the screen servers.</li>
+    <li>You need a Windows administrator account to install. Internet is needed only to download the installer: the Python and the libraries
+      GiuLi uses are already inside.</li>
+    <li>If GiuLi is already installed on that PC there is no need to reinstall it: update it from <b>System › PC and GiuLi</b> with
+      <a href="../pc-giuli/#aggiornare">Update and restart</a>. If it finds GiuLi already installed in another folder, the installer says so and
+      stops, so that no second copy without the cinema data is created; to really reinstall it, choose that same folder.</li>
+  </ul>
+
+  <h2 id="installare">Installing</h2>
+  <ol class="steps">
+    <li><div><b>Download GiuLi-Setup.exe</b>
+      <p>From the <a href="../../../en/#download">GiuLi page</a>, with <kbd>Download GiuLi for Windows</kbd>. It is always the latest version.</p></div></li>
+    <li><div><b>Double-click it</b>
+      <p>If Windows shows <b>Windows protected your PC</b>, tap <b>More info</b> and then <kbd>Run anyway</kbd>. This happens with
+        programs downloaded from the internet that Windows does not know yet. Then Windows asks for administrator permission: <kbd>Yes</kbd>.</p></div></li>
+    <li><div><b>Choose the folder</b>
+      <p>The suggested one, in the programs folder, is fine: <b>C:\Program Files\SigraFilm\GiuLi</b>.
+        GiuLi keeps the cinema data in this folder.</p></div></li>
+    <li><div><b>The two choices</b>
+      <p><b>Start GiuLi when signing in to Windows</b>: recommended, so GiuLi restarts by itself after the PC is restarted.<br>
+        <b>Open GiuLi's ports in the Windows firewall</b>: recommended, needed to open GiuLi from other PCs and the tablet and to let the
+        screens download DCPs from the TMS. It applies to local networks only; the firewall stays on.</p></div></li>
+    <li><div><b>Finish</b>
+      <p>With <b>Open GiuLi</b> ticked, GiuLi starts and the browser opens. There is a <b>GiuLi</b> shortcut on the Desktop.</p></div></li>
+  </ol>
+
+  <h2 id="licenza">First sign-in, guided setup and licence</h2>
+  <ol class="steps">
+    <li><div><b>Sign in</b>
+      <p>The first sign-in is with user <b>admin</b> and password <b>admin</b>.</p></div></li>
+    <li><div><b>Follow the guided setup</b>
+      <p>At the first sign-in GiuLi offers the <b>guided setup</b>, one step at a time: the cinema name, how many screens it has, then for
+        each screen the <b>projector</b>, the <b>server</b> and the <b>audio</b> (model, IP address, user and password where needed).
+        What is not there, or what you do not know yet, you skip with <kbd>Skip</kbd>; at the end you check the summary and save.
+        You can also do it later, with the <kbd>Guided setup</kbd> button at the bottom, or add everything by hand in <b>System › Setup</b>.</p></div></li>
+    <li><div><b>Look at the Overview</b>
+      <p>Even without a licence GiuLi reads the devices and shows the <b>Overview</b> with the status of the screens, view only: it helps you
+        check that addresses and data are right. IP addresses and devices are corrected in <b>System › Setup</b>. The other pages are enabled
+        with the licence.</p></div></li>
+    <li><div><b>Send the installation code to Sigra Film</b>
+      <p>At the bottom there is the <b>installation code</b> of this PC, with the <kbd>Copy</kbd> button. Write to assistenza@sigrafilm.it
+        with the installation code, the cinema name and how many screens you want to connect. You will receive the licence as a .lic file.</p></div></li>
+    <li><div><b>Load the licence</b>
+      <p>Again at the bottom, with <kbd>Load license…</kbd>. GiuLi checks it and works fully right away, without restarting, with everything
+        you have already set up.</p></div></li>
+    <li><div><b>Change the password</b>
+      <p>Change the admin password right away, as explained in <a href="../primi-passi/#entrare">Signing in to GiuLi</a>.</p></div></li>
+  </ol>
+  <div class="note"><b>The licence is for that PC</b>
+    <p>The installation code changes if you change PC: to move GiuLi to another computer, ask Sigra Film for a new licence.</p></div>
+
+  <h2 id="dopo">After installing</h2>
+  <ul class="plain">
+    <li><b>Cinemas, screens and devices</b>: those of the guided setup are corrected, and more are added, in <b>System › Setup</b>
+      (see <a href="../impianto/">Setup</a>).</li>
+    <li><b>From other PCs and the tablet</b>: in the browser type <b>http://</b> followed by the address of the GiuLi PC and <b>:8600</b>,
+      for example http://192.168.1.20:8600/.</li>
+    <li><b>Updates</b>: in <b>System › PC and GiuLi</b>, with <kbd>Update and restart</kbd>. There is no need to download the installer again.</li>
+    <li>If GiuLi closes, reopen it with the Desktop shortcut. The shows already sent to the servers start anyway: the servers play them.</li>
+  </ul>
+
+  <h2 id="togliere">Removing GiuLi</h2>
+  <p>From <b>Windows Settings › Apps</b>, on <b>GiuLi</b> › <kbd>Uninstall</kbd>. The program, the shortcuts and GiuLi's firewall rules are
+    removed; the cinema data (folders giuli\CINEMA and giuli\data) stay in the installation folder, so a new installation in the same folder
+    finds them again.</p>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
