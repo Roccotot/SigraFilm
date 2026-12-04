@@ -30,6 +30,7 @@
       <li><a href="#contenuti">Adding content</a></li>
       <li><a href="#comandi">Commands at the right point</a></li>
       <li><a href="#film">The feature: intermission and end credits</a></li>
+      <li><a href="#crea-film">Create feature playlist</a></li>
       <li><a href="#blocchi">Blocks, dynamic blocks, intermission</a></li>
       <li><a href="#trigger">IMS triggers</a></li>
       <li><a href="#mancanti">Missing clips (⚠)</a></li>
@@ -76,7 +77,7 @@
     tapping it opens the list of missing clips with the copies to make, one tick per clip, and <kbd>⧉ Start copies</kbd>. The clips are copied
     to the TMS (when sending, GiuLi takes them to the screens); GiuLi chooses the source (an FTP folder first, then a screen that has them).</p>
   <p>A click on the column name sorts the list; another click sorts it the other way round. The search box finds playlists by name or by film.
-    Ticking one or more playlists, the buttons <kbd>⇪ Transfer…</kbd>, <kbd>⧉ Duplicate</kbd> and <kbd>🗑 Delete</kbd> appear.</p>
+    At the top there is also <kbd>🎬 Create feature playlist</kbd> (see <a href="#crea-film">Create feature playlist</a>). Ticking one or more playlists, the buttons <kbd>⇪ Transfer…</kbd>, <kbd>⧉ Duplicate</kbd> and <kbd>🗑 Delete</kbd> appear.</p>
   <div class="note"><b>Back to the list</b>
     <p>Inside a playlist, <kbd>← Shows</kbd> takes you back to the list. The same happens pressing <b>Shows</b> again in the top menu. If there are
       unsaved changes, GiuLi first asks whether you want to leave without saving.</p></div>
@@ -163,6 +164,22 @@
   <p>GiuLi remembers the last window filled in with <kbd>OK</kbd> in that cinema (times, cues, intermission playlist, going back): the next
     time it opens already like that, also from another PC or the tablet with the same user. The format on resume follows the new feature
     instead, if the DCP name says it.</p>
+
+  <h2 id="crea-film">Create feature playlist</h2>
+  <p>In the playlist list the <kbd>🎬 Create feature playlist</kbd> button prepares a feature's playlist in one go, starting from a template
+    playlist (for example the one with ads and trailers you use every evening). The window asks for:</p>
+  <ul class="plain">
+    <li><b>Name of the new playlist</b>: suggested from the feature name, you can change it;</li>
+    <li><b>Template playlist</b> (locked ones come first) and <b>Where the feature goes</b>: at the top, between two clips of the template or at
+      the end;</li>
+    <li><b>Feature</b>: the feature's DCP, and its <b>format</b> (Flat or Scope), read from the DCP name; if the name does not say, you choose it;</li>
+    <li><b>Dynamic block before the feature</b>: one for Flat features and one for Scope features. GiuLi puts the one matching the feature's
+      format right before the feature;</li>
+    <li><b>Intermission, Doremi Intermission and end credits</b>, as in the feature window (see above).</li>
+  </ul>
+  <p><kbd>Create</kbd> makes the new playlist (the template stays as it was; its IMS triggers go to the new one too) and opens it. GiuLi
+    remembers the whole window: next time it opens with the choices of the last playlist made in that cinema, also from another PC or the
+    tablet with the same user.</p>
 
   <h2 id="blocchi">Blocks, dynamic blocks, intermission</h2>
   <div class="note"><b>Blocks tab</b>

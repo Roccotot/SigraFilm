@@ -30,6 +30,7 @@
       <li><a href="#contenuti">Mettere i contenuti</a></li>
       <li><a href="#comandi">Comandi nel punto giusto</a></li>
       <li><a href="#film">Il film: intervallo e titoli di coda</a></li>
+      <li><a href="#crea-film">Crea playlist film</a></li>
       <li><a href="#blocchi">Blocchi, Blocchi Dinamici, intervallo</a></li>
       <li><a href="#trigger">Trigger dell'IMS</a></li>
       <li><a href="#mancanti">Le clip che mancano (⚠)</a></li>
@@ -76,7 +77,7 @@
     toccandolo si apre l'elenco delle clip mancanti con le copie da fare, una spunta per clip, e <kbd>⧉ Avvia copie</kbd>. Le clip si copiano nel
     TMS (all'invio GiuLi le porta nelle sale); l'origine la sceglie GiuLi (prima una cartella FTP, poi una sala che le ha).</p>
   <p>Un clic sul nome della colonna ordina l'elenco; un altro clic lo ordina al contrario. La casella di ricerca trova le scalette per nome o
-    per film. Spuntando una o più scalette compaiono i tasti <kbd>⇪ Trasferisci…</kbd>, <kbd>⧉ Duplica</kbd> e <kbd>🗑 Elimina</kbd>.</p>
+    per film. In alto c'è anche <kbd>🎬 Crea playlist film</kbd> (vedi <a href="#crea-film">Crea playlist film</a>). Spuntando una o più scalette compaiono i tasti <kbd>⇪ Trasferisci…</kbd>, <kbd>⧉ Duplica</kbd> e <kbd>🗑 Elimina</kbd>.</p>
   <div class="note"><b>Tornare all'elenco</b>
     <p>Dentro una scaletta, <kbd>← Scalette</kbd> riporta all'elenco. Lo stesso succede ripremendo <b>Scalette</b> nel menu in alto. Se ci
       sono modifiche non salvate, GiuLi chiede prima se vuoi uscire senza salvare.</p></div>
@@ -163,6 +164,21 @@
   <p>GiuLi ricorda l'ultima finestra compilata con <kbd>OK</kbd> in quel cinema (tempi, cue, scaletta dell'intervallo, ritorno indietro):
     la volta dopo si apre già così, anche da un altro PC o dal tablet con lo stesso utente. Il formato alla ripresa invece segue il film
     nuovo, se il nome del DCP lo dice.</p>
+
+  <h2 id="crea-film">Crea playlist film</h2>
+  <p>Nell'elenco delle scalette il tasto <kbd>🎬 Crea playlist film</kbd> prepara in un colpo la scaletta di un film partendo da una scaletta
+    modello (per esempio quella con pubblicità e trailer che usi ogni sera). La finestra chiede:</p>
+  <ul class="plain">
+    <li><b>Nome della nuova playlist</b>: proposto dal nome del film, si può cambiare;</li>
+    <li><b>Playlist modello</b> (quelle col lucchetto sono le prime) e <b>Dove va il film</b>: in cima, tra due clip del modello o in fondo;</li>
+    <li><b>Film</b>: il DCP del film, e il suo <b>formato</b> (Flat o Scope), letto dal nome del DCP; se il nome non lo dice lo scegli tu;</li>
+    <li><b>Blocco dinamico prima del film</b>: uno per i film Flat e uno per i film Scope. GiuLi mette subito prima del film quello del
+      formato del film;</li>
+    <li><b>Intervallo, Doremi Intermission e titoli di coda</b>, come nella finestra del film (vedi sopra).</li>
+  </ul>
+  <p><kbd>Crea</kbd> fa la scaletta nuova (il modello resta com'era, anche i suoi trigger dell'IMS passano alla nuova) e la apre. GiuLi
+    ricorda tutta la finestra: la volta dopo si apre con le scelte dell'ultima scaletta fatta in quel cinema, anche da un altro PC o dal
+    tablet con lo stesso utente.</p>
 
   <h2 id="blocchi">Blocchi, Blocchi Dinamici, intervallo</h2>
   <div class="note"><b>Scheda Blocchi</b>
