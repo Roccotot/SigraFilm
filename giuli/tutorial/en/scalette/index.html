@@ -66,8 +66,9 @@
     playlists) and one circle per screen (the playlists on that screen's server). Below, with TMS chosen, the list of GiuLi playlists, with these
     columns:</p>
   <ul class="plain">
-    <li><b>🔒</b>: the lock (see <a href="#lucchetto">Locked playlists</a>); locked ones are always at the top of the list. Next to it, the
-      <b>FLAT</b> or <b>SCOPE</b> tag of the base playlists (see <a href="#crea-film">Create feature playlist</a>);</li>
+    <li><b>🔒, F, S</b>: the playlist is locked (see <a href="#lucchetto">Locked playlists</a>); <b>F</b> and <b>S</b> are the base playlists
+      for Flat and Scope features (see <a href="#crea-film">Create feature playlist</a>). At the top of the list there are always F, S and then
+      the other locked ones;</li>
     <li><b>Title</b>: the playlist name;</li>
     <li><b>Film</b>: the film it contains;</li>
     <li><b>KDM</b>: for each screen whether the film key is there and valid; "not needed" if the film is not encrypted;</li>
@@ -169,11 +170,10 @@
   <h2 id="crea-film">Create feature playlist</h2>
   <p>In the playlist list the <kbd>🎬 Create feature playlist</kbd> button prepares a new feature's playlist in one go, starting from a
     <b>base playlist</b>: usually one for Flat features and one for Scope features, with ads and dynamic blocks.</p>
-  <div class="note"><b>First, only once: the Flat or Scope tag</b>
-    <p>Open the base playlist for Flat features and, in the bar at the top, choose <kbd>Base for Flat features</kbd>; do the same with the one
-      for Scope features and <kbd>Base for Scope features</kbd>. It works even if the playlist is locked. Each cinema has only one Flat base
-      and one Scope base: if you give it to another playlist, GiuLi asks for confirmation and removes it from the first. In the list the
-      <b>FLAT</b> or <b>SCOPE</b> tag appears next to the lock. To remove it choose <kbd>Base: none</kbd>.</p></div>
+  <div class="note"><b>First, only once: F and S</b>
+    <p>Open the base playlist for Flat features and in the drop-down menu at the top choose <kbd>F · Base for Flat features</kbd>; do the same
+      with the one for Scope features and <kbd>S · Base for Scope features</kbd>. F and S playlists are locked too, as with the lock. Each
+      cinema has only one F and one S: if you give it to another playlist, GiuLi asks for confirmation and the first one stays just locked.</p></div>
   <ol class="steps">
     <li><div><b>Choose the feature</b>
       <p>GiuLi reads from the DCP name whether the feature is Flat or Scope and on the right puts the right base playlist by itself ("Chosen by
@@ -186,7 +186,7 @@
       <p>As in the feature window (see above): cue and time of the intermission, Doremi Intermission, cue and time of the end credits.</p></div></li>
   </ol>
   <p><kbd>Create</kbd> makes the new playlist and opens it; the base stays as it was (its IMS triggers go to the new one too; the new one starts
-    unlocked and without a tag). GiuLi remembers everything: next time you find the feature, the intermission and the end credits, and for
+    unlocked, without F or S). GiuLi remembers everything: next time you find the feature, the intermission and the end credits, and for
     each base playlist the point where you put the feature. It applies to that cinema, also from another PC or the tablet with the same user.</p>
 
   <h2 id="blocchi">Blocks, dynamic blocks, intermission</h2>
@@ -229,11 +229,13 @@
   <p>The playlists you use as templates to create new ones, or as a Doremi Intermission, can be <b>locked</b>: they become read-only and
     cannot be changed by mistake.</p>
   <ul class="plain">
-    <li>Open the playlist and tap <kbd>🔓 Lock</kbd>: it becomes <kbd>🔒 Locked</kbd>. In the list the playlist has the 🔒 in its column and
-      moves to the top, with the other locked ones. The lock in the list is only shown: you lock and unlock inside the playlist.</li>
+    <li>Open the playlist and in the drop-down menu at the top choose <kbd>🔒 Locked</kbd> (or <kbd>F · Base for Flat features</kbd>,
+      <kbd>S · Base for Scope features</kbd>: they are locked too). In the list the playlist has 🔒, F or S in its column and moves to the top,
+      with the other locked ones. The column in the list is only shown: you change it inside the playlist.</li>
     <li>A locked playlist can be opened and viewed, but not saved over, renamed or deleted. You can use it with <kbd>Save as…</kbd> to
       create a new one (the new one starts unlocked), send it to a screen and use it in shows.</li>
-    <li>To change it open it, tap <kbd>🔒 Locked</kbd> and confirm <kbd>Unlock</kbd>.</li>
+    <li>To change it open it, choose <kbd>🔓 Unlocked</kbd> in the drop-down menu and confirm <kbd>Unlock</kbd>. An F or S playlist that
+      becomes unlocked is no longer the base for Flat or Scope features.</li>
     <li>In the Doremi Intermission window and in the feature window, locked playlists are the first of the list.</li>
   </ul>
 

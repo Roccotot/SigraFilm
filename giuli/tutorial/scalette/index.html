@@ -66,8 +66,9 @@
     GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di
     GiuLi, con queste colonne:</p>
   <ul class="plain">
-    <li><b>🔒</b>: il lucchetto (vedi <a href="#lucchetto">Scalette col lucchetto</a>); quelle bloccate stanno sempre in cima all'elenco.
-      Accanto, il bollino <b>FLAT</b> o <b>SCOPE</b> delle scalette base (vedi <a href="#crea-film">Crea playlist film</a>);</li>
+    <li><b>🔒, F, S</b>: la scaletta è bloccata (vedi <a href="#lucchetto">Scalette col lucchetto</a>); <b>F</b> e <b>S</b> sono le scalette
+      base dei film Flat e Scope (vedi <a href="#crea-film">Crea playlist film</a>). In cima all'elenco ci sono sempre la F, la S e poi le
+      altre bloccate;</li>
     <li><b>Titolo</b>: il nome della scaletta;</li>
     <li><b>Film</b>: il film che contiene;</li>
     <li><b>KDM</b>: per ogni sala se la chiave del film c'è ed è valida; "non serve" se il film non è criptato;</li>
@@ -169,11 +170,10 @@
   <h2 id="crea-film">Crea playlist film</h2>
   <p>Nell'elenco delle scalette il tasto <kbd>🎬 Crea playlist film</kbd> prepara in un colpo la scaletta di un nuovo film partendo da una
     <b>scaletta base</b>: di solito una per i film Flat e una per i film Scope, con pubblicità e blocchi dinamici.</p>
-  <div class="note"><b>Prima, una volta sola: il bollino Flat o Scope</b>
-    <p>Apri la scaletta base dei film Flat e, nella barra in alto, scegli <kbd>Base dei film Flat</kbd>; fai lo stesso con quella dei film
-      Scope e <kbd>Base dei film Scope</kbd>. Si può fare anche se la scaletta ha il lucchetto. In ogni cinema c'è una sola base Flat e una
-      sola base Scope: se la dai a un'altra scaletta, GiuLi chiede conferma e la toglie alla prima. Nell'elenco il bollino
-      <b>FLAT</b> o <b>SCOPE</b> si vede accanto al lucchetto. Per toglierlo scegli <kbd>Base: nessuna</kbd>.</p></div>
+  <div class="note"><b>Prima, una volta sola: F e S</b>
+    <p>Apri la scaletta base dei film Flat e nel menu a tendina in alto scegli <kbd>F · Base dei film Flat</kbd>; fai lo stesso con quella
+      dei film Scope e <kbd>S · Base dei film Scope</kbd>. Le scalette F e S sono anche bloccate, come col lucchetto. In ogni cinema c'è una
+      sola F e una sola S: se la dai a un'altra scaletta, GiuLi chiede conferma e la prima resta col solo lucchetto.</p></div>
   <ol class="steps">
     <li><div><b>Scegli il film</b>
       <p>GiuLi legge dal nome del DCP se il film è Flat o Scope e a destra mette da sola la scaletta base giusta ("Scelta da GiuLi").
@@ -185,7 +185,7 @@
       <p>Come nella finestra del film (vedi sopra): cue e tempo dell'intervallo, Doremi Intermission, cue e tempo dei titoli di coda.</p></div></li>
   </ol>
   <p><kbd>Crea</kbd> fa la scaletta nuova e la apre; la base resta com'era (anche i suoi trigger dell'IMS passano alla nuova; la nuova
-    nasce senza lucchetto e senza bollino). GiuLi ricorda tutto: la volta dopo ritrovi il film, l'intervallo e i titoli di coda, e per ogni
+    nasce libera, senza lucchetto né F o S). GiuLi ricorda tutto: la volta dopo ritrovi il film, l'intervallo e i titoli di coda, e per ogni
     scaletta base il punto dove avevi messo il film. Vale in quel cinema, anche da un altro PC o dal tablet con lo stesso utente.</p>
 
   <h2 id="blocchi">Blocchi, Blocchi Dinamici, intervallo</h2>
@@ -228,11 +228,13 @@
   <p>Le scalette che usi come modello per crearne di nuove, o come Doremi Intermission, si possono bloccare col <b>lucchetto</b>: diventano
     di sola lettura e non si cambiano per sbaglio.</p>
   <ul class="plain">
-    <li>Apri la scaletta e tocca <kbd>🔓 Blocca</kbd>: diventa <kbd>🔒 Bloccata</kbd>. Nell'elenco la scaletta ha il 🔒 nella sua colonna
-      e sale in cima, con le altre bloccate. Il lucchetto dell'elenco è solo da guardare: si mette e si toglie dentro la scaletta.</li>
+    <li>Apri la scaletta e nel menu a tendina in alto scegli <kbd>🔒 Bloccata</kbd> (o <kbd>F · Base dei film Flat</kbd>,
+      <kbd>S · Base dei film Scope</kbd>: sono bloccate anche loro). Nell'elenco la scaletta ha 🔒, F o S nella sua colonna e sale in cima,
+      con le altre bloccate. La colonna dell'elenco è solo da guardare: si cambia dentro la scaletta.</li>
     <li>Una scaletta bloccata si apre e si guarda, ma non si salva sopra, non si rinomina e non si elimina. Si può usare con
       <kbd>Salva con nome…</kbd> per crearne una nuova (la nuova nasce senza lucchetto), mandare in sala e usare negli spettacoli.</li>
-    <li>Per cambiarla aprila, tocca <kbd>🔒 Bloccata</kbd> e conferma <kbd>Togli il lucchetto</kbd>.</li>
+    <li>Per cambiarla aprila, scegli <kbd>🔓 Libera</kbd> nel menu a tendina e conferma <kbd>Togli il lucchetto</kbd>. Una scaletta F o S
+      tornando libera non è più la base dei film Flat o Scope.</li>
     <li>Nella finestra del Doremi Intermission e in quella del film le scalette col lucchetto sono le prime della lista.</li>
   </ul>
 
