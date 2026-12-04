@@ -29,6 +29,7 @@
       <li><a href="#crea">Creating a playlist</a></li>
       <li><a href="#contenuti">Adding content</a></li>
       <li><a href="#comandi">Commands at the right point</a></li>
+      <li><a href="#film">The feature: intermission and end credits</a></li>
       <li><a href="#blocchi">Blocks, dynamic blocks, intermission</a></li>
       <li><a href="#trigger">IMS triggers</a></li>
       <li><a href="#mancanti">Missing clips (⚠)</a></li>
@@ -140,6 +141,21 @@
   </div>
   <p>To change a command already placed, open it from its row: in <b>Point</b> choose "At the point where it is inserted", "From the start of the
     clip above" or "Before the end of the clip above", and the time.</p>
+
+  <h2 id="film">The feature: intermission and end credits</h2>
+  <p>When you put a <b>feature</b> in the playlist (by dragging it, with a click or with your finger), GiuLi opens a window with the length of
+    the feature and three parts. Times count from the start of the feature; where you leave the time at zero nothing is added.</p>
+  <ul class="plain">
+    <li><b>Intermission</b>: the time and the cue to run at that point, for cinemas that do the intermission with a server command. It works
+      on all servers (Doremi, IMS3000, Barco, Christie).</li>
+    <li><b>Doremi Intermission</b>: if you choose one of your existing playlists, at the same point the server plays that playlist and then
+      resumes the feature. You can say how many seconds to go back and which macro to run when it resumes. Leaving "— None —" adds nothing.
+      Doremi and IMS3000 only.</li>
+    <li><b>End credits</b>: the time and the cue to run, for example lights at 50%.</li>
+  </ul>
+  <p>The cues already chosen in the window are the ones set in <a href="../cue-comandi/#segnaposti">System › Cues and commands</a> (end credits
+    cue and intermission cue), if the servers have them: you change them there, once for all. Press <kbd>OK</kbd> to put the commands under the
+    feature, or <kbd>Skip</kbd> to add just the feature. You can change them later from their row with ✎.</p>
 
   <h2 id="blocchi">Blocks, dynamic blocks, intermission</h2>
   <div class="note"><b>Blocks tab</b>

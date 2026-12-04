@@ -29,6 +29,7 @@
       <li><a href="#crea">Creare una scaletta</a></li>
       <li><a href="#contenuti">Mettere i contenuti</a></li>
       <li><a href="#comandi">Comandi nel punto giusto</a></li>
+      <li><a href="#film">Il film: intervallo e titoli di coda</a></li>
       <li><a href="#blocchi">Blocchi, Blocchi Dinamici, intervallo</a></li>
       <li><a href="#trigger">Trigger dell'IMS</a></li>
       <li><a href="#mancanti">Le clip che mancano (⚠)</a></li>
@@ -140,6 +141,21 @@
   </div>
   <p>Per cambiare un comando già messo, aprilo dalla sua riga: in <b>Punto</b> scegli "Nel punto in cui è inserita", "Dall'inizio della clip
     sopra" o "Prima della fine della clip sopra", e il tempo.</p>
+
+  <h2 id="film">Il film: intervallo e titoli di coda</h2>
+  <p>Quando metti un <b>film</b> nella scaletta (trascinandolo, con un clic o col dito), GiuLi apre una finestra con la durata del film e
+    tre parti. I tempi si contano dall'inizio del film; dove lasci il tempo a zero non si mette niente.</p>
+  <ul class="plain">
+    <li><b>Intervallo</b>: il tempo e la cue da eseguire in quel punto, per i cinema che fanno l'intervallo con un comando del server. Vale
+      per tutti i server (Doremi, IMS3000, Barco, Christie).</li>
+    <li><b>Doremi Intermission</b>: se scegli una delle scalette che hai già, nello stesso punto il server proietta quella scaletta e poi
+      riprende il film. Puoi dire di quanti secondi tornare indietro e quale macro eseguire alla ripresa. Lasciando "— Nessuno —" non si
+      mette. Solo per Doremi e IMS3000.</li>
+    <li><b>Titoli di coda</b>: il tempo e la cue da eseguire, per esempio le luci al 50%.</li>
+  </ul>
+  <p>Le cue già scelte nella finestra sono quelle indicate in <a href="../cue-comandi/#segnaposti">Sistema › Cue e comandi</a> (cue dei
+    titoli di coda e cue dell'intervallo), se ci sono sui server: si cambiano lì, una volta per tutte. Premi <kbd>OK</kbd> per mettere i
+    comandi sotto il film, oppure <kbd>Salta</kbd> per mettere solo il film. Dopo si cambiano dalla loro riga con ✎.</p>
 
   <h2 id="blocchi">Blocchi, Blocchi Dinamici, intervallo</h2>
   <div class="note"><b>Scheda Blocchi</b>
