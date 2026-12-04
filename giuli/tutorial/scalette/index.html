@@ -34,6 +34,7 @@
       <li><a href="#trigger">Trigger dell'IMS</a></li>
       <li><a href="#mancanti">Le clip che mancano (⚠)</a></li>
       <li><a href="#salva">Salvare e cambiare una scaletta</a></li>
+      <li><a href="#lucchetto">Scalette col lucchetto (sola lettura)</a></li>
       <li><a href="#trasferisci">Mandarla in sala o sulla chiavetta</a></li>
       <li><a href="#server">Le scalette dei server di sala</a></li>
       <li><a href="#domande">Domande frequenti</a></li>
@@ -64,6 +65,7 @@
     GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di
     GiuLi, con queste colonne:</p>
   <ul class="plain">
+    <li><b>🔒</b>: il lucchetto (vedi <a href="#lucchetto">Scalette col lucchetto</a>); quelle bloccate stanno sempre in cima all'elenco;</li>
     <li><b>Titolo</b>: il nome della scaletta;</li>
     <li><b>Film</b>: il film che contiene;</li>
     <li><b>KDM</b>: per ogni sala se la chiave del film c'è ed è valida; "non serve" se il film non è criptato;</li>
@@ -192,6 +194,18 @@
   <div class="note"><b>Una sola volta, solo per uno spettacolo</b>
     <p>Se vuoi cambiare la scaletta di un solo orario senza toccare le altre, non modificarla qui: apri lo spettacolo in Programmazione e usa
       "Modifica solo questo spettacolo".</p></div>
+
+  <h2 id="lucchetto">Scalette col lucchetto (sola lettura)</h2>
+  <p>Le scalette che usi come modello per crearne di nuove, o come Doremi Intermission, si possono bloccare col <b>lucchetto</b>: diventano
+    di sola lettura e non si cambiano per sbaglio.</p>
+  <ul class="plain">
+    <li>Nell'elenco tocca il lucchetto 🔓 della scaletta: diventa 🔒 e la scaletta sale in cima all'elenco, con le altre bloccate.
+      Dentro la scaletta c'è lo stesso tasto, <kbd>🔓 Blocca</kbd>.</li>
+    <li>Una scaletta bloccata si apre e si guarda, ma non si salva sopra, non si rinomina e non si elimina. Si può usare con
+      <kbd>Salva con nome…</kbd> per crearne una nuova (la nuova nasce senza lucchetto), mandare in sala e usare negli spettacoli.</li>
+    <li>Per cambiarla tocca 🔒 e conferma <kbd>Togli il lucchetto</kbd>.</li>
+    <li>Nella finestra del Doremi Intermission e in quella del film le scalette col lucchetto sono le prime della lista.</li>
+  </ul>
 
   <h2 id="trasferisci">Mandarla in sala o sulla chiavetta</h2>
   <p>Gli spettacoli programmati da GiuLi scrivono la scaletta sul server da soli. Se vuoi metterla su un server senza programmare niente, o
