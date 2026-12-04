@@ -66,7 +66,8 @@
     GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di
     GiuLi, con queste colonne:</p>
   <ul class="plain">
-    <li><b>🔒</b>: il lucchetto (vedi <a href="#lucchetto">Scalette col lucchetto</a>); quelle bloccate stanno sempre in cima all'elenco;</li>
+    <li><b>🔒</b>: il lucchetto (vedi <a href="#lucchetto">Scalette col lucchetto</a>); quelle bloccate stanno sempre in cima all'elenco.
+      Accanto, il bollino <b>FLAT</b> o <b>SCOPE</b> delle scalette base (vedi <a href="#crea-film">Crea playlist film</a>);</li>
     <li><b>Titolo</b>: il nome della scaletta;</li>
     <li><b>Film</b>: il film che contiene;</li>
     <li><b>KDM</b>: per ogni sala se la chiave del film c'è ed è valida; "non serve" se il film non è criptato;</li>
@@ -167,18 +168,25 @@
 
   <h2 id="crea-film">Crea playlist film</h2>
   <p>Nell'elenco delle scalette il tasto <kbd>🎬 Crea playlist film</kbd> prepara in un colpo la scaletta di un nuovo film partendo da una
-    scaletta <a href="#lucchetto">col lucchetto</a>, per esempio una per i film Flat e una per i film Scope. Si fa in due pagine.</p>
-  <ul class="plain">
-    <li><b>Prima pagina</b>: tocca la scaletta col lucchetto da usare. Quella usata l'ultima volta è segnata con "l'ultima usata". Se non hai
-      scalette col lucchetto, GiuLi te lo dice: metti prima il lucchetto alle scalette che usi come base.</li>
-    <li><b>Seconda pagina</b>: scegli il <b>film</b> (il nome della nuova scaletta viene dal film e si può cambiare), <b>dove va il film</b>
-      (in cima, tra due clip o blocchi della scaletta, o in fondo) e, come nella finestra del film, <b>intervallo, Doremi Intermission e
-      titoli di coda</b>. Se dal nome del DCP il film sembra Scope e la scaletta è quella Flat (o il contrario), GiuLi lo avvisa.
-      <kbd>← Torna indietro</kbd> riporta alla prima pagina.</li>
-  </ul>
-  <p><kbd>Crea</kbd> fa la scaletta nuova e la apre; quella col lucchetto resta com'era (anche i suoi trigger dell'IMS passano alla nuova).
-    GiuLi ricorda tutto: la volta dopo ritrovi l'ultima scaletta usata, il film, l'intervallo e i titoli di coda, e per ogni scaletta col
-    lucchetto il punto dove avevi messo il film. Vale in quel cinema, anche da un altro PC o dal tablet con lo stesso utente.</p>
+    <b>scaletta base</b>: di solito una per i film Flat e una per i film Scope, con pubblicità e blocchi dinamici.</p>
+  <div class="note"><b>Prima, una volta sola: il bollino Flat o Scope</b>
+    <p>Apri la scaletta base dei film Flat e, nella barra in alto, scegli <kbd>Base dei film Flat</kbd>; fai lo stesso con quella dei film
+      Scope e <kbd>Base dei film Scope</kbd>. Si può fare anche se la scaletta ha il lucchetto. In ogni cinema c'è una sola base Flat e una
+      sola base Scope: se la dai a un'altra scaletta, GiuLi chiede conferma e la toglie alla prima. Nell'elenco il bollino
+      <b>FLAT</b> o <b>SCOPE</b> si vede accanto al lucchetto. Per toglierlo scegli <kbd>Base: nessuna</kbd>.</p></div>
+  <ol class="steps">
+    <li><div><b>Scegli il film</b>
+      <p>GiuLi legge dal nome del DCP se il film è Flat o Scope e a destra mette da sola la scaletta base giusta ("Scelta da GiuLi").
+        Puoi cambiarla a mano: nel menu ci sono le basi e le scalette col lucchetto. Se il film sembra Scope e scegli la base Flat (o il
+        contrario), GiuLi lo avvisa. Se il nome del DCP non dice il formato, la scaletta la scegli tu.</p></div></li>
+    <li><div><b>Dove va il film</b>
+      <p>In cima, tra due clip o blocchi della scaletta base, o in fondo. Il nome della nuova scaletta viene dal film e si può cambiare.</p></div></li>
+    <li><div><b>Intervallo e titoli di coda</b>
+      <p>Come nella finestra del film (vedi sopra): cue e tempo dell'intervallo, Doremi Intermission, cue e tempo dei titoli di coda.</p></div></li>
+  </ol>
+  <p><kbd>Crea</kbd> fa la scaletta nuova e la apre; la base resta com'era (anche i suoi trigger dell'IMS passano alla nuova; la nuova
+    nasce senza lucchetto e senza bollino). GiuLi ricorda tutto: la volta dopo ritrovi il film, l'intervallo e i titoli di coda, e per ogni
+    scaletta base il punto dove avevi messo il film. Vale in quel cinema, anche da un altro PC o dal tablet con lo stesso utente.</p>
 
   <h2 id="blocchi">Blocchi, Blocchi Dinamici, intervallo</h2>
   <div class="note"><b>Scheda Blocchi</b>
