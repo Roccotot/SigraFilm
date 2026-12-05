@@ -66,9 +66,10 @@
     GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di
     GiuLi, con queste colonne:</p>
   <ul class="plain">
-    <li><b>🔒, F, S, ☀️, 🌙</b>: la scaletta è bloccata (vedi <a href="#lucchetto">Scalette col lucchetto</a>); <b>F</b> e <b>S</b> sono le
-      scalette base dei film Flat e Scope (vedi <a href="#crea-film">Crea playlist film</a>), ☀️ e 🌙 le scalette PRE e POST di
-      <a href="../automatismi/#pre-post">Automatismi</a>. In cima all'elenco ci sono sempre la F, la S, ☀️, 🌙 e poi le altre bloccate;</li>
+    <li><b>🔒, F, S, I, ☀️, 🌙</b>: la scaletta è bloccata (vedi <a href="#lucchetto">Scalette col lucchetto</a>); <b>F</b> e <b>S</b> sono le
+      scalette base dei film Flat e Scope (vedi <a href="#crea-film">Crea playlist film</a>), <b>I</b> la scaletta dell'intervallo, ☀️ e 🌙
+      le scalette PRE e POST di <a href="../automatismi/#pre-post">Automatismi</a>. In cima all'elenco ci sono sempre la F, la S, la I, ☀️,
+      🌙 e poi le altre bloccate;</li>
     <li><b>Titolo</b>: il nome della scaletta;</li>
     <li><b>Film</b>: il film che contiene;</li>
     <li><b>KDM</b>: per ogni sala se la chiave del film c'è ed è valida; "non serve" se il film non è criptato;</li>
@@ -174,8 +175,8 @@
   <p>Nell'elenco delle scalette il tasto <kbd>🎬 Crea playlist film</kbd> prepara in un colpo la scaletta di un nuovo film partendo da una
     <b>scaletta base</b>: di solito una per i film Flat e una per i film Scope, con pubblicità e blocchi dinamici.</p>
   <div class="note"><b>Prima, una volta sola: F e S</b>
-    <p>Apri la scaletta base dei film Flat e nel menu a tendina in alto scegli <kbd>F · Base dei film Flat</kbd>; fai lo stesso con quella
-      dei film Scope e <kbd>S · Base dei film Scope</kbd>. Le scalette F e S sono anche bloccate, come col lucchetto. In ogni cinema c'è una
+    <p>Apri la scaletta base dei film Flat e nel menu a tendina in alto scegli <kbd>🔵 F · Base dei film Flat</kbd>; fai lo stesso con quella
+      dei film Scope e <kbd>🟣 S · Base dei film Scope</kbd>. Le scalette F e S sono anche bloccate, come col lucchetto. In ogni cinema c'è una
       sola F e una sola S: se la dai a un'altra scaletta, GiuLi chiede conferma e la prima resta col solo lucchetto.</p></div>
   <ol class="steps">
     <li><div><b>Scegli il film</b>
@@ -232,14 +233,17 @@
   <p>Le scalette che usi come modello per crearne di nuove, o come Doremi Intermission, si possono bloccare col <b>lucchetto</b>: diventano
     di sola lettura e non si cambiano per sbaglio.</p>
   <ul class="plain">
-    <li>Apri la scaletta e nel menu a tendina in alto scegli <kbd>🔒 Bloccata</kbd> (o <kbd>F · Base dei film Flat</kbd>,
-      <kbd>S · Base dei film Scope</kbd>: sono bloccate anche loro). Nell'elenco la scaletta ha 🔒, F o S nella sua colonna e sale in cima,
-      con le altre bloccate. La colonna dell'elenco è solo da guardare: si cambia dentro la scaletta.</li>
+    <li>Apri la scaletta e nel menu a tendina in alto scegli <kbd>🔒 Bloccata</kbd> (o <kbd>🔵 F · Base dei film Flat</kbd>,
+      <kbd>🟣 S · Base dei film Scope</kbd>, <kbd>🟠 I · Intervallo</kbd>: sono bloccate anche loro). Nell'elenco la scaletta ha 🔒, F, S o I
+      nella sua colonna e sale in cima, con le altre bloccate. La colonna dell'elenco è solo da guardare: si cambia dentro la scaletta.</li>
     <li>Una scaletta bloccata si apre e si guarda, ma non si salva sopra, non si rinomina e non si elimina. Si può usare con
       <kbd>Salva con nome…</kbd> per crearne una nuova (la nuova nasce senza lucchetto), mandare in sala e usare negli spettacoli.</li>
     <li>Per cambiarla aprila, scegli <kbd>🔓 Libera</kbd> nel menu a tendina e conferma <kbd>Togli il lucchetto</kbd>. Una scaletta F o S
       tornando libera non è più la base dei film Flat o Scope.</li>
     <li>Nella finestra del Doremi Intermission e in quella del film le scalette col lucchetto sono le prime della lista.</li>
+    <li><b>I · Intervallo</b>: la scaletta dell'intervallo, una sola per cinema. Quando metti un film in una scaletta e in
+      <a href="#crea-film">Crea playlist film</a> è già scelta come scaletta del Doremi Intermission (si può cambiare), ed è la prima della
+      lista quando aggiungi un Doremi Intermission a mano.</li>
     <li>Le scalette scelte come PRE (☀️) e POST (🌙) in <a href="../automatismi/#pre-post">Sistema › Automatismi</a> sono bloccate da sole
       finché sono scelte lì: per cambiarle togli prima la scelta in Automatismi.</li>
   </ul>

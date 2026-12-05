@@ -66,9 +66,10 @@
     playlists) and one circle per screen (the playlists on that screen's server). Below, with TMS chosen, the list of GiuLi playlists, with these
     columns:</p>
   <ul class="plain">
-    <li><b>🔒, F, S, ☀️, 🌙</b>: the playlist is locked (see <a href="#lucchetto">Locked playlists</a>); <b>F</b> and <b>S</b> are the base
-      playlists for Flat and Scope features (see <a href="#crea-film">Create feature playlist</a>), ☀️ and 🌙 the PRE and POST playlists of
-      <a href="../automatismi/#pre-post">Automations</a>. At the top of the list there are always F, S, ☀️, 🌙 and then the other locked ones;</li>
+    <li><b>🔒, F, S, I, ☀️, 🌙</b>: the playlist is locked (see <a href="#lucchetto">Locked playlists</a>); <b>F</b> and <b>S</b> are the base
+      playlists for Flat and Scope features (see <a href="#crea-film">Create feature playlist</a>), <b>I</b> the intermission playlist, ☀️ and
+      🌙 the PRE and POST playlists of <a href="../automatismi/#pre-post">Automations</a>. At the top of the list there are always F, S, I, ☀️,
+      🌙 and then the other locked ones;</li>
     <li><b>Title</b>: the playlist name;</li>
     <li><b>Film</b>: the film it contains;</li>
     <li><b>KDM</b>: for each screen whether the film key is there and valid; "not needed" if the film is not encrypted;</li>
@@ -174,8 +175,8 @@
   <p>In the playlist list the <kbd>🎬 Create feature playlist</kbd> button prepares a new feature's playlist in one go, starting from a
     <b>base playlist</b>: usually one for Flat features and one for Scope features, with ads and dynamic blocks.</p>
   <div class="note"><b>First, only once: F and S</b>
-    <p>Open the base playlist for Flat features and in the drop-down menu at the top choose <kbd>F · Base for Flat features</kbd>; do the same
-      with the one for Scope features and <kbd>S · Base for Scope features</kbd>. F and S playlists are locked too, as with the lock. Each
+    <p>Open the base playlist for Flat features and in the drop-down menu at the top choose <kbd>🔵 F · Base for Flat features</kbd>; do the same
+      with the one for Scope features and <kbd>🟣 S · Base for Scope features</kbd>. F and S playlists are locked too, as with the lock. Each
       cinema has only one F and one S: if you give it to another playlist, GiuLi asks for confirmation and the first one stays just locked.</p></div>
   <ol class="steps">
     <li><div><b>Choose the feature</b>
@@ -233,14 +234,17 @@
   <p>The playlists you use as templates to create new ones, or as a Doremi Intermission, can be <b>locked</b>: they become read-only and
     cannot be changed by mistake.</p>
   <ul class="plain">
-    <li>Open the playlist and in the drop-down menu at the top choose <kbd>🔒 Locked</kbd> (or <kbd>F · Base for Flat features</kbd>,
-      <kbd>S · Base for Scope features</kbd>: they are locked too). In the list the playlist has 🔒, F or S in its column and moves to the top,
-      with the other locked ones. The column in the list is only shown: you change it inside the playlist.</li>
+    <li>Open the playlist and in the drop-down menu at the top choose <kbd>🔒 Locked</kbd> (or <kbd>🔵 F · Base for Flat features</kbd>,
+      <kbd>🟣 S · Base for Scope features</kbd>, <kbd>🟠 I · Intermission</kbd>: they are locked too). In the list the playlist has 🔒, F, S or I
+      in its column and moves to the top, with the other locked ones. The column in the list is only shown: you change it inside the playlist.</li>
     <li>A locked playlist can be opened and viewed, but not saved over, renamed or deleted. You can use it with <kbd>Save as…</kbd> to
       create a new one (the new one starts unlocked), send it to a screen and use it in shows.</li>
     <li>To change it open it, choose <kbd>🔓 Unlocked</kbd> in the drop-down menu and confirm <kbd>Unlock</kbd>. An F or S playlist that
       becomes unlocked is no longer the base for Flat or Scope features.</li>
     <li>In the Doremi Intermission window and in the feature window, locked playlists are the first of the list.</li>
+    <li><b>I · Intermission</b>: the intermission playlist, only one per cinema. When you put a feature in a playlist and in
+      <a href="#crea-film">Create feature playlist</a> it is already chosen as the Doremi Intermission playlist (you can change it), and it is the
+      first of the list when you add a Doremi Intermission by hand.</li>
     <li>The playlists chosen as PRE (☀️) and POST (🌙) in <a href="../automatismi/#pre-post">System › Automations</a> are locked by themselves
       while they are chosen there: to change them first remove the choice in Automations.</li>
   </ul>
