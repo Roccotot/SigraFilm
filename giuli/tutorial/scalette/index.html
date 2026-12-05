@@ -28,6 +28,7 @@
       <li><a href="#elenco">L'elenco delle scalette</a></li>
       <li><a href="#crea">Creare una scaletta</a></li>
       <li><a href="#contenuti">Mettere i contenuti</a></li>
+      <li><a href="#pagina-cue">La pagina Cue</a></li>
       <li><a href="#comandi">Comandi nel punto giusto</a></li>
       <li><a href="#film">Il film: intervallo e titoli di coda</a></li>
       <li><a href="#crea-film">Crea playlist film</a></li>
@@ -38,6 +39,7 @@
       <li><a href="#lucchetto">Scalette col lucchetto (sola lettura)</a></li>
       <li><a href="#trasferisci">Mandarla in sala o sulla chiavetta</a></li>
       <li><a href="#server">Le scalette dei server di sala</a></li>
+      <li><a href="#file">Scaricare e caricare un file</a></li>
       <li><a href="#domande">Domande frequenti</a></li>
     </ol>
   </nav>
@@ -293,6 +295,29 @@
       <p>GiuLi crea sul server la scaletta modificata e poi toglie quella di prima. Si può solo se quella scaletta non è caricata né
         programmata sul server. <kbd>Annulla modifica</kbd> o <kbd>← Scalette di …</kbd> lasciano il server com'era.</p></div></li>
   </ol>
+
+  <h2 id="file">Scaricare e caricare un file</h2>
+  <p>Nella riga in alto ci sono <kbd>⬇ Scarica file</kbd> e <kbd>⬆ Carica file</kbd>. Agiscono dove sei:</p>
+  <ul class="plain">
+    <li><b>Con TMS scelto</b>: <kbd>⬇ Scarica file</kbd> mette in un file le scalette di GiuLi spuntate, o tutte se non ne spunti nessuna,
+      insieme a quello che usano (la scaletta del Doremi Intermission, i Blocchi Dinamici). <kbd>⬆ Carica file</kbd> le rimette in GiuLi,
+      in questo cinema o in un altro.</li>
+    <li><b>Con una sala scelta</b>: <kbd>⬇ Scarica file</kbd> legge dal server di quella sala le scalette spuntate, o tutte, e le mette in un
+      file (sul server non cambia niente). <kbd>⬆ Carica file</kbd> scrive le scalette del file sul server di quella sala.</li>
+  </ul>
+  <p>Caricando si apre una finestra con le scalette del file: spunta quelle da caricare. Quelle che ci sono già non sono spuntate:</p>
+  <ul class="plain">
+    <li>nel TMS, se le spunti lo stesso, si creano col numero (per esempio "Serata (2)"): niente viene sovrascritto. I contenuti, le
+      scalette degli intervalli e i Blocchi Dinamici si ritrovano per nome, o si creano; le sale dei Blocchi Dinamici si ritrovano per nome
+      o per numero, e GiuLi dice quelle che in questo cinema non ci sono;</li>
+    <li>in sala le scalette vanno sul server una alla volta, mai sopra a una che c'è già. Se in sala manca un contenuto GiuLi lo copia, come
+      con Trasferisci: ricarica la scaletta quando la copia è finita.</li>
+  </ul>
+  <p>Un file scaricato da una sala si può caricare anche nel TMS: è come <kbd>⇩ Copia in GiuLi</kbd>. Un file del TMS caricato in una sala
+    è come <kbd>⇪ Trasferisci…</kbd>. Gli stessi tasti ci sono in Blocchi e Blocchi Dinamici, per i loro elementi (solo dal TMS).</p>
+  <div class="note"><b>A cosa serve</b>
+    <p>Tenere una copia delle scalette prima di grandi cambiamenti, portarle da un cinema all'altro, o rimettere su un server le scalette
+      che c'erano.</p></div>
 
   <h2 id="domande">Domande frequenti</h2>
   <div class="note"><b>Nella scheda Comandi non c'è niente</b>

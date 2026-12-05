@@ -28,6 +28,7 @@
       <li><a href="#elenco">The playlist list</a></li>
       <li><a href="#crea">Creating a playlist</a></li>
       <li><a href="#contenuti">Adding content</a></li>
+      <li><a href="#pagina-cue">The Cue page</a></li>
       <li><a href="#comandi">Commands at the right point</a></li>
       <li><a href="#film">The feature: intermission and end credits</a></li>
       <li><a href="#crea-film">Create feature playlist</a></li>
@@ -38,6 +39,7 @@
       <li><a href="#lucchetto">Locked playlists (read-only)</a></li>
       <li><a href="#trasferisci">Sending it to a screen or a USB drive</a></li>
       <li><a href="#server">Playlists on the screen servers</a></li>
+      <li><a href="#file">Downloading and uploading a file</a></li>
       <li><a href="#domande">Frequently asked questions</a></li>
     </ol>
   </nav>
@@ -294,6 +296,29 @@
       <p>GiuLi creates the edited playlist on the server and then removes the previous one. This is possible only if that playlist is neither loaded
         nor scheduled on the server. <kbd>Cancel edit</kbd> or <kbd>← Shows of …</kbd> leave the server as it was.</p></div></li>
   </ol>
+
+  <h2 id="file">Downloading and uploading a file</h2>
+  <p>The top row has <kbd>⬇ Download</kbd> and <kbd>⬆ Upload</kbd>. They act where you are:</p>
+  <ul class="plain">
+    <li><b>With TMS chosen</b>: <kbd>⬇ Download</kbd> puts the ticked GiuLi playlists in a file, or all of them if none is ticked, together
+      with what they use (the Doremi Intermission playlist, dynamic blocks). <kbd>⬆ Upload</kbd> puts them back in GiuLi, in this cinema or
+      another one.</li>
+    <li><b>With a screen chosen</b>: <kbd>⬇ Download</kbd> reads the ticked playlists, or all of them, from that screen's server and puts them
+      in a file (nothing changes on the server). <kbd>⬆ Upload</kbd> writes the playlists of the file to that screen's server.</li>
+  </ul>
+  <p>When uploading, a window shows the playlists of the file: tick the ones to upload. Those that are already there are not ticked:</p>
+  <ul class="plain">
+    <li>in the TMS, if you tick them anyway, they are created with a number (for example "Evening (2)"): nothing is overwritten. Content,
+      intermission playlists and dynamic blocks are found by name, or created; the screens of dynamic blocks are found by name or number,
+      and GiuLi tells you the ones this cinema does not have;</li>
+    <li>in a screen the playlists go to the server one at a time, never over one that is already there. If content is missing in the screen
+      GiuLi copies it, as with Transfer: upload the playlist again when the copy is finished.</li>
+  </ul>
+  <p>A file downloaded from a screen can also be uploaded to the TMS: it is like <kbd>⇩ Copy to GiuLi</kbd>. A TMS file uploaded to a screen
+    is like <kbd>⇪ Transfer…</kbd>. The same buttons are in Blocks and Dynamic blocks, for their items (TMS only).</p>
+  <div class="note"><b>What it is for</b>
+    <p>Keeping a copy of the playlists before big changes, moving them from one cinema to another, or putting back on a server the playlists
+      that were there.</p></div>
 
   <h2 id="domande">Frequently asked questions</h2>
   <div class="note"><b>There is nothing in the Commands tab</b>
