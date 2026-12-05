@@ -62,7 +62,7 @@
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 </style>
   <h2 id="elenco">The playlist list</h2>
-  <p>Open <b>Data › Shows</b>. At the top there are circles: <b>CUE</b> (the quick commands read from the servers), <b>TMS</b> (the GiuLi
+  <p>Open <b>Data › Shows</b>. At the top there are circles: <b>TMS</b> (the GiuLi
     playlists) and one circle per screen (the playlists on that screen's server). Below, with TMS chosen, the list of GiuLi playlists, with these
     columns:</p>
   <ul class="plain">
@@ -131,6 +131,20 @@
         you want, with search and filters; it goes to the end in that order. It is the most convenient way on a tablet.</p></div></li>
   </ol>
   <p>To change the order drag a playlist row up or down; to remove it press the row's bin 🗑.</p>
+
+  <h2 id="pagina-cue">The Cue page</h2>
+  <p>In <b>Data › Cue</b>, next to Shows, there is the list of the quick commands (cues) read from the screen servers of this cinema, with
+    search. For each cue:</p>
+  <ul class="plain">
+    <li><b>Used as</b>: what it is for in GiuLi. <b>End credits</b> (red) and <b>Intermission</b> (orange), with "2nd" for the second name,
+      are the cues chosen in <a href="../cue-comandi/#segnaposti">System › Cues and commands</a>, with the same colours as the marks on the
+      Dashboard bar; <b>⚡ Trigger</b> are the macros of the IMS triggers in every playlist; the <b>F</b> and <b>S</b> badges are the Flat and
+      Scope format commands. The chosen cues always come first, in the order of System › Cues and commands;</li>
+    <li><b>Present on</b>: the screens whose server has the cue. A chosen cue that no server has is shown anyway, with <b>in no screen</b>:
+      check the name in System › Cues and commands or on the server.</li>
+  </ul>
+  <p>GiuLi shows the saved list, without connecting to the servers: <kbd>↻ Refresh</kbd> reads them again. Cues are put in a playlist from the
+    editor (Commands tab or "+ Cue" button), as explained below.</p>
 
   <h2 id="comandi">Commands at the right point</h2>
   <p>The <b>Commands</b> tab has the quick commands read from this cinema's servers (lights, volume, format, douser, curtains…), split into groups,

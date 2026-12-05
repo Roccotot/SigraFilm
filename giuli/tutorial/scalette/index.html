@@ -62,7 +62,7 @@
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 </style>
   <h2 id="elenco">L'elenco delle scalette</h2>
-  <p>Apri <b>Dati › Scalette</b>. In alto ci sono dei cerchi: <b>CUE</b> (i comandi rapidi letti dai server), <b>TMS</b> (le scalette di
+  <p>Apri <b>Dati › Scalette</b>. In alto ci sono dei cerchi: <b>TMS</b> (le scalette di
     GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di
     GiuLi, con queste colonne:</p>
   <ul class="plain">
@@ -131,6 +131,20 @@
         nell'ordine che vuoi, con ricerca e filtri; vanno in fondo in quell'ordine. È il modo più comodo sul tablet.</p></div></li>
   </ol>
   <p>Per cambiare l'ordine trascina una riga della scaletta più su o più giù; per toglierla premi il cestino 🗑 della riga.</p>
+
+  <h2 id="pagina-cue">La pagina Cue</h2>
+  <p>In <b>Dati › Cue</b>, accanto a Scalette, c'è l'elenco dei comandi rapidi (cue) letti dai server delle sale di questo cinema, con la
+    ricerca. Per ogni cue:</p>
+  <ul class="plain">
+    <li><b>Usata come</b>: a cosa serve in GiuLi. <b>Titoli di coda</b> (rosso) e <b>Intervallo</b> (arancio), con "2°" per il secondo nome,
+      sono le cue scelte in <a href="../cue-comandi/#segnaposti">Sistema › Cue e comandi</a>, con gli stessi colori dei segni sulla barra
+      della Dashboard; <b>⚡ Trigger</b> sono le macro dei trigger dell'IMS in tutte le scalette; i bollini <b>F</b> e <b>S</b> sono i
+      comandi del formato Flat e Scope. In cima ci sono sempre le cue scelte, nell'ordine di Sistema › Cue e comandi;</li>
+    <li><b>Presente in</b>: le sale il cui server ha la cue. Una cue scelta che nessun server ha compare lo stesso, con <b>in nessuna
+      sala</b>: controlla il nome in Sistema › Cue e comandi o sul server.</li>
+  </ul>
+  <p>GiuLi mostra l'elenco salvato, senza collegarsi ai server: <kbd>↻ Aggiorna</kbd> li rilegge. Le cue si mettono in una scaletta
+    dall'editor (scheda Comandi o tasto "+ Cue"), come spiegato qui sotto.</p>
 
   <h2 id="comandi">Comandi nel punto giusto</h2>
   <p>La scheda <b>Comandi</b> ha i comandi rapidi letti dai server di questo cinema (luci, volume, formato, serranda, tende…), divisi in
