@@ -33,6 +33,7 @@
       <li><a href="#scelta">How GiuLi chooses the combination</a></li>
       <li><a href="#controlli">The checks when you save</a></li>
       <li><a href="#modifiche">Changing a block already scheduled</a></li>
+      <li><a href="#lucchetto">Locked blocks (read-only)</a></li>
       <li><a href="#file">Downloading and uploading a file</a></li>
       <li><a href="#casi">Typical cases and problems</a></li>
     </ol>
@@ -212,6 +213,16 @@ td.why{color:var(--muted)}
   <div class="note"><b>Shows starting within 30 minutes are not touched</b>
     <p>Removing and putting back a show on the server right before it starts is the worst moment to lose it. The previous version stays on the
       server; if needed, resend it by hand from Scheduling.</p></div>
+
+  <h2 id="lucchetto">Locked blocks (read-only)</h2>
+  <p>As with playlists, a dynamic block can be locked: open the block and choose <kbd>🔒 Locked</kbd> in the menu at the top.
+    From then on it is read-only: clips, screens, combinations, trigger DCPs and dates cannot be changed, and it cannot be renamed or deleted.
+    It can still be used in playlists, and with <kbd>Save as…</kbd> you create a new one starting from it.</p>
+  <p>In the Dynamic Blocks list, locked blocks show 🔒 and always stay at the top. To change one, open it and choose
+    <kbd>🔓 Unlocked</kbd> (or <kbd>🔓 Unlock</kbd> on the left). When you download and upload a file, the lock stays as it was.</p>
+  <div class="note"><b>When it helps</b>
+    <p>For fixed blocks used in every playlist, such as the national advertising or the local advertising of the intermission: nobody
+      changes them by mistake.</p></div>
 
   <h2 id="file">Downloading and uploading a file</h2>
   <p><kbd>⬇ Download</kbd> puts the ticked dynamic blocks, or all of them, in a file; <kbd>⬆ Upload</kbd> puts them back in GiuLi, also in
