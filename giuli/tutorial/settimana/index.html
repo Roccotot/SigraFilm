@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La settimana passo per passo — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come preparare la programmazione della settimana con GiuLi: le playlist dei film con Crea playlist film, pubblicità e trailer con i blocchi dinamici, il calendario e Ripeti programmazione.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/settimana/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/settimana/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/settimana/">
+<link rel="icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#primi-passi">Primi passi</a> <a class="lang" href="../en/settimana/" hreflang="en" title="English"><img src="../../assets/flag-gb.svg" alt="English" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Primi passi</span>
+  <h1>La settimana passo per passo</h1>
+  <p class="lead">Come preparare la programmazione della settimana: le playlist dei film, le pubblicità e i trailer, il calendario. In quattro passi, sempre gli stessi.</p>
+
+  <h2>In breve, ogni settimana</h2>
+  <ol class="steps">
+    <li><div><b>Crea le playlist dei film</b>
+      <p>Con il tasto <kbd>🎬 Crea playlist film</kbd> in Dati › Scalette.</p></div></li>
+    <li><div><b>Aggiorna i blocchi dinamici</b>
+      <p>In Dati › Blocchi Dinamici: le pubblicità e i trailer, sala per sala e film per film.</p></div></li>
+    <li><div><b>Metti le playlist nel calendario</b>
+      <p>In Calendario › Programmazione trascina la playlist sulla sala all'orario giusto e premi <kbd>Salva e invia ai server</kbd>.</p></div></li>
+    <li><div><b>Duplica le giornate</b>
+      <p>Con <kbd>Ripeti programmazione</kbd>.</p></div></li>
+  </ol>
+
+  <div class="note"><b>Prima di cominciare (si fa una volta sola)</b>
+    <p>Servono, già pronte in GiuLi:</p>
+    <ul class="plain">
+      <li>le <b>playlist base</b> dei film Flat e Scope, col lucchetto e la lettera <b>F</b> e <b>S</b> (per esempio BASE FLAT e BASE SCOPE): di solito blocchi d'apertura, pubblicità, trailer, formato e chiusura;</li>
+      <li>la <b>playlist dell'intervallo</b>, col lucchetto e la lettera <b>I</b> (per esempio INTERVALLO);</li>
+      <li>i <b>blocchi dinamici</b> con le pubblicità e i trailer (per esempio LOCALE per l'intervallo, NAZIONALE e TRAILER prima del film).</li>
+    </ul>
+    <p>Le combinazioni dei blocchi restano da una settimana all'altra: la prima volta si preparano tutte, poi basta aggiornarle. I nomi di questa guida sono solo un esempio: ogni cinema usa i suoi.</p></div>
+  <div class="note"><b>Per provare puoi cominciare subito</b>
+    <p>Negli spettacoli già programmati puoi sostituire le playlist che ci sono adesso in sala con quelle nuove fatte in GiuLi: nel calendario tocca lo spettacolo, scegli la nuova playlist e salva (vedi <a href="#cambiare">Cambiare la playlist di uno spettacolo</a>).</p></div>
+
+  <h2 id="film">1. Creare la playlist di un film</h2>
+  <p>Vai in <b>Dati › Scalette</b> e premi <kbd>🎬 Crea playlist film</kbd>. Si apre una finestra sola: compilala dall'alto in basso.</p>
+  <div class="note"><b>Film (FTR)</b><p>Il file (DCP) del film.</p></div>
+  <div class="note"><b>Playlist base</b><p>GiuLi la sceglie da sola leggendo il nome del DCP: quella con la <b>F</b> per i film Flat, quella con la <b>S</b> per gli Scope. Se serve, si cambia.</p></div>
+  <div class="note"><b>Dove va il film</b><p>Il punto della playlist base dove entra il film: di solito dopo pubblicità e trailer e prima della chiusura. GiuLi si ricorda l'ultima scelta.</p></div>
+  <div class="note"><b>Nome della nuova playlist</b><p>Lo propone GiuLi dal nome del film; si può cambiare.</p></div>
+  <div class="note"><b>Intervallo › Tempo</b><p>Il punto del film in cui parte l'intervallo (ore, minuti, secondi dall'inizio del film).</p></div>
+  <div class="note"><b>Intervallo › Cue</b><p>Con Doremi Intermission di solito si lascia <b>— Nessuna cue —</b>. Serve solo se all'inizio dell'intervallo il server deve dare un comando (per esempio le luci).</p></div>
+  <div class="note"><b>Doremi Intermission › Playlist</b><p>La playlist dell'intervallo, quella con la lettera <b>I</b>: GiuLi la propone da sola. È la playlist che il server proietta durante l'intervallo. Solo server Doremi e IMS3000.</p></div>
+  <div class="note"><b>Torna indietro di</b><p>Di quanto riavvolgere alla ripresa (per esempio 10 secondi): il film riparte un po' prima del punto in cui si è fermato.</p></div>
+  <div class="note"><b>Formato alla ripresa</b><p>Il formato da rimettere quando riparte il film, per esempio <b>F · 2D Flat</b> per i film Flat e <b>S · 2D Scope</b> per gli Scope. GiuLi lo propone dal nome del DCP. Il server lo esegue da solo un secondo dopo che il film è ripartito.</p></div>
+  <div class="note"><b>Titoli di coda › Tempo e Cue</b><p>Il punto in cui iniziano i titoli di coda e il comando da dare (per esempio le luci a metà).</p></div>
+  <p>Premi <kbd>Crea</kbd>: GiuLi crea la nuova playlist e la apre. Sotto il film ci sono l'intervallo (riga <b>INT</b>, con la playlist dell'intervallo, il riavvolgimento e il formato alla ripresa) e la cue dei titoli di coda. Per correggere un tempo tocca la matita <kbd>✎</kbd> sulla riga e poi <kbd>Salva</kbd>. La volta dopo la finestra si riapre con le scelte dell'ultima volta: di solito basta cambiare il film e i tempi. Se lasci un tempo a zero, quella parte non viene messa.</p>
+  <div class="note"><b>Come leggere la playlist</b>
+    <ul class="plain">
+      <li>I pallini con i numeri accanto a un blocco dinamico sono le sale in cui mette qualcosa, con la durata.</li>
+      <li>Il fulmine ⚡ col nome del film vuol dire che è stata scelta la combinazione legata a quel film.</li>
+      <li>«Non mette nulla in nessuna sala con questa playlist» è normale per un blocco che ha solo combinazioni legate ad altri film (per esempio i trailer).</li>
+    </ul></div>
+  <div class="note"><b>La playlist dell'intervallo</b><p>È bloccata ed è quella da scegliere come Doremi Intermission. Se dentro c'è un blocco dinamico con una combinazione per sala, la pubblicità dell'intervallo cambia da sala a sala: per cambiarla non si tocca la playlist ma il blocco. GiuLi la manda al server della sala insieme allo spettacolo. Più dettagli in <a href="../blocchi/#intermission">Doremi Intermission</a> e <a href="../scalette/#crea-film">Crea playlist film</a>.</p></div>
+
+  <h2 id="blocchi">2. Aggiornare i blocchi dinamici</h2>
+  <p>Una volta fatte le playlist dei film, vai in <b>Dati › Blocchi Dinamici</b>. Un blocco dinamico è un pezzo di playlist che cambia da sala a sala e, se vuoi, in base al film che c'è nella playlist. Ogni blocco ha una o più <b>combinazioni</b>: una combinazione dice in quali sale vale e quali clip mette.</p>
+  <ul class="plain">
+    <li><b>Normale</b>: combinazione senza DCP innescanti, vale per tutti i film.</li>
+    <li><b>⚡ DCP innescanti</b>: la combinazione vale solo quando nella playlist c'è uno di quei film, al posto di quella normale.</li>
+  </ul>
+  <ol class="steps">
+    <li><div><b>Tocca il blocco nell'elenco, poi il numero della combinazione</b>
+      <p>Sotto vedi le sue sale, i DCP innescanti e l'elenco delle clip.</p></div></li>
+    <li><div><b>Cambia le clip</b>
+      <p>Trascina le pubblicità dalla colonna di sinistra nell'elenco (oppure <kbd>Aggiungi contenuti…</kbd>); per togliere una clip tocca il cestino; per spostarla trascinala dalla maniglia ⋮⋮.</p></div></li>
+    <li><div><b>Premi Salva</b>
+      <p>Oppure <kbd>⟳ Salva e sincronizza</kbd> per rimandare subito ai server anche gli spettacoli futuri già inviati che usano questo blocco.</p></div></li>
+  </ol>
+  <div class="note"><b>Pubblicità dell'intervallo (per esempio LOCALE)</b><p>Una combinazione per sala: combinazione 1 = Sala 1, e così via. Per cambiare la pubblicità di una sala tocca il suo numero e cambia le clip.</p></div>
+  <div class="note"><b>Pubblicità nazionali (per esempio NAZIONALE)</b><p>La combinazione normale vale per tutti i film. Le pubblicità che seguono un film vanno in una combinazione con quel film tra i <b>DCP innescanti</b> (<kbd>+ DCP innescante</kbd>): nelle playlist con quel film va quella combinazione al posto della normale. Il modo più veloce per farne una nuova: apri una combinazione simile, tocca <kbd>⧉ Duplica combinazione</kbd>, cambia i DCP innescanti e le clip, poi Salva.</p></div>
+  <div class="note"><b>Trailer (per esempio TRAILER)</b><p>Come le nazionali: ogni combinazione ha il suo film innescante e i trailer da mettere prima di quel film. Se un film non ha una combinazione, il blocco non mette niente.</p></div>
+  <p>Più dettagli in <a href="../blocchi-dinamici/">Blocchi Dinamici</a>.</p>
+
+  <h2 id="calendario">3. Mettere le playlist nel calendario</h2>
+  <ol class="steps">
+    <li><div><b>Apri Calendario › Programmazione e premi ☰ Playlist</b>
+      <p>A destra compare l'elenco delle playlist.</p></div></li>
+    <li><div><b>Trascina la playlist sulla riga della sala, all'orario voluto</b>
+      <p>La casella che segue il dito (o il mouse) mostra l'orario d'inizio, l'inizio del film e la sala. Sul tablet tieni premuto sulla playlist e trascina col dito.</p></div></li>
+    <li><div><b>Premi Salva e invia ai server</b>
+      <p>Lo spettacolo nuovo è tratteggiato e in alto c'è «Da salvare». Puoi metterne altri e salvarli tutti insieme.</p></div></li>
+  </ol>
+  <h3 id="cambiare">Cambiare la playlist di uno spettacolo</h3>
+  <p>Tocca lo spettacolo nel calendario: nella finestra scegli la nuova playlist nel menu <b>Playlist</b> (puoi cambiare anche sala e orario) e salva. È il modo per sostituire, negli spettacoli già programmati, la playlist di prima con quella nuova fatta in GiuLi. Più dettagli in <a href="../programmazione/#programmare">Programmare uno spettacolo</a>.</p>
+
+  <h2 id="ripeti">4. Ripetere la programmazione</h2>
+  <ol class="steps">
+    <li><div><b>Prepara una giornata</b>
+      <p>Tutte le sale, con i loro orari.</p></div></li>
+    <li><div><b>Tocca l'icona Ripeti programmazione</b>
+      <p>È la terza in alto, con le due frecce in cerchio.</p></div></li>
+    <li><div><b>Scegli le sale e i giorni, poi premi Ripeti</b>
+      <p><kbd>Tutte</kbd> o i numeri delle sale, poi i giorni sul calendario. GiuLi rifà gli stessi spettacoli, agli stessi orari, nei giorni scelti. Quelli già passati o che si sovrapporrebbero a spettacoli già programmati vengono saltati, e GiuLi li elenca.</p></div></li>
+  </ol>
+
+  <h2>Da sapere</h2>
+  <div class="note"><b>GiuLi si può spegnere</b><p>GiuLi manda playlist e programma ai server delle sale, poi i server proiettano da soli: se il PC di GiuLi si spegne, gli spettacoli partono lo stesso.</p></div>
+  <div class="note"><b>Anche dal tablet</b><p>Tutto si fa anche col dito. Il tasto <b>?</b> in alto in GiuLi apre la guida della pagina in cui sei.</p></div>
+
+  <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>

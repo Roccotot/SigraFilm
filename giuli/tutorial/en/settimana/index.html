@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The week step by step — GiuLi tutorial | Sigra Film</title>
+<meta name="description" content="How to prepare the week's scheduling with GiuLi: feature playlists with Create feature playlist, adverts and trailers with dynamic blocks, the calendar and Repeat scheduling.">
+<link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/settimana/">
+<link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/settimana/">
+<link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/settimana/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="../../tutorial.css?v=4">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../../en/"><img src="../../../assets/logo.png" alt="" width="36" height="36">GiuLi</a>
+    <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#primi-passi">Getting started</a> <a class="lang" href="../../settimana/" hreflang="it" title="Italiano"><img src="../../../assets/flag-it.svg" alt="Italiano" width="22" height="16"></a></span>
+  </header>
+
+  <span class="eyebrow">Tutorial · Getting started</span>
+  <h1>The week step by step</h1>
+  <p class="lead">How to prepare the week's scheduling: the feature playlists, the adverts and trailers, the calendar. Four steps, always the same.</p>
+
+  <h2>In short, every week</h2>
+  <ol class="steps">
+    <li><div><b>Create the feature playlists</b>
+      <p>With the <kbd>🎬 Create feature playlist</kbd> button in Data › Shows.</p></div></li>
+    <li><div><b>Update the dynamic blocks</b>
+      <p>In Data › Dynamic blocks: the adverts and trailers, screen by screen and feature by feature.</p></div></li>
+    <li><div><b>Put the playlists in the calendar</b>
+      <p>In Calendar › Scheduling drag the playlist onto the screen at the right time and press <kbd>Save and send to the servers</kbd>.</p></div></li>
+    <li><div><b>Copy the days</b>
+      <p>With <kbd>Repeat scheduling</kbd>.</p></div></li>
+  </ol>
+
+  <div class="note"><b>Before you start (done once)</b>
+    <p>You need, already set up in GiuLi:</p>
+    <ul class="plain">
+      <li>the <b>base playlists</b> for Flat and Scope features, locked and marked <b>F</b> and <b>S</b> (for example BASE FLAT and BASE SCOPE): usually opening blocks, adverts, trailers, format and closing;</li>
+      <li>the <b>intermission playlist</b>, locked and marked <b>I</b> (for example INTERVALLO);</li>
+      <li>the <b>dynamic blocks</b> with the adverts and trailers (for example LOCALE for the intermission, NAZIONALE and TRAILER before the feature).</li>
+    </ul>
+    <p>The blocks' combinations stay from one week to the next: the first time you prepare them all, then you only update them. The names in this guide are just an example: every cinema uses its own.</p></div>
+  <div class="note"><b>To try it, you can start right away</b>
+    <p>In shows that are already scheduled you can replace the playlists now on the screen servers with the new ones made in GiuLi: in the calendar tap the show, choose the new playlist and save (see <a href="#cambiare">Changing the playlist of a show</a>).</p></div>
+
+  <h2 id="film">1. Creating a feature's playlist</h2>
+  <p>Go to <b>Data › Shows</b> and press <kbd>🎬 Create feature playlist</kbd>. A single window opens: fill it in from top to bottom.</p>
+  <div class="note"><b>Feature (FTR)</b><p>The feature's file (DCP).</p></div>
+  <div class="note"><b>Base playlist</b><p>GiuLi chooses it by itself from the DCP name: the one marked <b>F</b> for Flat features, the one marked <b>S</b> for Scope. You can change it.</p></div>
+  <div class="note"><b>Where the feature goes</b><p>The point of the base playlist where the feature goes in: usually after adverts and trailers and before the closing. GiuLi remembers your last choice.</p></div>
+  <div class="note"><b>Name of the new playlist</b><p>GiuLi suggests it from the feature's name; you can change it.</p></div>
+  <div class="note"><b>Intermission › Time</b><p>The point in the feature where the intermission starts (hours, minutes, seconds from the start of the feature).</p></div>
+  <div class="note"><b>Intermission › Cue</b><p>With Doremi Intermission you usually leave <b>— No cue —</b>. It is only needed if the server must run a command when the intermission starts (for example the lights).</p></div>
+  <div class="note"><b>Doremi Intermission › Playlist</b><p>The intermission playlist, the one marked <b>I</b>: GiuLi suggests it by itself. It is the playlist the server plays during the intermission. Doremi and IMS3000 servers only.</p></div>
+  <div class="note"><b>Go back by</b><p>How much to rewind on resume (for example 10 seconds): the feature restarts a little before the point where it stopped.</p></div>
+  <div class="note"><b>Format on resume</b><p>The format to set again when the feature resumes, for example <b>F · 2D Flat</b> for Flat features and <b>S · 2D Scope</b> for Scope. GiuLi suggests it from the DCP name. The server runs it by itself one second after the feature resumes.</p></div>
+  <div class="note"><b>End credits › Time and Cue</b><p>The point where the end credits start and the command to run (for example half lights).</p></div>
+  <p>Press <kbd>Create</kbd>: GiuLi creates the new playlist and opens it. Under the feature there are the intermission (<b>INT</b> row, with the intermission playlist, the rewind and the format on resume) and the end credits cue. To fix a time tap the pencil <kbd>✎</kbd> on the row, then <kbd>Save</kbd>. Next time the window opens with your last choices: usually you only change the feature and the times. If you leave a time at zero, that part is not added.</p>
+  <div class="note"><b>How to read the playlist</b>
+    <ul class="plain">
+      <li>The numbered dots next to a dynamic block are the screens where it adds something, with the duration.</li>
+      <li>The ⚡ with the feature's name means the combination tied to that feature was chosen.</li>
+      <li>"Adds nothing in any screen with this playlist" is normal for a block that only has combinations tied to other features (for example the trailers).</li>
+    </ul></div>
+  <div class="note"><b>The intermission playlist</b><p>It is locked and it is the one to choose as Doremi Intermission. If it contains a dynamic block with one combination per screen, the intermission adverts change from screen to screen: to change them you edit the block, not the playlist. GiuLi sends it to the screen server together with the show. More in <a href="../blocchi/#intermission">Doremi Intermission</a> and <a href="../scalette/#crea-film">Create feature playlist</a>.</p></div>
+
+  <h2 id="blocchi">2. Updating the dynamic blocks</h2>
+  <p>Once the feature playlists are ready, go to <b>Data › Dynamic blocks</b>. A dynamic block is a piece of playlist that changes from screen to screen and, if you want, according to the feature in the playlist. Each block has one or more <b>combinations</b>: a combination says in which screens it applies and which clips it adds.</p>
+  <ul class="plain">
+    <li><b>Normal</b>: a combination without trigger DCPs, for every feature.</li>
+    <li><b>⚡ Trigger DCPs</b>: the combination applies only when one of those features is in the playlist, instead of the normal one.</li>
+  </ul>
+  <ol class="steps">
+    <li><div><b>Tap the block in the list, then the combination's number</b>
+      <p>Below you see its screens, the trigger DCPs and the list of clips.</p></div></li>
+    <li><div><b>Change the clips</b>
+      <p>Drag the adverts from the left column into the list (or <kbd>Add content…</kbd>); to remove a clip tap the bin; to move it drag it by the ⋮⋮ handle.</p></div></li>
+    <li><div><b>Press Save</b>
+      <p>Or <kbd>⟳ Save and sync</kbd> to resend right away to the servers the future shows already sent that use this block.</p></div></li>
+  </ol>
+  <div class="note"><b>Intermission adverts (for example LOCALE)</b><p>One combination per screen: combination 1 = Screen 1, and so on. To change a screen's adverts tap its number and change the clips.</p></div>
+  <div class="note"><b>National adverts (for example NAZIONALE)</b><p>The normal combination is for every feature. Adverts that follow a feature go in a combination with that feature among the <b>trigger DCPs</b> (<kbd>+ Trigger DCP</kbd>): in playlists with that feature that combination is used instead of the normal one. The quickest way to make a new one: open a similar combination, tap <kbd>⧉ Duplicate combination</kbd>, change the trigger DCPs and the clips, then Save.</p></div>
+  <div class="note"><b>Trailers (for example TRAILER)</b><p>Like the national adverts: each combination has its trigger feature and the trailers to play before it. If a feature has no combination, the block adds nothing.</p></div>
+  <p>More in <a href="../blocchi-dinamici/">Dynamic blocks</a>.</p>
+
+  <h2 id="calendario">3. Putting the playlists in the calendar</h2>
+  <ol class="steps">
+    <li><div><b>Open Calendar › Scheduling and press ☰ Playlists</b>
+      <p>The list of playlists appears on the right.</p></div></li>
+    <li><div><b>Drag the playlist onto the screen's row, at the time you want</b>
+      <p>The box that follows your finger (or the mouse) shows the start time, the start of the feature and the screen. On a tablet press and hold the playlist, then drag with your finger.</p></div></li>
+    <li><div><b>Press Save and send to the servers</b>
+      <p>The new show is dashed and "To be saved" appears at the top. You can add more and save them all together.</p></div></li>
+  </ol>
+  <h3 id="cambiare">Changing the playlist of a show</h3>
+  <p>Tap the show in the calendar: in the window choose the new playlist in the <b>Playlist</b> menu (you can change screen and time too) and save. This is how you replace, in shows already scheduled, the old playlist with the new one made in GiuLi. More in <a href="../programmazione/#programmare">Scheduling a show</a>.</p>
+
+  <h2 id="ripeti">4. Repeating the scheduling</h2>
+  <ol class="steps">
+    <li><div><b>Prepare one day</b>
+      <p>All screens, with their times.</p></div></li>
+    <li><div><b>Tap the Repeat scheduling icon</b>
+      <p>It is the third at the top, with the two arrows in a circle.</p></div></li>
+    <li><div><b>Choose the screens and the days, then press Repeat</b>
+      <p><kbd>All</kbd> or the screen numbers, then the days on the calendar. GiuLi makes the same shows, at the same times, on the chosen days. Shows already past or that would overlap shows already scheduled are skipped, and GiuLi lists them.</p></div></li>
+  </ol>
+
+  <h2>Good to know</h2>
+  <div class="note"><b>GiuLi can be switched off</b><p>GiuLi sends playlists and schedule to the screen servers, then the servers play by themselves: if the GiuLi PC is switched off, the shows still start.</p></div>
+  <div class="note"><b>From a tablet too</b><p>Everything works by finger. The <b>?</b> button at the top of GiuLi opens the guide of the page you are on.</p></div>
+
+  <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
+</div>
+</body>
+</html>
