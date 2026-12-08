@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scalette — Tutorial di GiuLi | Sigra Film</title>
-<meta name="description" content="Come creare, modificare e mandare in sala le scalette con GiuLi: contenuti, neri, comandi nel punto esatto, blocchi, trigger dell&#x27;IMS, clip mancanti, trasferimento e scalette già sui server delle sale.">
+<title>Playlist — Tutorial di GiuLi | Sigra Film</title>
+<meta name="description" content="Come creare, modificare e mandare in sala le playlist con GiuLi: contenuti, neri, comandi nel punto esatto, blocchi, trigger dell&#x27;IMS, clip mancanti, trasferimento e playlist già sui server delle sale.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/scalette/">
 <link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/scalette/">
 <link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/scalette/">
@@ -19,14 +19,14 @@
     <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a> <a class="lang" href="../../en/scalette/" hreflang="en" title="English"><img src="../../assets/flag-gb.svg" alt="English" width="22" height="16"></a></span>
   </header>
 
-  <span class="eyebrow">Tutorial · Dati › Scalette e blocchi</span>
-  <h1>Scalette: crearle, modificarle e mandarle in sala</h1>
-  <p class="lead">La scaletta è quello che il server proietta, in ordine: pubblicità, trailer, neri, comandi per luci e volume, il film. In GiuLi la prepari una volta, la usi negli spettacoli di tutte le sale e GiuLi la scrive sul server di ogni sala quando serve. Si possono anche aprire e modificare le scalette che sono già sui server.</p>
+  <span class="eyebrow">Tutorial · Dati › Playlist e blocchi</span>
+  <h1>Playlist: crearle, modificarle e mandarle in sala</h1>
+  <p class="lead">La playlist è quello che il server proietta, in ordine: pubblicità, trailer, neri, comandi per luci e volume, il film. In GiuLi la prepari una volta, la usi negli spettacoli di tutte le sale e GiuLi la scrive sul server di ogni sala quando serve. Si possono anche aprire e modificare le playlist che sono già sui server.</p>
 
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
-      <li><a href="#elenco">L'elenco delle scalette</a></li>
-      <li><a href="#crea">Creare una scaletta</a></li>
+      <li><a href="#elenco">L'elenco delle playlist</a></li>
+      <li><a href="#crea">Creare una playlist</a></li>
       <li><a href="#contenuti">Mettere i contenuti</a></li>
       <li><a href="#pagina-cue">La pagina Cue</a></li>
       <li><a href="#comandi">Comandi nel punto giusto</a></li>
@@ -35,10 +35,10 @@
       <li><a href="#blocchi">Blocchi, Blocchi Dinamici, intervallo</a></li>
       <li><a href="#trigger">Trigger dell'IMS</a></li>
       <li><a href="#mancanti">Le clip che mancano (⚠)</a></li>
-      <li><a href="#salva">Salvare e cambiare una scaletta</a></li>
-      <li><a href="#lucchetto">Scalette col lucchetto (sola lettura)</a></li>
+      <li><a href="#salva">Salvare e cambiare una playlist</a></li>
+      <li><a href="#lucchetto">Playlist col lucchetto (sola lettura)</a></li>
       <li><a href="#trasferisci">Mandarla in sala o sulla chiavetta</a></li>
-      <li><a href="#server">Le scalette dei server di sala</a></li>
+      <li><a href="#server">Le playlist dei server di sala</a></li>
       <li><a href="#file">Scaricare e caricare un file</a></li>
       <li><a href="#domande">Domande frequenti</a></li>
     </ol>
@@ -63,48 +63,48 @@
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--text2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 </style>
-  <h2 id="elenco">L'elenco delle scalette</h2>
-  <p>Apri <b>Dati › Scalette</b>. In alto ci sono dei cerchi: <b>TMS</b> (le scalette di
-    GiuLi) e un cerchio per ogni sala (le scalette che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle scalette di
+  <h2 id="elenco">L'elenco delle playlist</h2>
+  <p>Apri <b>Dati › Playlist</b>. In alto ci sono dei cerchi: <b>TMS</b> (le playlist di
+    GiuLi) e un cerchio per ogni sala (le playlist che sono sul server di quella sala). Sotto, con TMS scelto, l'elenco delle playlist di
     GiuLi, con queste colonne:</p>
   <ul class="plain">
-    <li><b>🔒, F, S, I, ☀️, 🌙</b>: la scaletta è bloccata (vedi <a href="#lucchetto">Scalette col lucchetto</a>); <b>F</b> e <b>S</b> sono le
-      scalette base dei film Flat e Scope (vedi <a href="#crea-film">Crea playlist film</a>), <b>I</b> la scaletta dell'intervallo, ☀️ e 🌙
-      le scalette PRE e POST di <a href="../automatismi/#pre-post">Automatismi</a>. In cima all'elenco ci sono sempre la F, la S, la I, ☀️,
+    <li><b>🔒, F, S, I, ☀️, 🌙</b>: la playlist è bloccata (vedi <a href="#lucchetto">Playlist col lucchetto</a>); <b>F</b> e <b>S</b> sono le
+      playlist base dei film Flat e Scope (vedi <a href="#crea-film">Crea playlist film</a>), <b>I</b> la playlist dell'intervallo, ☀️ e 🌙
+      le playlist PRE e POST di <a href="../automatismi/#pre-post">Automatismi</a>. In cima all'elenco ci sono sempre la F, la S, la I, ☀️,
       🌙 e poi le altre bloccate;</li>
-    <li><b>Titolo</b>: il nome della scaletta;</li>
+    <li><b>Titolo</b>: il nome della playlist;</li>
     <li><b>Film</b>: il film che contiene;</li>
     <li><b>KDM</b>: per ogni sala se la chiave del film c'è ed è valida; "non serve" se il film non è criptato;</li>
     <li><b>Programmazioni</b>: quanti spettacoli la usano;</li>
     <li><b>Ultima modifica</b> e <b>Durata</b>. Il simbolo +📦 vuol dire che contiene Blocchi Dinamici e in alcune sale dura di più.</li>
   </ul>
-  <p>Un <b>⚠</b> rosso nella colonna tra Film e KDM dice che alla scaletta manca almeno una clip nel TMS. Passandoci sopra leggi quali clip mancano e dove;
+  <p>Un <b>⚠</b> rosso nella colonna tra Film e KDM dice che alla playlist manca almeno una clip nel TMS. Passandoci sopra leggi quali clip mancano e dove;
     toccandolo si apre l'elenco delle clip mancanti con le copie da fare, una spunta per clip, e <kbd>⧉ Avvia copie</kbd>. Le clip si copiano nel
     TMS (all'invio GiuLi le porta nelle sale); l'origine la sceglie GiuLi (prima una cartella FTP, poi una sala che le ha).</p>
-  <p>Un clic sul nome della colonna ordina l'elenco; un altro clic lo ordina al contrario. La casella di ricerca trova le scalette per nome o
-    per film. In alto c'è anche <kbd>🎬 Crea playlist film</kbd> (vedi <a href="#crea-film">Crea playlist film</a>). Spuntando una o più scalette compaiono i tasti <kbd>⇪ Trasferisci…</kbd>, <kbd>⧉ Duplica</kbd> e <kbd>🗑 Elimina</kbd>.</p>
+  <p>Un clic sul nome della colonna ordina l'elenco; un altro clic lo ordina al contrario. La casella di ricerca trova le playlist per nome o
+    per film. In alto c'è anche <kbd>🎬 Crea playlist film</kbd> (vedi <a href="#crea-film">Crea playlist film</a>). Spuntando una o più playlist compaiono i tasti <kbd>⇪ Trasferisci…</kbd>, <kbd>⧉ Duplica</kbd> e <kbd>🗑 Elimina</kbd>.</p>
   <div class="note"><b>Tornare all'elenco</b>
-    <p>Dentro una scaletta, <kbd>← Scalette</kbd> riporta all'elenco. Lo stesso succede ripremendo <b>Scalette</b> nel menu in alto. Se ci
+    <p>Dentro una playlist, <kbd>← Playlist</kbd> riporta all'elenco. Lo stesso succede ripremendo <b>Playlist</b> nel menu in alto. Se ci
       sono modifiche non salvate, GiuLi chiede prima se vuoi uscire senza salvare.</p></div>
 
-  <h2 id="crea">Creare una scaletta</h2>
+  <h2 id="crea">Creare una playlist</h2>
   <ol class="steps">
     <li><div><b>Premi <kbd>+ Nuova</kbd> e scrivi il nome</b>
-      <p>Per esempio "Trailer + Film standard". Nello stesso cinema due scalette non possono avere lo stesso nome (maiuscole e spazi non
+      <p>Per esempio "Trailer + Film standard". Nello stesso cinema due playlist non possono avere lo stesso nome (maiuscole e spazi non
         contano): GiuLi te lo dice subito.</p></div></li>
     <li><div><b>Si apre l'editor</b>
-      <p>A sinistra c'è da dove prendi le cose, a destra la scaletta. Sopra la scaletta ci sono il nome (si cambia scrivendoci), la durata
+      <p>A sinistra c'è da dove prendi le cose, a destra la playlist. Sopra la playlist ci sono il nome (si cambia scrivendoci), la durata
         totale 🕓 e una riga per le note.</p></div></li>
   </ol>
   <div class="ed" aria-hidden="true">
     <div><h4>Da dove prendi</h4>
-      <div class="tabs"><span class="on">Video</span><span>Comandi</span><span>Blocchi</span><span>Blocchi Dinamici</span></div>
+      <div class="tabs"><span class="on">Contenuti</span><span>Comandi</span><span>Blocchi</span><span>Blocchi Dinamici</span></div>
       <div class="row"><span class="sq" style="background:#6a3fa0"></span><span class="t">Nero</span><span class="d">00:05</span></div>
       <div class="row"><span class="sq" style="background:#c2185b"></span><span class="t">PUBBLICITA_APERTURA</span><span class="d">01:00</span></div>
       <div class="row"><span class="sq" style="background:#1f7ae0"></span><span class="t">TRAILER_A_TLR-1_F_IT</span><span class="d">02:10</span></div>
       <div class="row"><span class="sq" style="background:#2e7d32"></span><span class="t">FILM_FTR_S_IT-XX</span><span class="d">1:42:56</span></div>
     </div>
-    <div><h4>La scaletta</h4>
+    <div><h4>La playlist</h4>
       <div class="row"><span class="sq" style="background:#c2185b"></span><span class="t">PUBBLICITA_APERTURA</span><span class="d">00:01:00</span></div>
       <div class="row"><span class="sq" style="background:#8a6d3b"></span><span class="t">📦 Trailer della settimana</span><span class="d">per sala</span></div>
       <div class="row"><span class="sq" style="background:#6a3fa0"></span><span class="t">Nero</span><span class="d">00:00:05</span></div>
@@ -116,36 +116,36 @@
   <p class="cap">Schema dell'editor con dati di esempio.</p>
 
   <h2 id="contenuti">Mettere i contenuti</h2>
-  <h3>La scheda Video</h3>
+  <h3>La scheda Contenuti</h3>
   <p>Ci sono i DCP delle sale, del TMS e delle cartelle FTP del cinema, con il tipo e la durata. Quelli che sono solo nel TMS hanno la
     scritta TMS; quelli solo in una cartella FTP, la scritta FTP. Per i film, dei pallini dicono in quali sale c'è già. In alto la ricerca e i
     filtri per tipo (Film, Trailer, Pubblicità…): se ne possono accendere più di uno insieme.</p>
   <p>In cima c'è il <b>Nero</b>: scrivi la durata (secondi o minuti:secondi, per esempio <kbd>00:05</kbd>) e premi <kbd>Aggiungi</kbd>,
     oppure trascinalo dove vuoi.</p>
-  <h3>Tre modi per metterli nella scaletta</h3>
+  <h3>Tre modi per metterli nella playlist</h3>
   <ol class="steps">
     <li><div><b>Trascina</b>
-      <p>Col mouse, oppure col dito sul tablet: tieni premuto un attimo e trascina nel punto giusto della scaletta.</p></div></li>
+      <p>Col mouse, oppure col dito sul tablet: tieni premuto un attimo e trascina nel punto giusto della playlist.</p></div></li>
     <li><div><b>Un clic</b>
-      <p>Mette il contenuto in fondo alla scaletta.</p></div></li>
+      <p>Mette il contenuto in fondo alla playlist.</p></div></li>
     <li><div><b>Più di uno insieme</b>
-      <p><kbd>Seleziona più contenuti</kbd> (in alto) o <kbd>☑ Aggiungi contenuti…</kbd> (in fondo alla scaletta): spunta i contenuti
+      <p><kbd>Seleziona più contenuti</kbd> (in alto) o <kbd>☑ Aggiungi contenuti…</kbd> (in fondo alla playlist): spunta i contenuti
         nell'ordine che vuoi, con ricerca e filtri; vanno in fondo in quell'ordine. È il modo più comodo sul tablet.</p></div></li>
   </ol>
-  <p>Per cambiare l'ordine trascina una riga della scaletta più su o più giù; per toglierla premi il cestino 🗑 della riga.</p>
+  <p>Per cambiare l'ordine trascina una riga della playlist più su o più giù; per toglierla premi il cestino 🗑 della riga.</p>
 
   <h2 id="pagina-cue">La pagina Cue</h2>
-  <p>In <b>Dati › Cue</b>, accanto a Scalette, c'è l'elenco dei comandi rapidi (cue) letti dai server delle sale di questo cinema, con la
+  <p>In <b>Dati › Cue</b>, accanto a Playlist, c'è l'elenco dei comandi rapidi (cue) letti dai server delle sale di questo cinema, con la
     ricerca. Per ogni cue:</p>
   <ul class="plain">
     <li><b>Usata come</b>: a cosa serve in GiuLi. <b>Titoli di coda</b> (rosso) e <b>Intervallo</b> (arancio), con "2°" per il secondo nome,
       sono le cue scelte in <a href="../cue-comandi/#segnaposti">Sistema › Cue e comandi</a>, con gli stessi colori dei segni sulla barra
-      della Dashboard; <b>⚡ Trigger</b> sono le macro dei trigger dell'IMS in tutte le scalette; i bollini <b>F</b> e <b>S</b> sono i
+      della Dashboard; <b>⚡ Trigger</b> sono le macro dei trigger dell'IMS in tutte le playlist; i bollini <b>F</b> e <b>S</b> sono i
       comandi del formato Flat e Scope. In cima ci sono sempre le cue scelte, nell'ordine di Sistema › Cue e comandi;</li>
     <li><b>Presente in</b>: le sale il cui server ha la cue. Una cue scelta che nessun server ha compare lo stesso, con <b>in nessuna
       sala</b>: controlla il nome in Sistema › Cue e comandi o sul server.</li>
   </ul>
-  <p>GiuLi mostra l'elenco salvato, senza collegarsi ai server: <kbd>↻ Aggiorna</kbd> li rilegge. Le cue si mettono in una scaletta
+  <p>GiuLi mostra l'elenco salvato, senza collegarsi ai server: <kbd>↻ Aggiorna</kbd> li rilegge. Le cue si mettono in una playlist
     dall'editor (scheda Comandi o tasto "+ Cue"), come spiegato qui sotto.</p>
 
   <h2 id="comandi">Comandi nel punto giusto</h2>
@@ -155,7 +155,7 @@
   <p>Il punto in cui il comando parte dipende da dove lo lasci:</p>
   <div class="combo" style="display:grid;gap:10px">
     <div class="note" style="margin:0"><b>Tra due righe, o in fondo</b>
-      <p>Parte in quel punto della scaletta.</p></div>
+      <p>Parte in quel punto della playlist.</p></div>
     <div class="note" style="margin:0"><b>Sopra una clip</b>
       <p>La clip si illumina tutta. Lasciandolo lì, GiuLi chiede il punto (ore : minuti : secondi) e se contarlo dall'inizio o prima della
         fine della clip. Per esempio luci al 50% otto minuti prima della fine del film, cioè sui titoli di coda. Il comando va sotto la clip,
@@ -165,12 +165,12 @@
     sopra" o "Prima della fine della clip sopra", e il tempo.</p>
 
   <h2 id="film">Il film: intervallo e titoli di coda</h2>
-  <p>Quando metti un <b>film</b> nella scaletta (trascinandolo, con un clic o col dito), GiuLi apre una finestra con la durata del film e
+  <p>Quando metti un <b>film</b> nella playlist (trascinandolo, con un clic o col dito), GiuLi apre una finestra con la durata del film e
     tre parti. I tempi si contano dall'inizio del film; dove lasci il tempo a zero non si mette niente.</p>
   <ul class="plain">
     <li><b>Intervallo</b>: il tempo e la cue da eseguire in quel punto, per i cinema che fanno l'intervallo con un comando del server. Vale
       per tutti i server (Doremi, IMS3000, Barco, Christie).</li>
-    <li><b>Doremi Intermission</b>: se scegli una delle scalette che hai già, nello stesso punto il server proietta quella scaletta e poi
+    <li><b>Doremi Intermission</b>: se scegli una delle playlist che hai già, nello stesso punto il server proietta quella playlist e poi
       riprende il film, tornando indietro dei secondi che scrivi (di base 5). Il <b>formato alla ripresa</b> (Flat o Scope) è già scelto
       leggendo il nome del DCP del film (per esempio <code>_F_</code> = Flat, <code>_S_</code> = Scope, anche 3D); si può cambiare. Il server
       lo esegue un secondo dopo che il film riparte. Lasciando
@@ -181,7 +181,7 @@
     titoli di coda e cue dell'intervallo): GiuLi sceglie la prima se c'è sui server del cinema, altrimenti la seconda. Si cambiano lì, una
     volta per tutte. Premi <kbd>OK</kbd> per mettere i
     comandi sotto il film, oppure <kbd>Salta</kbd> per mettere solo il film. Dopo si cambiano dalla loro riga con ✎.</p>
-  <p>GiuLi ricorda l'ultima finestra compilata con <kbd>OK</kbd> in quel cinema (tempi, cue, scaletta dell'intervallo, ritorno indietro):
+  <p>GiuLi ricorda l'ultima finestra compilata con <kbd>OK</kbd> in quel cinema (tempi, cue, playlist dell'intervallo, ritorno indietro):
     la volta dopo si apre già così, anche da un altro PC o dal tablet con lo stesso utente. Il formato alla ripresa invece segue il film
     nuovo, se il nome del DCP lo dice.</p>
   <p>Se non ti serve, la finestra si spegne in <a href="../cue-comandi/#segnaposti">Sistema › Cue e comandi</a> (interruttore "Trascinando
@@ -189,88 +189,88 @@
     <a href="#crea-film">Crea playlist film</a> li chiede sempre.</p>
 
   <h2 id="crea-film">Crea playlist film</h2>
-  <p>Nell'elenco delle scalette il tasto <kbd>🎬 Crea playlist film</kbd> prepara in un colpo la scaletta di un nuovo film partendo da una
-    <b>scaletta base</b>: di solito una per i film Flat e una per i film Scope, con pubblicità e blocchi dinamici.</p>
+  <p>Nell'elenco delle playlist il tasto <kbd>🎬 Crea playlist film</kbd> prepara in un colpo la playlist di un nuovo film partendo da una
+    <b>playlist base</b>: di solito una per i film Flat e una per i film Scope, con pubblicità e blocchi dinamici.</p>
   <div class="note"><b>Prima, una volta sola: F e S</b>
-    <p>Apri la scaletta base dei film Flat e nel menu a tendina in alto scegli <kbd>🔵 F · Base dei film Flat</kbd>; fai lo stesso con quella
-      dei film Scope e <kbd>🟣 S · Base dei film Scope</kbd>. Le scalette F e S sono anche bloccate, come col lucchetto. In ogni cinema c'è una
-      sola F e una sola S: se la dai a un'altra scaletta, GiuLi chiede conferma e la prima resta col solo lucchetto.</p></div>
+    <p>Apri la playlist base dei film Flat e nel menu a tendina in alto scegli <kbd>🔵 F · Base dei film Flat</kbd>; fai lo stesso con quella
+      dei film Scope e <kbd>🟣 S · Base dei film Scope</kbd>. Le playlist F e S sono anche bloccate, come col lucchetto. In ogni cinema c'è una
+      sola F e una sola S: se la dai a un'altra playlist, GiuLi chiede conferma e la prima resta col solo lucchetto.</p></div>
   <ol class="steps">
     <li><div><b>Scegli il film</b>
-      <p>GiuLi legge dal nome del DCP se il film è Flat o Scope e a destra mette da sola la scaletta base giusta ("Scelta da GiuLi").
-        Puoi cambiarla a mano: nel menu ci sono le basi e le scalette col lucchetto. Se il film sembra Scope e scegli la base Flat (o il
-        contrario), GiuLi lo avvisa. Se il nome del DCP non dice il formato, la scaletta la scegli tu.</p></div></li>
+      <p>GiuLi legge dal nome del DCP se il film è Flat o Scope e a destra mette da sola la playlist base giusta ("Scelta da GiuLi").
+        Puoi cambiarla a mano: nel menu ci sono le basi e le playlist col lucchetto. Se il film sembra Scope e scegli la base Flat (o il
+        contrario), GiuLi lo avvisa. Se il nome del DCP non dice il formato, la playlist la scegli tu.</p></div></li>
     <li><div><b>Dove va il film</b>
-      <p>In cima, tra due clip o blocchi della scaletta base, o in fondo. Il nome della nuova scaletta viene dal film e si può cambiare.</p></div></li>
+      <p>In cima, tra due clip o blocchi della playlist base, o in fondo. Il nome della nuova playlist viene dal film e si può cambiare.</p></div></li>
     <li><div><b>Intervallo e titoli di coda</b>
       <p>Come nella finestra del film (vedi sopra): cue e tempo dell'intervallo, Doremi Intermission, cue e tempo dei titoli di coda.</p></div></li>
   </ol>
-  <p><kbd>Crea</kbd> fa la scaletta nuova e la apre; la base resta com'era (anche i suoi trigger dell'IMS passano alla nuova; la nuova
+  <p><kbd>Crea</kbd> fa la playlist nuova e la apre; la base resta com'era (anche i suoi trigger dell'IMS passano alla nuova; la nuova
     nasce libera, senza lucchetto né F o S). GiuLi ricorda tutto: la volta dopo ritrovi il film, l'intervallo e i titoli di coda, e per ogni
-    scaletta base il punto dove avevi messo il film. Vale in quel cinema, anche da un altro PC o dal tablet con lo stesso utente.</p>
+    playlist base il punto dove avevi messo il film. Vale in quel cinema, anche da un altro PC o dal tablet con lo stesso utente.</p>
 
   <h2 id="blocchi">Blocchi, Blocchi Dinamici, intervallo</h2>
   <div class="note"><b>Scheda Blocchi</b>
-    <p>Un Blocco, per esempio i trailer della settimana, mette nella scaletta tutte le sue clip e i suoi comandi in un colpo. Da lì in poi
-      sono righe normali della scaletta.</p></div>
+    <p>Un Blocco, per esempio i trailer della settimana, mette nella playlist tutte le sue clip e i suoi comandi in un colpo. Da lì in poi
+      sono righe normali della playlist.</p></div>
   <div class="note"><b>Scheda Blocchi Dinamici</b>
-    <p>Resta una riga sola e in ogni sala mette le clip giuste. Sotto la scaletta GiuLi scrive la durata sala per sala. Tutto spiegato nella
+    <p>Resta una riga sola e in ogni sala mette le clip giuste. Sotto la playlist GiuLi scrive la durata sala per sala. Tutto spiegato nella
       guida dei <a href="../blocchi-dinamici/">Blocchi Dinamici</a>.</p></div>
   <div class="note"><b>Doremi Intermission (scheda Comandi)</b>
-    <p>L'intervallo a metà film: va trascinato sotto il film. A un punto del film il server proietta un'altra scaletta, poi riprende, anche
+    <p>L'intervallo a metà film: va trascinato sotto il film. A un punto del film il server proietta un'altra playlist, poi riprende, anche
       tornando indietro di qualche secondo. Solo per Doremi e IMS3000.</p></div>
 
   <h2 id="trigger">Trigger dell'IMS</h2>
-  <p>Sotto il nome della scaletta c'è la riga <b>⚡ Trigger dell'IMS</b>. Lì scrivi: al segnale esterno …, il server esegue la macro ….
-    Valgono solo in questa scaletta. Quelli che devono valere in tutte le scalette si impostano una volta in Sistema › Cue e comandi e qui
+  <p>Sotto il nome della playlist c'è la riga <b>⚡ Trigger dell'IMS</b>. Lì scrivi: al segnale esterno …, il server esegue la macro ….
+    Valgono solo in questa playlist. Quelli che devono valere in tutte le playlist si impostano una volta in Sistema › Cue e comandi e qui
     compaiono con la scritta "da Automatismi: in tutte le playlist".</p>
 
   <h2 id="mancanti">Le clip che mancano (⚠)</h2>
-  <p>Su ogni clip della scaletta GiuLi controlla dove c'è:</p>
+  <p>Su ogni clip della playlist GiuLi controlla dove c'è:</p>
   <div class="legend"><span><i style="background:var(--red)"></i>⚠ rosso: non è nel TMS</span><span><i style="background:#f08c00"></i>⚠ arancione: è nel TMS, manca solo in qualche sala</span></div>
   <p>Passandoci sopra leggi in quali sale manca. Toccando il ⚠ si apre un menu con la spiegazione e <kbd>Copia questa clip…</kbd>: la copia parte
     subito. Da dove copiarla lo sceglie GiuLi: prima una cartella FTP che la ha, poi il TMS, poi un'altra sala. La segui con il cerchio COPIE in alto.</p>
 
-  <h2 id="salva">Salvare e cambiare una scaletta</h2>
+  <h2 id="salva">Salvare e cambiare una playlist</h2>
   <ul class="plain">
     <li><kbd>Salva</kbd> (anche Invio nel nome o nelle note). Finché non salvi accanto ai tasti c'è la scritta "non salvata".</li>
-    <li><kbd>Salva con nome…</kbd> crea una scaletta nuova con questo contenuto; quella aperta resta com'era.</li>
-    <li><kbd>Elimina</kbd> toglie la scaletta da GiuLi. Una scaletta usata come Doremi Intermission da un'altra scaletta dell'elenco, o da
+    <li><kbd>Salva con nome…</kbd> crea una playlist nuova con questo contenuto; quella aperta resta com'era.</li>
+    <li><kbd>Elimina</kbd> toglie la playlist da GiuLi. Una playlist usata come Doremi Intermission da un'altra playlist dell'elenco, o da
       uno spettacolo ancora da proiettare, non si elimina: GiuLi dice quale la usa, togli prima lì il Doremi Intermission.</li>
   </ul>
-  <div class="note"><b>Se la scaletta è già in programma</b>
-    <p>Salvando, gli spettacoli futuri già mandati ai server con questa scaletta vengono rimandati alle sale da soli, uno alla volta per
+  <div class="note"><b>Se la playlist è già in programma</b>
+    <p>Salvando, gli spettacoli futuri già mandati ai server con questa playlist vengono rimandati alle sale da soli, uno alla volta per
       sala. Li segui in Calendario › Risincronizza. Quelli che partono entro 30 minuti restano come sono: se serve, reinviali a mano dalla
       Programmazione.</p></div>
   <div class="note"><b>Una sola volta, solo per uno spettacolo</b>
-    <p>Se vuoi cambiare la scaletta di un solo orario senza toccare le altre, non modificarla qui: apri lo spettacolo in Programmazione e usa
+    <p>Se vuoi cambiare la playlist di un solo orario senza toccare le altre, non modificarla qui: apri lo spettacolo in Programmazione e usa
       "Modifica solo questo spettacolo".</p></div>
 
-  <h2 id="lucchetto">Scalette col lucchetto (sola lettura)</h2>
-  <p>Le scalette che usi come modello per crearne di nuove, o come Doremi Intermission, si possono bloccare col <b>lucchetto</b>: diventano
+  <h2 id="lucchetto">Playlist col lucchetto (sola lettura)</h2>
+  <p>Le playlist che usi come modello per crearne di nuove, o come Doremi Intermission, si possono bloccare col <b>lucchetto</b>: diventano
     di sola lettura e non si cambiano per sbaglio.</p>
   <ul class="plain">
-    <li>Apri la scaletta e nel menu a tendina in alto scegli <kbd>🔒 Bloccata</kbd> (o <kbd>🔵 F · Base dei film Flat</kbd>,
-      <kbd>🟣 S · Base dei film Scope</kbd>, <kbd>🟠 I · Intervallo</kbd>: sono bloccate anche loro). Nell'elenco la scaletta ha 🔒, F, S o I
-      nella sua colonna e sale in cima, con le altre bloccate. La colonna dell'elenco è solo da guardare: si cambia dentro la scaletta.</li>
-    <li>Una scaletta bloccata si apre e si guarda, ma non si salva sopra, non si rinomina e non si elimina. Si può usare con
+    <li>Apri la playlist e nel menu a tendina in alto scegli <kbd>🔒 Bloccata</kbd> (o <kbd>🔵 F · Base dei film Flat</kbd>,
+      <kbd>🟣 S · Base dei film Scope</kbd>, <kbd>🟠 I · Intervallo</kbd>: sono bloccate anche loro). Nell'elenco la playlist ha 🔒, F, S o I
+      nella sua colonna e sale in cima, con le altre bloccate. La colonna dell'elenco è solo da guardare: si cambia dentro la playlist.</li>
+    <li>Una playlist bloccata si apre e si guarda, ma non si salva sopra, non si rinomina e non si elimina. Si può usare con
       <kbd>Salva con nome…</kbd> per crearne una nuova (la nuova nasce senza lucchetto), mandare in sala e usare negli spettacoli.</li>
-    <li>Per cambiarla aprila, scegli <kbd>🔓 Libera</kbd> nel menu a tendina e conferma <kbd>Togli il lucchetto</kbd>. Una scaletta F o S
+    <li>Per cambiarla aprila, scegli <kbd>🔓 Libera</kbd> nel menu a tendina e conferma <kbd>Togli il lucchetto</kbd>. Una playlist F o S
       tornando libera non è più la base dei film Flat o Scope.</li>
-    <li>Nella finestra del Doremi Intermission e in quella del film le scalette col lucchetto sono le prime della lista.</li>
-    <li><b>I · Intervallo</b>: la scaletta dell'intervallo, una sola per cinema. Quando metti un film in una scaletta e in
-      <a href="#crea-film">Crea playlist film</a> è già scelta come scaletta del Doremi Intermission (si può cambiare), ed è la prima della
+    <li>Nella finestra del Doremi Intermission e in quella del film le playlist col lucchetto sono le prime della lista.</li>
+    <li><b>I · Intervallo</b>: la playlist dell'intervallo, una sola per cinema. Quando metti un film in una playlist e in
+      <a href="#crea-film">Crea playlist film</a> è già scelta come playlist del Doremi Intermission (si può cambiare), ed è la prima della
       lista quando aggiungi un Doremi Intermission a mano.</li>
-    <li>Le scalette scelte come PRE (☀️) e POST (🌙) in <a href="../automatismi/#pre-post">Sistema › Automatismi</a> sono bloccate da sole
+    <li>Le playlist scelte come PRE (☀️) e POST (🌙) in <a href="../automatismi/#pre-post">Sistema › Automatismi</a> sono bloccate da sole
       finché sono scelte lì: per cambiarle togli prima la scelta in Automatismi.</li>
   </ul>
 
   <h2 id="trasferisci">Mandarla in sala o sulla chiavetta</h2>
-  <p>Gli spettacoli programmati da GiuLi scrivono la scaletta sul server da soli. Se vuoi metterla su un server senza programmare niente, o
+  <p>Gli spettacoli programmati da GiuLi scrivono la playlist sul server da soli. Se vuoi metterla su un server senza programmare niente, o
     portarla via su una chiavetta:</p>
   <ol class="steps">
     <li><div><b>Premi <kbd>Trasferisci…</kbd></b>
-      <p>Dall'editor, o dall'elenco dopo aver spuntato una o più scalette.</p></div></li>
+      <p>Dall'editor, o dall'elenco dopo aver spuntato una o più playlist.</p></div></li>
     <li><div><b>Scegli le destinazioni</b>
       <p>Una o più sale, e se è collegata una chiavetta USB anche quella. Sulla chiavetta va nella cartella PLAYLIST, nel formato dei server
         Doremi e IMS3000.</p></div></li>
@@ -278,62 +278,62 @@
       <p>Con la spunta "Copia anche i DCP delle playlist che sono nel TMS" partono anche le copie delle clip che mancano.</p></div></li>
   </ol>
 
-  <h2 id="server">Le scalette dei server di sala</h2>
-  <p>Tocca in alto il numero della sala: compare l'elenco delle scalette che sono sul suo server, con la colonna <b>Stato</b> (⚠ se al server
-    manca una clip della scaletta) e quanti spettacoli la usano nei prossimi 31 giorni.</p>
+  <h2 id="server">Le playlist dei server di sala</h2>
+  <p>Tocca in alto il numero della sala: compare l'elenco delle playlist che sono sul suo server, con la colonna <b>Stato</b> (⚠ se al server
+    manca una clip della playlist) e quanti spettacoli la usano nei prossimi 31 giorni.</p>
   <ul class="plain">
-    <li>Spuntandole: <kbd>⧉ Copia in sala…</kbd> le crea sul server di altre sale; <kbd>⇩ Copia in GiuLi</kbd> ne fa scalette di GiuLi con
+    <li>Spuntandole: <kbd>⧉ Copia in sala…</kbd> le crea sul server di altre sale; <kbd>⇩ Copia in GiuLi</kbd> ne fa playlist di GiuLi con
       gli stessi contenuti; <kbd>🗑 Elimina dalla sala</kbd> le toglie da quel server.</li>
     <li>Aprendone una vedi clip e comandi, anche i Doremi Intermission.</li>
   </ul>
-  <h3>Modificare una scaletta del server</h3>
+  <h3>Modificare una playlist del server</h3>
   <ol class="steps">
     <li><div><b>Aprila e premi <kbd>Modifica</kbd></b>
-      <p>Si apre nello stesso editor delle scalette di GiuLi, con tutte le schede. Se ha un Doremi Intermission, la sua playlist
-        dell'intervallo resta solo della sala: non finisce tra le scalette del TMS.</p></div></li>
+      <p>Si apre nello stesso editor delle playlist di GiuLi, con tutte le schede. Se ha un Doremi Intermission, la sua playlist
+        dell'intervallo resta solo della sala: non finisce tra le playlist del TMS.</p></div></li>
     <li><div><b>Cambia quello che serve</b>
       <p>Il ⚠ in questo caso guarda solo il server di quella sala.</p></div></li>
     <li><div><b>Premi <kbd>⇪ Salva in sala</kbd></b>
-      <p>GiuLi crea sul server la scaletta modificata e poi toglie quella di prima. Si può solo se quella scaletta non è caricata né
-        programmata sul server. <kbd>Annulla modifica</kbd> o <kbd>← Scalette di …</kbd> lasciano il server com'era.</p></div></li>
+      <p>GiuLi crea sul server la playlist modificata e poi toglie quella di prima. Si può solo se quella playlist non è caricata né
+        programmata sul server. <kbd>Annulla modifica</kbd> o <kbd>← Playlist di …</kbd> lasciano il server com'era.</p></div></li>
   </ol>
 
   <h2 id="file">Scaricare e caricare un file</h2>
   <p>Nella riga in alto ci sono <kbd>⬇ Scarica file</kbd> e <kbd>⬆ Carica file</kbd>. Agiscono dove sei:</p>
   <ul class="plain">
-    <li><b>Con TMS scelto</b>: <kbd>⬇ Scarica file</kbd> mette in un file le scalette di GiuLi spuntate, o tutte se non ne spunti nessuna,
-      insieme a quello che usano (la scaletta del Doremi Intermission, i Blocchi Dinamici). <kbd>⬆ Carica file</kbd> le rimette in GiuLi,
+    <li><b>Con TMS scelto</b>: <kbd>⬇ Scarica file</kbd> mette in un file le playlist di GiuLi spuntate, o tutte se non ne spunti nessuna,
+      insieme a quello che usano (la playlist del Doremi Intermission, i Blocchi Dinamici). <kbd>⬆ Carica file</kbd> le rimette in GiuLi,
       in questo cinema o in un altro.</li>
-    <li><b>Con una sala scelta</b>: <kbd>⬇ Scarica file</kbd> legge dal server di quella sala le scalette spuntate, o tutte, e le mette in un
-      file (sul server non cambia niente). <kbd>⬆ Carica file</kbd> scrive le scalette del file sul server di quella sala.</li>
+    <li><b>Con una sala scelta</b>: <kbd>⬇ Scarica file</kbd> legge dal server di quella sala le playlist spuntate, o tutte, e le mette in un
+      file (sul server non cambia niente). <kbd>⬆ Carica file</kbd> scrive le playlist del file sul server di quella sala.</li>
   </ul>
-  <p>Caricando si apre una finestra con le scalette del file: spunta quelle da caricare. Quelle che ci sono già non sono spuntate:</p>
+  <p>Caricando si apre una finestra con le playlist del file: spunta quelle da caricare. Quelle che ci sono già non sono spuntate:</p>
   <ul class="plain">
     <li>nel TMS, se le spunti lo stesso, si creano col numero (per esempio "Serata (2)"): niente viene sovrascritto. I contenuti, le
-      scalette degli intervalli e i Blocchi Dinamici si ritrovano per nome, o si creano; le sale dei Blocchi Dinamici si ritrovano per nome
+      playlist degli intervalli e i Blocchi Dinamici si ritrovano per nome, o si creano; le sale dei Blocchi Dinamici si ritrovano per nome
       o per numero, e GiuLi dice quelle che in questo cinema non ci sono;</li>
-    <li>in sala le scalette vanno sul server una alla volta, mai sopra a una che c'è già. Se in sala manca un contenuto GiuLi lo copia, come
-      con Trasferisci: ricarica la scaletta quando la copia è finita.</li>
+    <li>in sala le playlist vanno sul server una alla volta, mai sopra a una che c'è già. Se in sala manca un contenuto GiuLi lo copia, come
+      con Trasferisci: ricarica la playlist quando la copia è finita.</li>
   </ul>
   <p>Un file scaricato da una sala si può caricare anche nel TMS: è come <kbd>⇩ Copia in GiuLi</kbd>. Un file del TMS caricato in una sala
     è come <kbd>⇪ Trasferisci…</kbd>. Gli stessi tasti ci sono in Blocchi e Blocchi Dinamici, per i loro elementi (solo dal TMS).</p>
   <div class="note"><b>A cosa serve</b>
-    <p>Tenere una copia delle scalette prima di grandi cambiamenti, portarle da un cinema all'altro, o rimettere su un server le scalette
+    <p>Tenere una copia delle playlist prima di grandi cambiamenti, portarle da un cinema all'altro, o rimettere su un server le playlist
       che c'erano.</p></div>
 
   <h2 id="domande">Domande frequenti</h2>
   <div class="note"><b>Nella scheda Comandi non c'è niente</b>
     <p>GiuLi non ha ancora letto i comandi dai server: premi ↻ con i server accesi, oppure usa "Cue avanzata…" e scrivi il nome a mano, esatto
       come sul server.</p></div>
-  <div class="note"><b>Nella scheda Video manca un DCP</b>
-    <p>GiuLi mostra i DCP letti dalle sale, dal TMS e dalle cartelle FTP. Apri Dati › Video con i server accesi per rileggerli.</p></div>
+  <div class="note"><b>Nella scheda Contenuti manca un DCP</b>
+    <p>GiuLi mostra i DCP letti dalle sale, dal TMS e dalle cartelle FTP. Apri Dati › Contenuti con i server accesi per rileggerli.</p></div>
   <div class="note"><b>La colonna KDM è rossa per una sala</b>
     <p>In quella sala la chiave del film manca o è scaduta: senza un KDM valido il film criptato non parte. Caricala in Dati › Chiavi.</p></div>
   <div class="note"><b>La durata cambia da sala a sala</b>
-    <p>È normale se la scaletta ha Blocchi Dinamici: sotto la scaletta c'è la durata di ogni sala, e in Programmazione ogni spettacolo ha la
+    <p>È normale se la playlist ha Blocchi Dinamici: sotto la playlist c'è la durata di ogni sala, e in Programmazione ogni spettacolo ha la
       sua.</p></div>
   <div class="note"><b>"Salva in sala" non va</b>
-    <p>Quella scaletta è caricata o programmata sul server. Togli prima lo spettacolo o scarica la scaletta, oppure salvala come scaletta di
+    <p>Quella playlist è caricata o programmata sul server. Togli prima lo spettacolo o scarica la playlist, oppure salvala come playlist di
       GiuLi e programma quella.</p></div>
 
   <footer><a href="../">Tutti i tutorial</a> · <a href="../../">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Assistenza: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/privacy/">Privacy</a></footer>

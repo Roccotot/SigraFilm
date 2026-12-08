@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Botteghino e Risincronizza — Tutorial di GiuLi | Sigra Film</title>
-<meta name="description" content="Come programmare la settimana con il Botteghino di GiuLi: il file delle sessioni della cassa, abbinare i film alle scalette, Programma tutti, Sprogramma, Risincronizza e la coda d&#x27;invio alle sale.">
+<meta name="description" content="Come programmare la settimana con il Botteghino di GiuLi: il file delle sessioni della cassa, abbinare i film alle playlist, Programma tutti, Sprogramma, Risincronizza e la coda d&#x27;invio alle sale.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/botteghino/">
 <link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/botteghino/">
 <link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/botteghino/">
@@ -21,13 +21,13 @@
 
   <span class="eyebrow">Tutorial · Calendario › Botteghino</span>
   <h1>Botteghino e Risincronizza: dal file della cassa ai server</h1>
-  <p class="lead">Il programma della settimana lo fa già la cassa. Con il <b>Botteghino</b> GiuLi legge il file delle sessioni, tu abbini una volta ogni film alla sua scaletta e con un tasto tutti gli spettacoli vanno sui server delle sale. <b>Risincronizza</b> serve poi a rimandarli e a seguire gli invii.</p>
+  <p class="lead">Il programma della settimana lo fa già la cassa. Con il <b>Botteghino</b> GiuLi legge il file delle sessioni, tu abbini una volta ogni film alla sua playlist e con un tasto tutti gli spettacoli vanno sui server delle sale. <b>Risincronizza</b> serve poi a rimandarli e a seguire gli invii.</p>
 
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
       <li><a href="#prima">Prima volta: il codice del cinema</a></li>
       <li><a href="#carica">Caricare il file delle sessioni</a></li>
-      <li><a href="#abbina">Abbinare i film alle scalette</a></li>
+      <li><a href="#abbina">Abbinare i film alle playlist</a></li>
       <li><a href="#programma">Programmare: Programma tutti</a></li>
       <li><a href="#sprogramma">Togliere gli spettacoli: Sprogramma</a></li>
       <li><a href="#risincronizza">Risincronizza</a></li>
@@ -50,11 +50,11 @@
   <p>Se più tardi la cassa cambia qualcosa, ricarica il file: GiuLi segna gli spettacoli <b>cambiati nel file</b> e quelli <b>non più nel
     file</b>, così vedi subito cosa sistemare.</p>
 
-  <h2 id="abbina">Abbinare i film alle scalette</h2>
-  <p>Ogni film ha un menu con le scalette del cinema. GiuLi ne propone una dal titolo, con la scritta "suggerita dal titolo: controlla e
-    conferma": se è giusta confermala, altrimenti scegline un'altra. Nel Botteghino ci sono solo le scalette di GiuLi, non le copie delle
-    scalette dei server aperte con Modifica.</p>
-  <p>L'abbinamento si ricorda: la settimana dopo lo stesso film ha già la sua scaletta. Con <kbd>Spettacoli ▾</kbd> vedi giorno, ora e sala
+  <h2 id="abbina">Abbinare i film alle playlist</h2>
+  <p>Ogni film ha un menu con le playlist del cinema. GiuLi ne propone una dal titolo, con la scritta "suggerita dal titolo: controlla e
+    conferma": se è giusta confermala, altrimenti scegline un'altra. Nel Botteghino ci sono solo le playlist di GiuLi, non le copie delle
+    playlist dei server aperte con Modifica.</p>
+  <p>L'abbinamento si ricorda: la settimana dopo lo stesso film ha già la sua playlist. Con <kbd>Spettacoli ▾</kbd> vedi giorno, ora e sala
     di ogni sessione del film.</p>
 
   <h2 id="programma">Programmare: Programma tutti</h2>
@@ -62,7 +62,7 @@
     <li><div><b>Controlla la lista</b>
       <p>Ogni film dice se è "da programmare", "Programmato ✓" o "tutto in programma".</p></div></li>
     <li><div><b>Premi <kbd>PROGRAMMA TUTTI</kbd></b>
-      <p>Tutti i film con la scaletta scelta diventano spettacoli e vanno ai server delle sale. Si può anche programmare un film alla volta.</p></div></li>
+      <p>Tutti i film con la playlist scelta diventano spettacoli e vanno ai server delle sale. Si può anche programmare un film alla volta.</p></div></li>
     <li><div><b>Se ci sono problemi, scegli tu</b>
       <p>Se un KDM manca o due spettacoli si sovrappongono GiuLi lo dice e chiede se programmare lo stesso (<kbd>Programma comunque</kbd>): il
         server potrebbe non proiettarli.</p></div></li>
@@ -74,7 +74,7 @@
   <h2 id="sprogramma">Togliere gli spettacoli: Sprogramma</h2>
   <p>Accanto a "Programmato" c'è il tasto rosso <kbd>Sprogramma (n)</kbd>, dove n è il numero di spettacoli. Dopo la conferma toglie gli
     spettacoli del film non ancora iniziati da GiuLi e dal programma dei server; il film torna "da programmare". Serve per esempio se hai
-    sbagliato scaletta: sprogrammi, scegli quella giusta e riprogrammi.</p>
+    sbagliato playlist: sprogrammi, scegli quella giusta e riprogrammi.</p>
   <p>Per ricominciare da capo con un altro file c'è <kbd>Cancella la lista</kbd>.</p>
 
   <h2 id="risincronizza">Risincronizza</h2>
@@ -100,9 +100,9 @@
   <div class="note"><b>Il Botteghino non mostra niente</b>
     <p>Controlla il codice cinema in Sistema › Impianto e che il file abbia sessioni in quella settimana.</p></div>
   <div class="note"><b>Un film non si programma</b>
-    <p>Manca la scaletta scelta nel suo menu, oppure ci sono problemi (KDM, sovrapposizioni) e hai risposto di non programmare.</p></div>
-  <div class="note"><b>Ho cambiato la scaletta di un film già programmato</b>
-    <p>Se hai modificato la scaletta stessa, gli spettacoli si aggiornano da soli. Se vuoi usare un'altra scaletta, Sprogramma il film,
+    <p>Manca la playlist scelta nel suo menu, oppure ci sono problemi (KDM, sovrapposizioni) e hai risposto di non programmare.</p></div>
+  <div class="note"><b>Ho cambiato la playlist di un film già programmato</b>
+    <p>Se hai modificato la playlist stessa, gli spettacoli si aggiornano da soli. Se vuoi usare un'altra playlist, Sprogramma il film,
       scegli la nuova e riprogramma.</p></div>
   <div class="note"><b>Uno spettacolo non è stato aggiornato</b>
     <p>Se partiva entro 30 minuti GiuLi non lo tocca, per non rischiare di perderlo: reinvialo a mano dalla Programmazione. Altrimenti

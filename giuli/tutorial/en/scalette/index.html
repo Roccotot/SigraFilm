@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shows (playlists) — GiuLi tutorials | Sigra Film</title>
+<title>Playlists — GiuLi tutorials | Sigra Film</title>
 <meta name="description" content="How to create, edit and send playlists to the screens with GiuLi: content, blacks, commands at the exact point, blocks, IMS triggers, missing clips, transfer and playlists already on the screen servers.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/scalette/">
 <link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/scalette/">
@@ -21,7 +21,7 @@
 
   <span class="eyebrow">Tutorial · Data › Playlists and blocks</span>
   <h1>Playlists: creating them, editing them and sending them to the screens</h1>
-  <p class="lead">The playlist is what the server plays, in order: adverts, trailers, blacks, commands for lights and volume, the film. In GiuLi (<b>Data › Shows</b>) you prepare it once, use it in the shows of all screens, and GiuLi writes it on each screen server when needed. Playlists already on the servers can be opened and edited too.</p>
+  <p class="lead">The playlist is what the server plays, in order: adverts, trailers, blacks, commands for lights and volume, the film. In GiuLi (<b>Data › Playlists</b>) you prepare it once, use it in the shows of all screens, and GiuLi writes it on each screen server when needed. Playlists already on the servers can be opened and edited too.</p>
 
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
@@ -64,7 +64,7 @@
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 </style>
   <h2 id="elenco">The playlist list</h2>
-  <p>Open <b>Data › Shows</b>. At the top there are circles: <b>TMS</b> (the GiuLi
+  <p>Open <b>Data › Playlists</b>. At the top there are circles: <b>TMS</b> (the GiuLi
     playlists) and one circle per screen (the playlists on that screen's server). Below, with TMS chosen, the list of GiuLi playlists, with these
     columns:</p>
   <ul class="plain">
@@ -84,7 +84,7 @@
   <p>A click on the column name sorts the list; another click sorts it the other way round. The search box finds playlists by name or by film.
     At the top there is also <kbd>🎬 Create feature playlist</kbd> (see <a href="#crea-film">Create feature playlist</a>). Ticking one or more playlists, the buttons <kbd>⇪ Transfer…</kbd>, <kbd>⧉ Duplicate</kbd> and <kbd>🗑 Delete</kbd> appear.</p>
   <div class="note"><b>Back to the list</b>
-    <p>Inside a playlist, <kbd>← Shows</kbd> takes you back to the list. The same happens pressing <b>Shows</b> again in the top menu. If there are
+    <p>Inside a playlist, <kbd>← Playlists</kbd> takes you back to the list. The same happens pressing <b>Playlists</b> again in the top menu. If there are
       unsaved changes, GiuLi first asks whether you want to leave without saving.</p></div>
 
   <h2 id="crea">Creating a playlist</h2>
@@ -98,7 +98,7 @@
   </ol>
   <div class="ed" aria-hidden="true">
     <div><h4>Where you take from</h4>
-      <div class="tabs"><span class="on">Clips</span><span>Commands</span><span>Blocks</span><span>Dynamic blocks</span></div>
+      <div class="tabs"><span class="on">Content</span><span>Commands</span><span>Blocks</span><span>Dynamic blocks</span></div>
       <div class="row"><span class="sq" style="background:#6a3fa0"></span><span class="t">Black</span><span class="d">00:05</span></div>
       <div class="row"><span class="sq" style="background:#c2185b"></span><span class="t">OPENING_ADVERT</span><span class="d">01:00</span></div>
       <div class="row"><span class="sq" style="background:#1f7ae0"></span><span class="t">TRAILER_A_TLR-1_F_EN</span><span class="d">02:10</span></div>
@@ -116,7 +116,7 @@
   <p class="cap">Diagram of the editor with example data.</p>
 
   <h2 id="contenuti">Adding content</h2>
-  <h3>The Clips tab</h3>
+  <h3>The Content tab</h3>
   <p>It has the DCPs of the screens, the TMS and the cinema's FTP folders, with type and length. Those only in the TMS are marked TMS; those only in
     an FTP folder, FTP. For films, dots tell you which screens already have it. At the top the search and the type filters (Feature, Trailer,
     Advert…): you can switch on more than one at once.</p>
@@ -135,7 +135,7 @@
   <p>To change the order drag a playlist row up or down; to remove it press the row's bin 🗑.</p>
 
   <h2 id="pagina-cue">The Cue page</h2>
-  <p>In <b>Data › Cue</b>, next to Shows, there is the list of the quick commands (cues) read from the screen servers of this cinema, with
+  <p>In <b>Data › Cue</b>, next to Playlists, there is the list of the quick commands (cues) read from the screen servers of this cinema, with
     search. For each cue:</p>
   <ul class="plain">
     <li><b>Used as</b>: what it is for in GiuLi. <b>End credits</b> (red) and <b>Intermission</b> (orange), with "2nd" for the second name,
@@ -296,7 +296,7 @@
       <p>In this case the ⚠ only looks at that screen's server.</p></div></li>
     <li><div><b>Press <kbd>⇪ Save to screen</kbd></b>
       <p>GiuLi creates the edited playlist on the server and then removes the previous one. This is possible only if that playlist is neither loaded
-        nor scheduled on the server. <kbd>Cancel edit</kbd> or <kbd>← Shows of …</kbd> leave the server as it was.</p></div></li>
+        nor scheduled on the server. <kbd>Cancel edit</kbd> or <kbd>← Playlists of …</kbd> leave the server as it was.</p></div></li>
   </ol>
 
   <h2 id="file">Downloading and uploading a file</h2>
@@ -326,8 +326,8 @@
   <div class="note"><b>There is nothing in the Commands tab</b>
     <p>GiuLi has not read the commands from the servers yet: press ↻ with the servers on, or use "Advanced cue…" and type the name by hand, exactly as
       on the server.</p></div>
-  <div class="note"><b>A DCP is missing in the Clips tab</b>
-    <p>GiuLi shows the DCPs read from the screens, the TMS and the FTP folders. Open Data › Clips with the servers on to read them again.</p></div>
+  <div class="note"><b>A DCP is missing in the Content tab</b>
+    <p>GiuLi shows the DCPs read from the screens, the TMS and the FTP folders. Open Data › Content with the servers on to read them again.</p></div>
   <div class="note"><b>The KDM column is red for a screen</b>
     <p>In that screen the film key is missing or expired: without a valid KDM the encrypted film does not start. Load it in Data › KDM.</p></div>
   <div class="note"><b>The duration changes from screen to screen</b>

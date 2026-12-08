@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blocchi Dinamici — Tutorial di GiuLi | Sigra Film</title>
-<meta name="description" content="Come funzionano i Blocchi Dinamici di GiuLi: una scaletta sola che in ogni sala mette i trailer giusti. Combinazioni, sale, DCP innescanti, date, validità, Salva e sincronizza, con un esempio completo.">
+<meta name="description" content="Come funzionano i Blocchi Dinamici di GiuLi: una playlist sola che in ogni sala mette i trailer giusti. Combinazioni, sale, DCP innescanti, date, validità, Salva e sincronizza, con un esempio completo.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/blocchi-dinamici/">
 <link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/blocchi-dinamici/">
 <link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/blocchi-dinamici/">
@@ -19,9 +19,9 @@
     <span class="crumbs"><a href="../">Tutorial</a> › <a href="../#dati">Dati</a> <a class="lang" href="../../en/blocchi-dinamici/" hreflang="en" title="English"><img src="../../assets/flag-gb.svg" alt="English" width="22" height="16"></a></span>
   </header>
 
-  <span class="eyebrow">Tutorial · Dati › Scalette e blocchi</span>
-  <h1>Blocchi Dinamici: una scaletta, i trailer giusti in ogni sala</h1>
-  <p class="lead">Un Blocco Dinamico è un pezzo di scaletta che cambia da solo a seconda della sala in cui va: nella sala bambini mette i trailer d'animazione, nelle altre quelli per adulti, prima di un film horror i trailer horror, a Natale quelli di Natale. Prepari la scaletta una volta sola e GiuLi, quando manda lo spettacolo al server, mette in ogni sala le clip giuste.</p>
+  <span class="eyebrow">Tutorial · Dati › Playlist e blocchi</span>
+  <h1>Blocchi Dinamici: una playlist, i trailer giusti in ogni sala</h1>
+  <p class="lead">Un Blocco Dinamico è un pezzo di playlist che cambia da solo a seconda della sala in cui va: nella sala bambini mette i trailer d'animazione, nelle altre quelli per adulti, prima di un film horror i trailer horror, a Natale quelli di Natale. Prepari la playlist una volta sola e GiuLi, quando manda lo spettacolo al server, mette in ogni sala le clip giuste.</p>
 
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
@@ -29,7 +29,7 @@
       <li><a href="#pezzi">I pezzi: combinazioni, sale, DCP, date</a></li>
       <li><a href="#esempio">Un esempio completo</a></li>
       <li><a href="#crea">Creare un Blocco Dinamico</a></li>
-      <li><a href="#scaletta">Metterlo in una scaletta</a></li>
+      <li><a href="#scaletta">Metterlo in una playlist</a></li>
       <li><a href="#scelta">Come GiuLi sceglie la combinazione</a></li>
       <li><a href="#controlli">I controlli quando salvi</a></li>
       <li><a href="#modifiche">Cambiare un blocco già in programma</a></li>
@@ -71,13 +71,13 @@ td.why{color:var(--muted)}
   <p>In <b>Dati</b> ci sono due cose che si somigliano:</p>
   <div class="combo">
     <div><div class="hd"><b>Blocco</b></div>
-      <p>Un gruppo di clip e comandi, per esempio i trailer della settimana. Trascinato in una scaletta, ci copia dentro le sue clip: da lì
-        in poi la scaletta è uguale in tutte le sale.</p></div>
+      <p>Un gruppo di clip e comandi, per esempio i trailer della settimana. Trascinato in una playlist, ci copia dentro le sue clip: da lì
+        in poi la playlist è uguale in tutte le sale.</p></div>
     <div><div class="hd"><b>Blocco Dinamico</b></div>
-      <p>Resta nella scaletta come un elemento solo, con il suo nome. Si "apre" nelle clip vere solo quando la scaletta va sul server di una
-        sala, e si apre in modo diverso sala per sala. Se cambi il Blocco Dinamico, cambiano tutte le scalette che lo contengono.</p></div>
+      <p>Resta nella playlist come un elemento solo, con il suo nome. Si "apre" nelle clip vere solo quando la playlist va sul server di una
+        sala, e si apre in modo diverso sala per sala. Se cambi il Blocco Dinamico, cambiano tutte le playlist che lo contengono.</p></div>
   </div>
-  <p>Usa il Blocco quando vuoi le stesse clip ovunque; il Blocco Dinamico quando la stessa scaletta deve proiettare cose diverse in sale
+  <p>Usa il Blocco quando vuoi le stesse clip ovunque; il Blocco Dinamico quando la stessa playlist deve proiettare cose diverse in sale
     diverse, in giorni diversi o prima di film diversi.</p>
 
   <h2 id="pezzi">I pezzi: combinazioni, sale, DCP, date</h2>
@@ -85,14 +85,14 @@ td.why{color:var(--muted)}
   <ul class="plain">
     <li><b>le sue sale</b>: dove vale;</li>
     <li><b>le sue clip e i suoi comandi</b>: cosa mette in quelle sale (trailer, pubblicità, neri, luci, volume…);</li>
-    <li><b>i DCP innescanti</b>, se vuoi: la combinazione vale solo nelle scalette che contengono almeno uno di questi DCP, di solito il
+    <li><b>i DCP innescanti</b>, se vuoi: la combinazione vale solo nelle playlist che contengono almeno uno di questi DCP, di solito il
       film. Senza DCP innescanti è una combinazione <b>normale</b>;</li>
     <li><b>le date</b>, se vuoi: dal giorno… al giorno…. Senza date vale sempre.</li>
   </ul>
   <p>In più, tutto il blocco ha una <b>validità</b>: date e ore in cui vale. Fuori da queste, in nessuna sala mette niente. Conta
     l'ora d'inizio dello spettacolo. Vuota vuol dire sempre.</p>
   <div class="note"><b>La regola in breve</b>
-    <p>In ogni sala vince la combinazione con un DCP innescante presente nella scaletta; se non ce n'è, quella normale della sala. Tra due
+    <p>In ogni sala vince la combinazione con un DCP innescante presente nella playlist; se non ce n'è, quella normale della sala. Tra due
       combinazioni dello stesso tipo, quella con le date vince su quella senza, che fa da ripiego negli altri giorni. Se per la sala non c'è
       niente, il blocco in quella sala non mette nulla. La regola completa è <a href="#scelta">più sotto</a>.</p></div>
 
@@ -107,9 +107,9 @@ td.why{color:var(--muted)}
     <div><div class="hd"><b>Combinazione 3</b><span class="s on">4</span><span class="tag">normale</span><span class="tag date">📅 dal 19/12 al 06/01</span></div>
       <p>Trailer di Natale per bambini. Nei giorni di Natale prende il posto della combinazione 2.</p></div>
     <div><div class="hd"><b>Combinazione 4</b><span class="s on">1</span><span class="s on">2</span><span class="s on">3</span><span class="s on">4</span><span class="s on">5</span><span class="tag trig">⚡ HORROR_FTR</span></div>
-      <p>Tre trailer horror. Vale solo nelle scalette che contengono il film HORROR_FTR.</p></div>
+      <p>Tre trailer horror. Vale solo nelle playlist che contengono il film HORROR_FTR.</p></div>
   </div>
-  <p>La scaletta <b>Serata standard</b> è: pubblicità di apertura, poi il Blocco Dinamico <b>Trailer della settimana</b>, poi il film. Ecco
+  <p>La playlist <b>Serata standard</b> è: pubblicità di apertura, poi il Blocco Dinamico <b>Trailer della settimana</b>, poi il film. Ecco
     cosa proietta ogni sala:</p>
   <div class="tw"><table>
     <thead><tr><th>Spettacolo</th><th>Sala</th><th>Il blocco mette</th><th>Perché</th></tr></thead>
@@ -118,7 +118,7 @@ td.why{color:var(--muted)}
       <tr><td>10/12 · film ANIMAZIONE</td><td><span class="s">4</span></td><td>trailer d'animazione</td><td class="why">combinazione normale della sala (2)</td></tr>
       <tr><td>24/12 · film ANIMAZIONE</td><td><span class="s">4</span></td><td>trailer di Natale</td><td class="why">la combinazione con le date (3) vince su quella senza (2)</td></tr>
       <tr><td>10/12 · film HORROR_FTR</td><td><span class="s">1</span></td><td>trailer horror</td><td class="why">il film è un DCP innescante: vince la 4 sulla normale</td></tr>
-      <tr><td>10/12 · film COMMEDIA</td><td><span class="s">5</span></td><td>niente</td><td class="why">la sala 5 non ha una combinazione normale e nella scaletta non c'è HORROR_FTR</td></tr>
+      <tr><td>10/12 · film COMMEDIA</td><td><span class="s">5</span></td><td>niente</td><td class="why">la sala 5 non ha una combinazione normale e nella playlist non c'è HORROR_FTR</td></tr>
       <tr><td>10/12 · film HORROR_FTR</td><td><span class="s">5</span></td><td>trailer horror</td><td class="why">la combinazione 4 ha anche la sala 5</td></tr>
     </tbody>
   </table></div>
@@ -135,12 +135,12 @@ td.why{color:var(--muted)}
         spegne. Una sala già in un'altra combinazione normale dello stesso periodo compare segnata: toccandola la sposti in questa, e se la
         togli torna dov'era.</p></div></li>
     <li><div><b>Metti le clip e i comandi</b>
-      <p>A sinistra ci sono tre schede: <b>Video</b> (i DCP delle sale, del TMS e delle cartelle FTP), <b>Comandi</b> (neri, luci, volume e
+      <p>A sinistra ci sono tre schede: <b>Contenuti</b> (i DCP delle sale, del TMS e delle cartelle FTP), <b>Comandi</b> (neri, luci, volume e
         gli altri comandi rapidi) e <b>Blocchi</b> (per mettere dentro un Blocco normale). Trascina col mouse o col dito nella lista a destra,
         nel punto giusto. In fondo, <kbd>☑ Aggiungi contenuti…</kbd> ne sceglie più di uno insieme, con ricerca e filtri per tipo.</p></div></li>
     <li><div><b>Se serve, aggiungi i DCP innescanti</b>
       <p>Con <kbd>+ DCP innescante</kbd> scegli uno o più DCP, di solito il film o le sue versioni (OV, VF, 2D, 3D). La combinazione vale solo
-        nelle scalette che li contengono. Ogni DCP si toglie con la ✕ accanto.</p></div></li>
+        nelle playlist che li contengono. Ogni DCP si toglie con la ✕ accanto.</p></div></li>
     <li><div><b>Se serve, dai le date alla combinazione</b>
       <p>Nella riga <b>Valida dal … al …</b>. Con le date la combinazione vale solo in quei giorni (conta il giorno d'inizio dello spettacolo)
         e vince su quella senza date delle stesse sale.</p></div></li>
@@ -164,32 +164,32 @@ td.why{color:var(--muted)}
       Passandoci sopra leggi combinazione e clip; toccandolo le copi.</p></div>
   <div class="note"><b>Due promemoria sotto le sale</b>
     <p>GiuLi scrive quali sale non hanno nessuna combinazione normale (lì, senza un DCP innescante, il blocco non mette nulla) e in quali
-      scalette il blocco è già stato messo.</p></div>
+      playlist il blocco è già stato messo.</p></div>
 
-  <h2 id="scaletta">Metterlo in una scaletta</h2>
+  <h2 id="scaletta">Metterlo in una playlist</h2>
   <ol class="steps">
-    <li><div><b>Apri la scaletta in Dati › Scalette</b>
+    <li><div><b>Apri la playlist in Dati › Playlist</b>
       <p>A sinistra scegli la scheda <b>Blocchi Dinamici</b>.</p></div></li>
     <li><div><b>Trascina il blocco nel punto giusto</b>
-      <p>Di solito tra la pubblicità e il film. Nella scaletta resta una riga sola con il nome del blocco: passandoci sopra vedi cosa mette
+      <p>Di solito tra la pubblicità e il film. Nella playlist resta una riga sola con il nome del blocco: passandoci sopra vedi cosa mette
         sala per sala.</p></div></li>
     <li><div><b>Controlla la durata sala per sala</b>
-      <p>Sotto la scaletta GiuLi scrive "Con i blocchi dinamici la durata cambia da sala a sala", con la durata di ogni sala. In
-        Programmazione ogni spettacolo ha la sua durata vera, e aprendolo vedi la scaletta come la proietta quella sala a quell'orario.</p></div></li>
+      <p>Sotto la playlist GiuLi scrive "Con i blocchi dinamici la durata cambia da sala a sala", con la durata di ogni sala. In
+        Programmazione ogni spettacolo ha la sua durata vera, e aprendolo vedi la playlist come la proietta quella sala a quell'orario.</p></div></li>
   </ol>
-  <p>Lo stesso Blocco Dinamico può stare in tante scalette. Cambiandolo una volta, cambia in tutte.</p>
+  <p>Lo stesso Blocco Dinamico può stare in tante playlist. Cambiandolo una volta, cambia in tutte.</p>
 
   <h2 id="scelta">Come GiuLi sceglie la combinazione</h2>
   <p>Per ogni spettacolo GiuLi guarda la sala, il giorno e l'ora d'inizio, e fa queste domande nell'ordine:</p>
   <ol class="flow">
     <li data-n="1"><b>Il blocco vale a quell'ora?</b><span>Validità del blocco (date e ore). <span class="no">No: in questa sala non mette nulla.</span></span></li>
     <li data-n="2"><b>Quali combinazioni contano?</b><span>Solo quelle che hanno questa sala e valgono quel giorno (senza date, o con le date che lo comprendono).</span></li>
-    <li data-n="3"><b>La scaletta contiene un DCP innescante di una di queste?</b><span>Sì: vince quella. Se sono più di una, prima quelle con le date, poi nell'ordine delle linguette.</span></li>
+    <li data-n="3"><b>La playlist contiene un DCP innescante di una di queste?</b><span>Sì: vince quella. Se sono più di una, prima quelle con le date, poi nell'ordine delle linguette.</span></li>
     <li data-n="4"><b>Altrimenti: c'è una combinazione normale?</b><span>Sì: vince quella; con le date prima di quella senza, che fa da ripiego.</span></li>
-    <li data-n="5"><b>Niente di tutto questo</b><span class="no">In questa sala il blocco non mette nulla. Il resto della scaletta va normalmente.</span></li>
+    <li data-n="5"><b>Niente di tutto questo</b><span class="no">In questa sala il blocco non mette nulla. Il resto della playlist va normalmente.</span></li>
   </ol>
-  <div class="note"><b>Il DCP innescante deve essere nella scaletta</b>
-    <p>GiuLi guarda le clip della scaletta stessa, per esempio il film. Una clip che sta dentro un altro Blocco Dinamico non fa scattare
+  <div class="note"><b>Il DCP innescante deve essere nella playlist</b>
+    <p>GiuLi guarda le clip della playlist stessa, per esempio il film. Una clip che sta dentro un altro Blocco Dinamico non fa scattare
       niente.</p></div>
 
   <h2 id="controlli">I controlli quando salvi</h2>
@@ -203,7 +203,7 @@ td.why{color:var(--muted)}
     <p>Correggi le date della combinazione indicata.</p></div>
 
   <h2 id="modifiche">Cambiare un blocco già in programma</h2>
-  <p>Quando salvi un Blocco Dinamico, gli spettacoli futuri <b>già inviati ai server</b> con una scaletta che lo contiene vengono rimandati
+  <p>Quando salvi un Blocco Dinamico, gli spettacoli futuri <b>già inviati ai server</b> con una playlist che lo contiene vengono rimandati
     alle sale con le clip nuove. Gli invii vanno in coda: uno alla volta per sala, sale diverse insieme. Li segui in Calendario ›
     Risincronizza.</p>
   <div class="combo">
@@ -218,13 +218,13 @@ td.why{color:var(--muted)}
       prima; se serve, lo reinvii a mano dalla Programmazione.</p></div>
 
   <h2 id="lucchetto">Blocchi col lucchetto (sola lettura)</h2>
-  <p>Come per le scalette, un Blocco Dinamico si può bloccare: apri il blocco e nel menu in alto scegli <kbd>🔒 Bloccato</kbd>.
+  <p>Come per le playlist, un Blocco Dinamico si può bloccare: apri il blocco e nel menu in alto scegli <kbd>🔒 Bloccato</kbd>.
     Da quel momento è di sola lettura: non si cambiano clip, sale, combinazioni, DCP innescanti e date, non si rinomina e non si elimina.
-    Si usa nelle scalette come prima, e con <kbd>Salva con nome…</kbd> ne crei uno nuovo partendo da lui.</p>
+    Si usa nelle playlist come prima, e con <kbd>Salva con nome…</kbd> ne crei uno nuovo partendo da lui.</p>
   <p>Nell'elenco dei Blocchi Dinamici i blocchi col lucchetto hanno il 🔒 e stanno sempre in alto. Per cambiarne uno, aprilo e scegli
     <kbd>🔓 Libero</kbd> (o <kbd>🔓 Togli il lucchetto</kbd> a sinistra). Scaricando e caricando un file il lucchetto resta com'era.</p>
   <div class="note"><b>Quando serve</b>
-    <p>Per i blocchi fissi che si usano in tutte le scalette, come la pubblicità nazionale o quella locale dell'intervallo: nessuno li cambia
+    <p>Per i blocchi fissi che si usano in tutte le playlist, come la pubblicità nazionale o quella locale dell'intervallo: nessuno li cambia
       per sbaglio.</p></div>
 
   <h2 id="file">Scaricare e caricare un file</h2>
@@ -237,11 +237,11 @@ td.why{color:var(--muted)}
     <p>Una combinazione normale con le sale per adulti e una con la sala bambini.</p></div>
   <div class="note"><b>Trailer legati a un film</b>
     <p>Una combinazione con il film come DCP innescante e tutte le sale dove può andare. Metti tutte le versioni del film (OV, VF, 2D, 3D):
-      basta che una sia nella scaletta.</p></div>
+      basta che una sia nella playlist.</p></div>
   <div class="note"><b>Trailer di una festa o di un periodo</b>
     <p>Duplica la combinazione normale, dalle le date del periodo e cambia le clip. Finito il periodo, torna da sola quella senza date.</p></div>
   <div class="note"><b>Pubblicità solo la sera</b>
-    <p>Un Blocco Dinamico a parte con la validità dalle 20:00, messo nella scaletta accanto all'altro.</p></div>
+    <p>Un Blocco Dinamico a parte con la validità dalle 20:00, messo nella playlist accanto all'altro.</p></div>
   <div class="note"><b>In una sala il blocco non mette niente</b>
     <p>Controlla che la sala sia in una combinazione normale (lo dice il promemoria sotto le sale), che il giorno sia dentro le date della
       combinazione e l'ora d'inizio dentro la validità del blocco.</p></div>
