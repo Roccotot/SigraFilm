@@ -67,10 +67,16 @@
   <p>The <b>COPIES</b> circle at the top, on every page, tells you how many copies there are and how far they have got; tap it to open
     <b>Data › Ingest</b>.</p>
   <ul class="plain">
-    <li>Each copy has source, destination, percentage, speed and estimated end time.</li>
-    <li>Copies to the TMS can be <b>paused</b> and resume from the point reached. While paused they let the other queued copies start.</li>
-    <li>An interrupted copy is restarted from its source (FTP folder, screen or USB drive) and resumes from there.</li>
-    <li><kbd>Cancel queued copies</kbd> removes those waiting for their turn; those in progress carry on.</li>
+    <li>The page has three columns: <b>Queued</b>, <b>Running</b> and <b>Finished</b>. The circle on the left of each copy tells you where
+      it goes (TMS or screen number). At the top, the TMS and screen arrows show only the copies to that destination.</li>
+    <li>Queued: each copy says what it is waiting for (for example a screen busy with another copy). <kbd>▶</kbd> starts it right away,
+      even if the screen or the disk is already copying something else. <kbd>▲</kbd> moves it before the one above. <kbd>✕</kbd> cancels it.</li>
+    <li>Running: source, destination, percentage, speed and estimated end time. Copies to the TMS can be <b>paused</b> (<kbd>⏸</kbd>)
+      and resume from the point reached; while paused they let the other queued copies start.</li>
+    <li>Finished: green if it succeeded, red if it failed or was cancelled, with the time. The green and red buttons at the top show or
+      hide the successful and the failed ones. An interrupted copy to the TMS is restarted with <kbd>↻</kbd> and resumes from there.</li>
+    <li><kbd>✕ Cancel all</kbd> at the top of Queued removes the copies waiting for their turn; at the top of Running it stops those that are
+      copying (the queued ones then start). <kbd>🗑 Clear history</kbd> removes the finished copies from the list: the copied content stays.</li>
   </ul>
 
   <h2 id="chiavette">USB drives and disks</h2>
