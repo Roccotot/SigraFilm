@@ -26,6 +26,7 @@
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
       <li><a href="#vedere">Vedere i KDM di una sala</a></li>
+      <li><a href="#tms">I KDM nel TMS</a></li>
       <li><a href="#caricare">Caricare i KDM</a></li>
       <li><a href="#email">KDM che arrivano per email</a></li>
       <li><a href="#chiavetta">KDM da una chiavetta</a></li>
@@ -45,23 +46,43 @@
     <p>GiuLi controlla il KDM sul momento in cui parte la clip criptata (inizio dello spettacolo più la sua posizione nella playlist), non
       sull'inizio dello spettacolo: un KDM che comincia a valere alle 21:00 va bene per uno spettacolo alle 20:45 con 20 minuti di trailer.</p></div>
 
+  <h2 id="tms">I KDM nel TMS</h2>
+  <p>In cima alla lista delle sale c'è la riga <b>TMS</b>: sono tutti i KDM che il TMS tiene nella cartella KDM del cinema. Ci arrivano
+    quelli caricati con <kbd>⬆ Carica KDM</kbd>, quelli arrivati per email e quelli copiati da una chiavetta. Per ogni KDM vedi:</p>
+  <ul class="plain">
+    <li><b>Sala</b>: il pallino col numero della sala a cui è destinato, riconosciuta dal numero di serie del server. Giallo vuol dire già
+      caricato sulla sala, grigio che aspetta ancora. Un trattino vuol dire che la sala non è riconosciuta: il numero di serie del server non è
+      ancora stato letto, oppure il KDM è per un altro cinema.</li>
+    <li><b>Arrivato</b>: data e ora in cui il KDM è arrivato nel TMS.</li>
+    <li>Validità e scadenza, come per le sale.</li>
+  </ul>
+  <p>I KDM nuovi si caricano da soli sulle sale, in pochi minuti (la frequenza si regola in Sistema › Sincronizzazione). <kbd>Forza
+    caricamento</kbd> li rimanda subito tutti. I KDM scaduti si cancellano da soli dal TMS.</p>
+
   <h2 id="caricare">Caricare i KDM</h2>
   <ol class="steps">
     <li><div><b>Premi <kbd>⬆ Carica KDM</kbd></b>
       <p>Oppure trascina i file sulla pagina. Vanno bene file XML e archivi ZIP con più KDM dentro.</p></div></li>
-    <li><div><b>GiuLi li manda a tutte le sale del cinema</b>
-      <p>Non serve sapere a che sala va ogni chiave: ogni server accetta solo i KDM destinati a lui.</p></div></li>
+    <li><div><b>GiuLi manda ogni KDM alla sua sala</b>
+      <p>Non serve sapere a che sala va ogni chiave: GiuLi la riconosce dal numero di serie del server scritto nel KDM e la manda solo lì.
+        Se non riesce a riconoscerla, la manda a tutte le sale e ogni server tiene solo i KDM destinati a lui. Una copia resta nel TMS.</p></div></li>
     <li><div><b>Leggi l'esito</b>
-      <p>Per ogni KDM e ogni sala un simbolo: ✓ caricato, ✕ rifiutato. I rifiuti sono normali per le sale a cui il KDM non appartiene. Passa
-        sopra un simbolo per il dettaglio.</p></div></li>
+      <p>Per ogni KDM e ogni sala un simbolo: ✓ caricato, = già presente, · non mandato (il KDM è per un'altra sala), ✕ rifiutato. I rifiuti
+        sono normali per le sale a cui il KDM non appartiene. Passa sopra un simbolo, o toccalo sul tablet, per il dettaglio.</p></div></li>
   </ol>
   <p>In uno ZIP un file rovinato, cifrato o non leggibile si salta e si segnala; gli altri si caricano lo stesso.</p>
 
   <h2 id="email">KDM che arrivano per email</h2>
   <p>In Sistema › Automatismi si imposta una casella di posta, meglio se dedicata ai KDM. Ogni 10 minuti GiuLi la guarda, prende i KDM allegati
-    (XML o ZIP) e li carica sui server delle sale, come il caricamento a mano.</p>
+    (XML o ZIP, anche ZIP dentro ZIP) e li carica sui server delle sale, come il caricamento a mano.</p>
   <ul class="plain">
+    <li>La prima volta guarda anche le email degli ultimi 7 giorni: i KDM arrivati prima di impostare la casella non si perdono. Il numero
+      di giorni si può cambiare (da 1 a 60). Se cambi casella, GiuLi riguarda gli ultimi giorni anche di quella nuova.</li>
+    <li>Gli ZIP vengono spacchettati anche quando il nome non finisce in .zip, quando l'allegato non ha nome e quando la mail è inoltrata
+      come allegato.</li>
     <li>La casella si apre in sola lettura: nessun messaggio viene segnato, spostato o cancellato.</li>
+    <li>Se la casella è impostata prima dei server delle sale, i KDM trovati aspettano e si caricano appena i server ci sono.</li>
+    <li>Ogni KDM va alla sua sala (numero di serie) e una copia resta nel TMS (riga <a href="#tms">TMS</a>).</li>
     <li>Se il server della sala è spento, per esempio con il proiettore in Eco, il KDM resta in attesa e GiuLi riprova.</li>
     <li>I KDM per altri cinema vengono riconosciuti e lasciati stare.</li>
     <li>Con Gmail serve una "password per le app".</li>

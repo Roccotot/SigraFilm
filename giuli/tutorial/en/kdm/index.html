@@ -26,6 +26,7 @@
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
       <li><a href="#vedere">Seeing a screen's KDMs</a></li>
+      <li><a href="#tms">KDMs in the TMS</a></li>
       <li><a href="#caricare">Uploading KDMs</a></li>
       <li><a href="#email">KDMs arriving by email</a></li>
       <li><a href="#chiavetta">KDMs from a USB drive</a></li>
@@ -45,23 +46,44 @@
     <p>GiuLi checks the KDM at the moment the encrypted clip starts (show start plus its position in the playlist), not at the start of the show:
       a KDM valid from 21:00 is fine for a 20:45 show with 20 minutes of trailers.</p></div>
 
+  <h2 id="tms">KDMs in the TMS</h2>
+  <p>At the top of the screen list there is the <b>TMS</b> row: all the KDMs the TMS keeps in the cinema's KDM folder. The ones uploaded with
+    <kbd>⬆ Upload KDM</kbd>, the ones arrived by email and the ones copied from a USB drive end up there. For each KDM you see:</p>
+  <ul class="plain">
+    <li><b>Screen</b>: the dot with the number of the screen it is meant for, recognised from the server serial number. Yellow means already
+      uploaded to the screen, grey that it is still waiting. A dash means the screen is not recognised: the server serial number has not been
+      read yet, or the KDM is for another cinema.</li>
+    <li><b>Arrived</b>: date and time the KDM arrived in the TMS.</li>
+    <li>Validity and expiry, as for the screens.</li>
+  </ul>
+  <p>New KDMs are uploaded to the screens automatically, within a few minutes (the frequency is set in System › Synchronisation). <kbd>Force
+    upload</kbd> sends them all again now. Expired KDMs are deleted from the TMS automatically.</p>
+
   <h2 id="caricare">Uploading KDMs</h2>
   <ol class="steps">
     <li><div><b>Press <kbd>⬆ Upload KDM</kbd></b>
       <p>Or drag the files onto the page. XML files and ZIP archives with several KDMs inside are fine.</p></div></li>
-    <li><div><b>GiuLi sends them to all the cinema's screens</b>
-      <p>You do not need to know which screen each key is for: every server accepts only the KDMs addressed to it.</p></div></li>
+    <li><div><b>GiuLi sends each KDM to its screen</b>
+      <p>You do not need to know which screen each key is for: GiuLi recognises it from the server serial number written in the KDM and sends it
+        only there. If it cannot recognise it, it sends it to all screens and every server keeps only the KDMs addressed to it. A copy stays in
+        the TMS.</p></div></li>
     <li><div><b>Read the outcome</b>
-      <p>For each KDM and each screen a symbol: ✓ loaded, ✕ rejected. Rejections are normal for the screens the KDM does not belong to. Hover a
-        symbol for the details.</p></div></li>
+      <p>For each KDM and each screen a symbol: ✓ loaded, = already there, · not sent (the KDM is for another screen), ✕ rejected. Rejections are
+        normal for the screens the KDM does not belong to. Hover a symbol, or tap it on a tablet, for the details.</p></div></li>
   </ol>
   <p>In a ZIP, a damaged, encrypted or unreadable file is skipped and reported; the others are loaded anyway.</p>
 
   <h2 id="email">KDMs arriving by email</h2>
   <p>In System › Automations you set a mailbox, preferably one dedicated to KDMs. Every 10 minutes GiuLi looks at it, takes the attached KDMs
-    (XML or ZIP) and loads them onto the screen servers, like a manual upload.</p>
+    (XML or ZIP, even a ZIP inside a ZIP) and loads them onto the screen servers, like a manual upload.</p>
   <ul class="plain">
+    <li>The first time it also looks at the emails of the last 7 days: KDMs that arrived before the mailbox was set are not lost. The number
+      of days can be changed (from 1 to 60). If you change mailbox, GiuLi looks at the last days of the new one too.</li>
+    <li>ZIP files are unpacked even when the name does not end in .zip, when the attachment has no name and when the email is forwarded as an
+      attachment.</li>
     <li>The mailbox is opened read-only: no message is marked, moved or deleted.</li>
+    <li>If the mailbox is set before the screen servers, the KDMs found wait and are loaded as soon as the servers are there.</li>
+    <li>Each KDM goes to its screen (serial number) and a copy stays in the TMS (<a href="#tms">TMS</a> row).</li>
     <li>If the screen server is off, for example with the projector in Eco, the KDM waits and GiuLi tries again.</li>
     <li>KDMs for other cinemas are recognised and left alone.</li>
     <li>With Gmail an "app password" is needed.</li>
