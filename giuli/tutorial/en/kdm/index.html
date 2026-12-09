@@ -57,7 +57,7 @@
     <li>Validity and expiry, as for the screens.</li>
   </ul>
   <p>New KDMs are uploaded to the screens automatically, within a few minutes (the frequency is set in System › Synchronisation). <kbd>Force
-    upload</kbd> sends them all again now. Expired KDMs are deleted from the TMS automatically.</p>
+    upload</kbd> sends them all again now. Expired KDMs are deleted from the TMS automatically. KDMs can also be copied into the KDM folder by hand.</p>
 
   <h2 id="caricare">Uploading KDMs</h2>
   <ol class="steps">
@@ -78,7 +78,8 @@
     (XML or ZIP, even a ZIP inside a ZIP) and loads them onto the screen servers, like a manual upload.</p>
   <ul class="plain">
     <li>The first time it also looks at the emails of the last 7 days: KDMs that arrived before the mailbox was set are not lost. The number
-      of days can be changed (from 1 to 60). If you change mailbox, GiuLi looks at the last days of the new one too.</li>
+      of days can be changed (from 1 to 60). If you change mailbox, GiuLi looks at the last days of the new one too. The <kbd>Read the last days again</kbd> button also
+      reads the emails already seen: the KDMs found go to the TMS and to the screens.</li>
     <li>ZIP files are unpacked even when the name does not end in .zip, when the attachment has no name and when the email is forwarded as an
       attachment.</li>
     <li>The mailbox is opened read-only: no message is marked, moved or deleted.</li>
