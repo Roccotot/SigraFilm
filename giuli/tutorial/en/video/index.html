@@ -74,6 +74,9 @@
   <ul class="plain">
     <li>The page has three columns: <b>Queued</b>, <b>Running</b> and <b>Finished</b>. The circle on the left of each copy tells you where
       it goes (TMS or screen number). At the top, the TMS and screen buttons (with the number of copies) show only the copies to that destination.</li>
+    <li>When you start many copies together, at the top of Queued the <b>Starting the copies</b> card says which one it is preparing and, in red,
+      why a copy does not start (for example an FTP folder that does not allow writing). At the end, if some did not start, the
+      <b>Copies not started</b> card stays for 10 minutes with the reasons (<kbd>✕</kbd> hides it); the reasons are also in the Events.</li>
     <li>Queued: the copies wait for their screen or disk to be free. <kbd>▶</kbd> starts one right away,
       even if the screen or the disk is already copying something else. <kbd>▲</kbd> moves it to the top of the queue: it will be the next to start. <kbd>✕</kbd> cancels it.</li>
     <li>Running: source, destination, percentage, speed and estimated end time. Copies to the TMS can be <b>paused</b> (<kbd>⏸</kbd>)
