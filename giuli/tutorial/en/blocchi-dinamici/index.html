@@ -131,9 +131,10 @@ td.why{color:var(--muted)}
       <p>Write a name that says what it is for, for example "Trailers of the week" or "Children's screen trailers". The editor opens with
         combination 1, still empty.</p></div></li>
     <li><div><b>Choose the combination's screens</b>
-      <p>Tap the screen numbers: those lit belong to the combination. <kbd>All</kbd> lights them all in one go, pressed again turns them off. A
-        screen already in another normal combination of the same period is marked: tapping it moves it into this one, and if you remove it it goes
-        back where it was.</p></div></li>
+      <p>Tap the screen numbers: those lit belong to the combination. <kbd>All</kbd> lights them all in one go, pressed again turns them off. Tapping
+        a screen turns it on or off only in this combination: the other combinations stay as they are. A screen that is in another combination of the
+        same period is dashed; if you turn it on here too it gets a red ring and the combination shows ⚠. You can work calmly: overlaps are fixed
+        before saving (see <a href="#controlli">The checks when you save</a>).</p></div></li>
     <li><div><b>Add clips and commands</b>
       <p>On the left there are three tabs: <b>Content</b> (the DCPs of the screens, the TMS and the FTP folders), <b>Commands</b> (blacks, lights,
         volume and the other quick commands) and <b>Blocks</b> (to put a normal Block inside). Drag with the mouse or with your finger into the list
@@ -157,7 +158,7 @@ td.why{color:var(--muted)}
   </ol>
   <div class="note"><b>Removing a combination</b>
     <p>With <kbd>Remove combination</kbd> under the tabs, or right click on the tab (on a tablet keep your finger pressed) › Delete combination.
-      The screens you had moved into it go back to the combination they came from. The last remaining combination cannot be removed.</p></div>
+      The other combinations stay as they are. The last remaining combination cannot be removed.</p></div>
   <div class="note"><b>The ⚠ in the list</b>
     <p>In the dynamic blocks list a red ⚠ in the column after the combinations says that a combination is missing at least one clip in the TMS.
       Hover it to read combination and clip; tap it to copy them.</p></div>
@@ -191,12 +192,18 @@ td.why{color:var(--muted)}
     <p>GiuLi looks at the clips of the playlist itself, for example the film. A clip inside another dynamic block does not trigger anything.</p></div>
 
   <h2 id="controlli">The checks when you save</h2>
-  <p>When saving, GiuLi refuses a block in which a screen would not know what to play, and says which screen and which combinations to fix:</p>
+  <p>While you work GiuLi does not move or remove anything by itself: you can duplicate a combination, turn screens on, change the clips and
+    fix everything at the end. Overlaps show up straight away: red ring on the screen, ⚠ on the combination tab and, under the screens, the
+    <b>To fix before saving</b> box.</p>
+  <p>When you press <kbd>Save</kbd>, <kbd>Save and sync</kbd>, <kbd>Save as</kbd> or <kbd>Save to screen</kbd>, if something still overlaps the
+    <b>Overlapping combinations</b> window opens with the list (for example "Combinations 1 and 2: screens 1, 2, 3 in both…") and the block is not
+    saved. Tap a line to open the combination, fix it and save again. These are the cases:</p>
   <div class="note warn"><b>A screen in two normal combinations on the same days</b>
     <p>For example screen 2 in combination 1 and in 3, both without dates. Remove the screen from one of them, or give one of them dates that do not
       overlap. One with dates and one without are fine: the one with dates applies on its days, the other on the remaining ones.</p></div>
   <div class="note warn"><b>The same trigger DCP in two combinations with a screen in common, on the same days</b>
-    <p>Remove the screen or the DCP from one of them. While you choose it, GiuLi already warns you in the DCP list.</p></div>
+    <p>Remove the screen or the DCP from one of them. While you choose it, GiuLi already warns you in the DCP list (you can tick it anyway, then
+      fix it).</p></div>
   <div class="note warn"><b>Start date after the end date</b>
     <p>Fix the dates of the combination indicated.</p></div>
 

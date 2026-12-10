@@ -132,8 +132,10 @@ td.why{color:var(--muted)}
         combinazione 1, ancora vuota.</p></div></li>
     <li><div><b>Scegli le sale della combinazione</b>
       <p>Tocca i numeri delle sale: quelle accese sono della combinazione. <kbd>Tutte</kbd> le accende tutte in un colpo, ripremuto le
-        spegne. Una sala già in un'altra combinazione normale dello stesso periodo compare segnata: toccandola la sposti in questa, e se la
-        togli torna dov'era.</p></div></li>
+        spegne. Toccare una sala la accende o la spegne solo in questa combinazione: le altre combinazioni restano come sono. Una sala che
+        sta in un'altra combinazione dello stesso periodo è tratteggiata; se la accendi anche qui diventa cerchiata di rosso e la
+        combinazione ha ⚠. Puoi lavorare con calma: gli accavallamenti si sistemano prima di salvare (vedi
+        <a href="#controlli">I controlli quando salvi</a>).</p></div></li>
     <li><div><b>Metti le clip e i comandi</b>
       <p>A sinistra ci sono tre schede: <b>Contenuti</b> (i DCP delle sale, del TMS e delle cartelle FTP), <b>Comandi</b> (neri, luci, volume e
         gli altri comandi rapidi) e <b>Blocchi</b> (per mettere dentro un Blocco normale). Trascina col mouse o col dito nella lista a destra,
@@ -157,8 +159,7 @@ td.why{color:var(--muted)}
   </ol>
   <div class="note"><b>Togliere una combinazione</b>
     <p>Con <kbd>Togli combinazione</kbd> sotto le linguette, oppure col tasto destro sulla linguetta (sul tablet tieni premuto il dito) ›
-      Elimina combinazione. Le sale che le avevi spostato dentro tornano nella combinazione da cui venivano. L'ultima combinazione rimasta non
-      si toglie.</p></div>
+      Elimina combinazione. Le altre combinazioni restano come sono. L'ultima combinazione rimasta non si toglie.</p></div>
   <div class="note"><b>Il ⚠ nell'elenco</b>
     <p>Nell'elenco dei Blocchi Dinamici un ⚠ rosso nella colonna dopo le combinazioni dice che in una combinazione manca almeno una clip nel TMS.
       Passandoci sopra leggi combinazione e clip; toccandolo le copi.</p></div>
@@ -193,12 +194,18 @@ td.why{color:var(--muted)}
       niente.</p></div>
 
   <h2 id="controlli">I controlli quando salvi</h2>
-  <p>Salvando, GiuLi rifiuta un blocco in cui una sala non saprebbe cosa proiettare, e dice quale sala e quali combinazioni correggere:</p>
+  <p>Mentre lavori GiuLi non sposta e non toglie niente da solo: puoi duplicare una combinazione, accendere le sale, cambiare le clip e
+    sistemare tutto alla fine. Le situazioni accavallate si vedono subito: sala cerchiata di rosso, ⚠ sulla linguetta della combinazione e,
+    sotto le sale, il riquadro <b>Da sistemare prima di salvare</b>.</p>
+  <p>Quando premi <kbd>Salva</kbd>, <kbd>Salva e sincronizza</kbd>, <kbd>Salva con nome</kbd> o <kbd>Salva in sala</kbd>, se c'è ancora
+    qualcosa di accavallato si apre la finestra <b>Combinazioni accavallate</b> con l'elenco (per esempio "Combinazioni 1 e 2: sale 1, 2, 3
+    in tutte e due…") e il blocco non si salva. Tocca una riga per aprire la combinazione, correggi e salva di nuovo. Questi sono i casi:</p>
   <div class="note warn"><b>Una sala in due combinazioni normali negli stessi giorni</b>
     <p>Per esempio la sala 2 nella combinazione 1 e nella 3, tutte e due senza date. Togli la sala da una delle due, o dai a una delle due
       delle date che non si sovrappongono. Una con le date e una senza vanno bene: quella con le date vale nei suoi giorni, l'altra negli altri.</p></div>
   <div class="note warn"><b>Lo stesso DCP innescante in due combinazioni con una sala in comune, negli stessi giorni</b>
-    <p>Togli la sala o il DCP da una delle due. Mentre lo scegli, GiuLi ti avverte già nell'elenco dei DCP.</p></div>
+    <p>Togli la sala o il DCP da una delle due. Mentre lo scegli, GiuLi ti avverte già nell'elenco dei DCP (si può spuntare lo stesso, poi
+      va sistemato).</p></div>
   <div class="note warn"><b>Data di inizio dopo quella di fine</b>
     <p>Correggi le date della combinazione indicata.</p></div>
 
