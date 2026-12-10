@@ -82,6 +82,11 @@
       <b>Copies not started</b> card stays for 10 minutes with the reasons (<kbd>✕</kbd> hides it); the reasons are also in the Events.</li>
     <li>Queued: the copies wait for their screen or disk to be free. <kbd>▶</kbd> starts one right away,
       even if the screen or the disk is already copying something else. <kbd>▲</kbd> moves it to the top of the queue: it will be the next to start. <kbd>✕</kbd> cancels it.</li>
+    <li><b>VF and OV</b>: a VF (version with audio or subtitles in another language) usually has only the audio and subtitles in its
+      folder and uses the picture of the OV. When you copy a VF, GiuLi reads its CPL, sees which files are missing and first copies the
+      version of the same film that has them (usually the OV), if it is not already at the destination. It applies to copies to the TMS and
+      to the screens. If the OV is not found on the same source, the Log says so: copy it separately, otherwise the VF does not play. The
+      same for a VF copied to the TMS before this change: copy its OV separately.</li>
     <li><b>Screen switched off</b>: a copy to a screen whose server is off stays queued with <b>⏻ Waiting for the screen server to be switched
       on</b> and starts by itself when the server is connected again. The same for the content missing for a show or a playlist sent to a
       screen that is off: GiuLi looks at the last list read from that server and puts the missing items on hold; when it is switched on it
