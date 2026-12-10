@@ -72,7 +72,12 @@
       Il <b>Percorso</b> è la cartella da cui GiuLi legge i DCP (vuoto = la cartella principale, con tutte le sottocartelle). Se l'FTP permette
       di scrivere, in <b>Cartella dove scrivere le copie</b> scegli dove vanno le copie dal TMS o dalle sale (vuoto = il Percorso).
       <kbd>Sfoglia…</kbd> accanto ai due campi mostra le cartelle dell'FTP: tocca una cartella per entrarci, ⬆ per tornare su, poi
-      <kbd>Scegli questa cartella</kbd>. Sfogliare legge soltanto, non scrive niente.</li>
+      <kbd>Scegli questa cartella</kbd>. Sfogliare legge soltanto, non scrive niente.
+      Con la spunta <b>Copia in automatico nel TMS i DCP nuovi</b>, ogni volta che GiuLi rilegge la cartella (↻ nei Contenuti o la rilettura
+      periodica di Sistema › Sincronizzazione) i DCP che sono sull'FTP e non nel TMS si copiano nel TMS da soli, uno alla volta, e si
+      seguono in Dati › Copie. Accendendo la spunta la cartella si rilegge subito. Un DCP che hai già avuto nel TMS e poi hai tolto non si
+      ricopia; un DCP ancora in arrivo sull'FTP non passa il controllo e si riprova alla rilettura dopo. Nell'elenco la cartella mostra
+      ⟳ copia automatica nel TMS.</li>
     <li><b>Server FTP del TMS</b>: le sale scaricano i DCP dal TMS attraverso GiuLi.</li>
   </ul>
 

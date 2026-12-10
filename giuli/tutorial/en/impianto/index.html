@@ -72,7 +72,12 @@
       The <b>Path</b> is the folder GiuLi reads the DCPs from (empty = the root folder, with all its subfolders). If the FTP allows writing,
       in <b>Folder to write copies to</b> choose where the copies from the TMS or the screens go (empty = the Path).
       <kbd>Browse…</kbd> next to the two fields shows the FTP's folders: tap a folder to open it, ⬆ to go back up, then
-      <kbd>Choose this folder</kbd>. Browsing only reads, it writes nothing.</li>
+      <kbd>Choose this folder</kbd>. Browsing only reads, it writes nothing.
+      With the <b>Automatically copy new DCPs to the TMS</b> tick, every time GiuLi re-reads the folder (↻ in Content or the periodic re-read
+      of System › Synchronization) the DCPs that are on the FTP and not in the TMS are copied to the TMS by themselves, one at a time, and you
+      follow them in Data › Ingest. Turning the tick on re-reads the folder straight away. A DCP you already had in the TMS and then removed is
+      not copied again; a DCP still arriving on the FTP does not pass the check and is tried again at the next re-read. In the list the folder
+      shows ⟳ automatic copy to the TMS.</li>
     <li><b>TMS FTP server</b>: the screens download DCPs from the TMS through GiuLi.</li>
   </ul>
 
