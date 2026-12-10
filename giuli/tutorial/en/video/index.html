@@ -82,6 +82,11 @@
       <b>Copies not started</b> card stays for 10 minutes with the reasons (<kbd>✕</kbd> hides it); the reasons are also in the Events.</li>
     <li>Queued: the copies wait for their screen or disk to be free. <kbd>▶</kbd> starts one right away,
       even if the screen or the disk is already copying something else. <kbd>▲</kbd> moves it to the top of the queue: it will be the next to start. <kbd>✕</kbd> cancels it.</li>
+    <li><b>Screen switched off</b>: a copy to a screen whose server is off stays queued with <b>⏻ Waiting for the screen server to be switched
+      on</b> and starts by itself when the server is connected again. The same for the content missing for a show or a playlist sent to a
+      screen that is off: GiuLi looks at the last list read from that server and puts the missing items on hold; when it is switched on it
+      takes them from the TMS, another screen or an FTP folder. Waiting copies stay even if GiuLi restarts. It can be turned off with the
+      server's <b>Copies wait while the server is off</b> tick (System › Setup).</li>
     <li>Running: source, destination, percentage, speed and estimated end time. Copies to the TMS can be <b>paused</b> (<kbd>⏸</kbd>)
       and resume from the point reached; while paused they let the other queued copies start.</li>
     <li>Finished: green if it succeeded, red if it failed or was cancelled, with the time. The green and red buttons at the top show or
