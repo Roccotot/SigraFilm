@@ -44,9 +44,13 @@
     <li>It works even if the PC is many versions behind: the package contains the whole program.</li>
     <li>If a version needed new libraries, the button says so and the update is done by hand with the installation folder.</li>
   </ul>
-  <div class="note"><b>The nightly restart</b>
+  <div class="note"><b>The nightly restart and update</b>
     <p>Every day at 4:00 GiuLi restarts by itself (only GiuLi, not the PC). If copies or a backup are in progress it waits for them to finish, at
-      most until 6:00.</p></div>
+      most until 6:00; then it skips that day and tries again the next night.</p>
+    <p>With the <b>Update by itself every night at 4:00</b> tick (on by default), before restarting GiuLi checks whether there is a new
+      version and, if there is, installs it like the <kbd>Update and restart</kbd> button. Under the tick there is the result of the last check.
+      If the update does not succeed (for example the PC is not connected to the internet), GiuLi restarts with the previous version and
+      writes it in the Log. Untick it if you prefer to update only by hand.</p></div>
 
   <h2 id="licenza">Licence</h2>
   <p>The licence comes from Sigra Film as a .lic file and is valid only for that PC (installation code): it says how many cinemas and screens and
