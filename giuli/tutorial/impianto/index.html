@@ -66,6 +66,11 @@
       una cartella su un disco grande, per esempio E:\CONTENUTI (su Linux, per esempio, /dati/CONTENUTI). Con un clic su un disco del PC il campo diventa CONTENUTI su quel disco.</li>
     <li><b>Più dischi</b>: si possono mettere più cartelle, su dischi diversi, senza RAID. GiuLi le vede come una sola; ogni disco copia per
       conto suo, e le versioni dello stesso film restano sullo stesso disco. Togliendo una cartella i DCP restano sul disco.</li>
+    <li><b>Usa i DCP e i KDM dell'altro TMS di questo PC</b>: quando GiuLi è installato su un PC con Linux dove c'è già un altro TMS
+      (con le cartelle ASSET, CPL, INGEST e KDM, per esempio in /lms-data), con questa spunta i due programmi condividono DCP e KDM:
+      quello che entra o si elimina in uno lo vede anche l'altro. Eliminando un DCP GiuLi toglie anche i suoi file da ASSET e CPL, così
+      lo spazio si libera davvero; i file che un'altra versione dello stesso film usa ancora restano. Togliendo la spunta GiuLi torna
+      alla sua cartella dei contenuti.</li>
     <li><b>Controllo dei DCP copiati nel TMS</b>: veloce (dimensioni giuste di tutti i file e hash dei file piccoli, pochi secondi) oppure
       completo (hash di tutti i file, minuti per un film).</li>
     <li><b>Cartelle FTP</b>: server FTP esterni da cui prendere i contenuti, per esempio dei distributori o il NAS del cinema. La password resta solo su quel PC.

@@ -66,6 +66,11 @@
       for example E:\CONTENT (on Linux, for example, /data/CONTENT). With a click on one of the PC disks the field becomes CONTENT on that disk.</li>
     <li><b>Several disks</b>: you can set several folders, on different disks, without RAID. GiuLi sees them as one; each disk copies on its own,
       and the versions of the same film stay on the same disk. Removing a folder leaves the DCPs on the disk.</li>
+    <li><b>Use the DCPs and KDMs of the other TMS on this PC</b>: when GiuLi is installed on a Linux PC that already has another TMS
+      (with the ASSET, CPL, INGEST and KDM folders, for example in /lms-data), with this tick the two programs share DCPs and KDMs:
+      what comes in or is deleted in one is seen by the other too. When deleting a DCP, GiuLi also removes its files from ASSET and CPL,
+      so the space is really freed; files still used by another version of the same film stay. Unticking it, GiuLi goes back to its
+      own content folder.</li>
     <li><b>Check of the DCPs copied to the TMS</b>: quick (right size of all files and hash of the small files, a few seconds) or full (hash of all
       files, minutes for a film).</li>
     <li><b>FTP folders</b>: external FTP servers to take content from, for example distributors' or the cinema's NAS. The password stays only on that PC.
