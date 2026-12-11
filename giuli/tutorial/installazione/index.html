@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Installare GiuLi — Tutorial di GiuLi | Sigra Film</title>
-<meta name="description" content="Installare GiuLi su un PC Windows: GiuLi-Setup.exe di Sigra Film, l&#x27;avviso di Windows, le scelte dell&#x27;installatore, il primo accesso e la licenza di Sigra Film.">
+<meta name="description" content="Installare GiuLi su un PC Windows o Linux: GiuLi-Setup.exe di Sigra Film, l&#x27;avviso di Windows, le scelte dell&#x27;installatore, il primo accesso e la licenza di Sigra Film.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/installazione/">
 <link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/installazione/">
 <link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/installazione/">
@@ -21,13 +21,14 @@
 
   <span class="eyebrow">Tutorial · Primi passi</span>
   <h1>Installare GiuLi</h1>
-  <p class="lead">GiuLi si installa su un PC Windows nella rete del cinema, in pochi minuti. Poi si apre dal browser di quel PC, degli altri PC
+  <p class="lead">GiuLi si installa su un PC Windows (o Linux) nella rete del cinema, in pochi minuti. Poi si apre dal browser di quel PC, degli altri PC
     e del tablet. Una configurazione guidata ti fa preparare cinema, sale e dispositivi anche prima di avere la licenza di Sigra Film, che serve per farlo funzionare.</p>
 
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
       <li><a href="#pc">Il PC</a></li>
       <li><a href="#installare">Installare</a></li>
+      <li><a href="#linux">Su un PC con Linux</a></li>
       <li><a href="#licenza">Primo accesso, configurazione guidata e licenza</a></li>
       <li><a href="#dopo">Dopo l'installazione</a></li>
       <li><a href="#togliere">Togliere GiuLi</a></li>
@@ -36,7 +37,8 @@
 
   <h2 id="pc">Il PC</h2>
   <ul class="plain">
-    <li>Windows 10 o 11 a 64 bit, sempre acceso, collegato alla rete dei server di sala.</li>
+    <li>Windows 10 o 11 a 64 bit, sempre acceso, collegato alla rete dei server di sala. Va bene anche un PC con Linux
+      (vedi <a href="#linux">Su un PC con Linux</a>).</li>
     <li>Per installare serve un utente amministratore di Windows. Internet non serve: il Python e le librerie
       che usa GiuLi sono già dentro l'installatore.</li>
     <li>Se GiuLi è già installato su quel PC non serve reinstallarlo: si aggiorna da <b>Sistema › PC e GiuLi</b> con
@@ -61,6 +63,22 @@
     <li><div><b>Fine</b>
       <p>Con <b>Apri GiuLi</b> spuntato, GiuLi parte e si apre il browser. Sul Desktop c'è il collegamento <b>GiuLi</b>.</p></div></li>
   </ol>
+
+  <h2 id="linux">Su un PC con Linux</h2>
+  <p>GiuLi funziona anche su un PC con Linux a 64 bit (CentOS 7 o più recente), per esempio il PC di un TMS che c'è già nel cinema.
+    Anche qui l'installazione la fa Sigra Film: GiuLi va in una cartella sua (/opt/giuli) con il suo Python, senza installare niente nel
+    sistema e senza toccare gli altri programmi, e parte da solo all'accensione del PC.</p>
+  <ul class="plain">
+    <li><b>Licenza, pagine e aggiornamenti</b>: come su Windows. Il codice impianto è in basso come sempre; gli aggiornamenti arrivano da
+      <b>Sistema › PC e GiuLi</b>.</li>
+    <li><b>Cartella dei contenuti</b>: si scrive il percorso intero, per esempio /dati/CONTENUTI. Con un clic su un disco del PC il campo
+      diventa CONTENUTI su quel disco.</li>
+    <li><b>Chiavette USB</b>: GiuLi le apre da solo e le espelle con <kbd>Espelli</kbd>. Si leggono FAT32, NTFS, ext4 e xfs; exFAT solo
+      se il sistema la sa leggere.</li>
+    <li><b>Rete e firewall del PC</b>: si impostano dal sistema, non da GiuLi.</li>
+    <li><b>Spegnere e riaccendere GiuLi</b>: dal sistema, con <b>systemctl stop giuli</b> e <b>systemctl start giuli</b>. Le sale continuano
+      a funzionare: i server proiettano da soli.</li>
+  </ul>
 
   <h2 id="licenza">Primo accesso, configurazione guidata e licenza</h2>
   <ol class="steps">
