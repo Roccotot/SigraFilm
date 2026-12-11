@@ -65,8 +65,8 @@
   </ol>
 
   <h2 id="linux">Su un PC con Linux</h2>
-  <p>GiuLi funziona anche su un PC con Linux a 64 bit (CentOS 7 o più recente), per esempio il PC di un TMS che c'è già nel cinema.
-    Anche qui l'installazione la fa Sigra Film: GiuLi va in una cartella sua (/opt/giuli) con il suo Python, senza installare niente nel
+  <p>GiuLi funziona anche su un PC con Linux a 64 bit (CentOS 6 o più recente), per esempio il PC di un TMS che c'è già nel cinema.
+    Anche qui l'installazione la fa Sigra Film, con un file solo che sceglie da sé quello che serve a quel sistema: GiuLi va in una cartella sua (/opt/giuli) con il suo Python, senza installare niente nel
     sistema e senza toccare gli altri programmi, e parte da solo all'accensione del PC.</p>
   <ul class="plain">
     <li><b>Licenza, pagine e aggiornamenti</b>: come su Windows. Il codice impianto è in basso come sempre; gli aggiornamenti arrivano da
@@ -77,7 +77,8 @@
     <li><b>Chiavette USB</b>: GiuLi le apre da solo e le espelle con <kbd>Espelli</kbd>. Si leggono FAT32, NTFS, ext4 e xfs; exFAT solo
       se il sistema la sa leggere.</li>
     <li><b>Rete e firewall del PC</b>: si impostano dal sistema, non da GiuLi.</li>
-    <li><b>Spegnere e riaccendere GiuLi</b>: dal sistema, con <b>systemctl stop giuli</b> e <b>systemctl start giuli</b>. Le sale continuano
+    <li><b>Spegnere e riaccendere GiuLi</b>: dal sistema, con <b>systemctl stop giuli</b> e <b>systemctl start giuli</b>
+      (su CentOS 6 <b>stop giuli</b> e <b>start giuli</b>). Le sale continuano
       a funzionare: i server proiettano da soli.</li>
   </ul>
 

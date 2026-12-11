@@ -65,8 +65,8 @@
   </ol>
 
   <h2 id="linux">On a Linux PC</h2>
-  <p>GiuLi also works on a 64-bit Linux PC (CentOS 7 or newer), for example the PC of a TMS already in the cinema.
-    Here too Sigra Film does the installation: GiuLi goes in its own folder (/opt/giuli) with its own Python, without installing anything
+  <p>GiuLi also works on a 64-bit Linux PC (CentOS 6 or newer), for example the PC of a TMS already in the cinema.
+    Here too Sigra Film does the installation, with a single file that picks by itself what that system needs: GiuLi goes in its own folder (/opt/giuli) with its own Python, without installing anything
     in the system and without touching the other programs, and it starts on its own when the PC is switched on.</p>
   <ul class="plain">
     <li><b>Licence, pages and updates</b>: as on Windows. The installation code is at the bottom as always; updates come from
@@ -77,7 +77,8 @@
     <li><b>USB sticks</b>: GiuLi opens them on its own and ejects them with <kbd>Eject</kbd>. FAT32, NTFS, ext4 and xfs can be read;
       exFAT only if the system can read it.</li>
     <li><b>PC network and firewall</b>: they are set from the system, not from GiuLi.</li>
-    <li><b>Switching GiuLi off and on</b>: from the system, with <b>systemctl stop giuli</b> and <b>systemctl start giuli</b>. The screens
+    <li><b>Switching GiuLi off and on</b>: from the system, with <b>systemctl stop giuli</b> and <b>systemctl start giuli</b>
+      (on CentOS 6 <b>stop giuli</b> and <b>start giuli</b>). The screens
       keep working: the servers play on their own.</li>
   </ul>
 
