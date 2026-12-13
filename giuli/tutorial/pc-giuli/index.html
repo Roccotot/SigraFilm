@@ -42,8 +42,16 @@
     <li>Le sale continuano a funzionare e i dati del PC (cinema, playlist, programmazione, licenza, credenziali) non si toccano.</li>
     <li>GiuLi installa solo versioni firmate da Sigra Film, controlla ogni file e, se qualcosa va storto a metà, rimette quelli di prima.</li>
     <li>Va bene anche se il PC è indietro di molte versioni: il pacchetto contiene tutto il programma.</li>
-    <li>Se una versione avesse bisogno di librerie nuove, il tasto lo dice e l'aggiornamento si fa a mano con la cartella d'installazione.</li>
+    <li>Sotto la spunta c'è anche la versione del <b>Python di GiuLi</b> (il motore su cui gira il programma).</li>
   </ul>
+  <div class="note"><b>Python nuovo</b>
+    <p>Ogni tanto una versione di GiuLi porta anche un Python nuovo, per esempio per avere le correzioni di sicurezza. Allora la finestra
+      di <kbd>Aggiorna e riavvia</kbd> lo dice e c'è il tasto <kbd>Aggiorna anche il Python e riavvia</kbd>. GiuLi scarica il Python nuovo,
+      lo mette accanto a quello in uso senza toccarlo e lo prova su quel PC. Solo se GiuLi parte bene con il Python nuovo ci passa, al
+      riavvio. Su Windows, se dopo il riavvio GiuLi non risponde entro due minuti, torna da solo al Python di prima e lo scrive nel Registro;
+      su Linux il Python di prima resta accanto, nella cartella python.vecchio. Ci vogliono
+      un paio di minuti in più del solito; le sale continuano a funzionare. Di notte il Python nuovo si prende da solo solo quando Sigra Film
+      lo ha già provato in un cinema.</p></div>
   <div class="note"><b>Il riavvio e l'aggiornamento di ogni notte</b>
     <p>Ogni giorno alle 4:00 GiuLi si riavvia da solo (solo GiuLi, non il PC). Se ci sono copie o un backup in corso aspetta che finiscano,
       al massimo fino alle 6:00; poi quel giorno salta e ci riprova la notte dopo.</p>
