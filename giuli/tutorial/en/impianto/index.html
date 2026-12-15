@@ -60,15 +60,10 @@
       trigger (Line Number 1, Value OFF); the number is the same Line Number as on the IMS. Leave the box empty if the server has no
       alarm wired. When that happens, the red dot lights up next to the screen
       circle until the alarm is reset, and the event goes into the log.<br>
-      In "How GiuLi reads it" choose one of two ways. <b>Direct GPI reading</b>: GiuLi asks the server for the input state at every screen
-      check, with a read-only command, even with the screen idle; GPIs are numbered from 0, as in the server triggers. The
-      <b>Read GPIs now</b> button shows the state of each input: use it to check that the right GPI changes when the alarm goes off.
-      This reading has not been tried on an IMS3000 yet: check it in the screen before relying on it.<br>
-      <b>Alert from the server macro</b>: the server alerts GiuLi itself. In the IMS Device manager add a Raw device with
-      the TMS IP, port 8601 and TCP protocol. The alarm macro sends it the text <code>GIULI ALLARME ON</code>, an "Allarme rientrato" macro
-      sends <code>GIULI ALLARME OFF</code>, with a trigger on the GPI in the opposite state. This way the dot also goes off when the alarm is
-      reset with the button. The server card shows the steps with the right IP, port and GPI. Triggers only work with a playlist loaded on
-      the server: with the screen idle, the GPI change does not reach GiuLi.</li>
+      GiuLi asks the server for the input state at every screen check, with a read-only command, even with the screen idle; GPIs are
+      numbered from 0, as in the server triggers. The <b>Read GPIs now</b> button shows the state of each input: use it to check that
+      the right GPI changes when the alarm goes off. This reading has not been tried on an IMS3000 yet: check it in the screen before
+      relying on it.</li>
     <li><b>Custom commands</b>: for other network devices, text commands sent to the device port, which become buttons.</li>
     <li><b>Projector diagnostics</b>: opened from the device, after saving it.</li>
   </ul>
