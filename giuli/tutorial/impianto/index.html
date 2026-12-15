@@ -59,8 +59,12 @@
       il relè dell'antincendio) e se la sala è in allarme quando è ON o OFF. Di serie è il GPI 1 in allarme quando è OFF, come il trigger "General Purpose Input"
       dell'IMS (Line Number 1, Value OFF); il numero è la stessa Line Number dell'IMS. Lascia la casella vuota se il server
       non ha l'allarme collegato. Quando succede, accanto al cerchio della sala si accende
-      il pallino rosso finché l'allarme non viene resettato, e l'evento va nel registro. La lettura dei GPI è in attesa di verifica su un
-      IMS acceso: la spia si può già impostare.</li>
+      il pallino rosso finché l'allarme non viene resettato, e l'evento va nel registro.<br>
+      L'IMS3000 non fa leggere lo stato dei GPI, quindi è il server ad avvisare GiuLi: nel Device manager dell'IMS si aggiunge un dispositivo
+      Raw con l'IP del TMS, la porta 8601 e il protocollo TCP. La macro dell'allarme gli manda il testo <code>GIULI ALLARME ON</code>, una macro
+      "Allarme rientrato" manda <code>GIULI ALLARME OFF</code>, con un trigger sul GPI nello stato opposto. Così il pallino si spegne anche
+      quando l'allarme si resetta dal tasto. Nella scheda del server GiuLi scrive i passi con l'IP, la porta e il GPI giusti. I trigger
+      funzionano solo con una playlist caricata sul server: a sala ferma il cambio del GPI non arriva a GiuLi.</li>
     <li><b>Comandi personalizzati</b>: per altri dispositivi di rete, comandi di testo mandati alla porta del dispositivo, che diventano tasti.</li>
     <li><b>Diagnostica del proiettore</b>: si apre dal dispositivo, dopo averlo salvato.</li>
   </ul>

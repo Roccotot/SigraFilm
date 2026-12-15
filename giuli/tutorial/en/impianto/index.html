@@ -59,8 +59,12 @@
       alarm relay) and whether the screen is in alarm when it is ON or OFF. By default it is GPI 1, in alarm when it is OFF, like the IMS "General Purpose Input"
       trigger (Line Number 1, Value OFF); the number is the same Line Number as on the IMS. Leave the box empty if the server has no
       alarm wired. When that happens, the red dot lights up next to the screen
-      circle until the alarm is reset, and the event goes into the log. Reading the GPIs is waiting for a check on a running IMS: the
-      light can already be set.</li>
+      circle until the alarm is reset, and the event goes into the log.<br>
+      The IMS3000 does not let GiuLi read the GPI state, so the server alerts GiuLi itself: in the IMS Device manager add a Raw device with
+      the TMS IP, port 8601 and TCP protocol. The alarm macro sends it the text <code>GIULI ALLARME ON</code>, an "Allarme rientrato" macro
+      sends <code>GIULI ALLARME OFF</code>, with a trigger on the GPI in the opposite state. This way the dot also goes off when the alarm is
+      reset with the button. The server card shows the steps with the right IP, port and GPI. Triggers only work with a playlist loaded on
+      the server: with the screen idle, the GPI change does not reach GiuLi.</li>
     <li><b>Custom commands</b>: for other network devices, text commands sent to the device port, which become buttons.</li>
     <li><b>Projector diagnostics</b>: opened from the device, after saving it.</li>
   </ul>
