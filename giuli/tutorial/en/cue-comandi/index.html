@@ -21,16 +21,29 @@
 
   <span class="eyebrow">Tutorial · System › Cues and commands</span>
   <h1>Cues and commands: buttons, markers and IMS triggers</h1>
-  <p class="lead">In <b>System › Cues and commands</b> you tell GiuLi how to read the server commands: which become buttons with icons, which mark the end credits and the intermission, which external signals start a macro. Only an administrator changes them.</p>
+  <p class="lead">In <b>System › Cues and commands</b> you tell GiuLi how to read the server commands: which become buttons with icons, which mark the end credits and the intermission, which external signals start a macro, and the top buttons that send a cue to all screens. Only an administrator changes them.</p>
 
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
+      <li><a href="#tutte">Top buttons: one cue in all screens</a></li>
       <li><a href="#tasti">Quick commands as buttons</a></li>
       <li><a href="#segnaposti">End credits and intermission markers</a></li>
       <li><a href="#trigger">IMS triggers</a></li>
       <li><a href="#cue-sale">The CUE circle in Playlists</a></li>
     </ol>
   </nav>
+
+<h2 id="tutte">Top buttons: one cue in all screens</h2>
+  <p>A button at the top left, next to the padlock, that sends the same cue to all the screens of the cinema at once: for example
+    <b>ALARM OFF</b> after an alarm. It is visible on every GiuLi page.</p>
+  <ul class="plain">
+    <li><b>Set it up</b>: in <b>Top buttons: one cue in all screens</b> press <kbd>+ Add button</kbd>, write the button label (1 to 4 letters
+      or digits, for example ALOF) and choose the cue among those of the servers, then <kbd>Save</kbd>. At most 4 buttons.</li>
+    <li><b>Use it</b>: tap the button and confirm. GiuLi sends the cue to all the screen servers at once and tells where it started; if a
+      screen does not have the cue or its server does not answer, it is written next to the screen name.</li>
+    <li>It works with Doremi, IMS3000, Barco Alchemy and Christie IMB-S4 servers. The cue name is compared ignoring capitals and spaces.
+      View-only users do not see the button; with GiuLi locked by the padlock it does not start.</li>
+  </ul>
 
 <h2 id="tasti">Quick commands as buttons</h2>
   <p>GiuLi recognises the server quick commands (macros) by their name and draws them as buttons with an icon, in the Dashboard and in Controls.

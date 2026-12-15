@@ -21,16 +21,29 @@
 
   <span class="eyebrow">Tutorial · Sistema › Cue e comandi</span>
   <h1>Cue e comandi: tasti, segnaposti e trigger dell&#x27;IMS</h1>
-  <p class="lead">In <b>Sistema › Cue e comandi</b> si dice a GiuLi come leggere i comandi dei server: quali diventano tasti con l'icona, quali segnano i titoli di coda e l'intervallo, quali segnali esterni fanno partire una macro. Le cambia solo un amministratore.</p>
+  <p class="lead">In <b>Sistema › Cue e comandi</b> si dice a GiuLi come leggere i comandi dei server: quali diventano tasti con l'icona, quali segnano i titoli di coda e l'intervallo, quali segnali esterni fanno partire una macro, e i tasti in alto che mandano una cue in tutte le sale. Le cambia solo un amministratore.</p>
 
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
+      <li><a href="#tutte">Tasti in alto: una cue in tutte le sale</a></li>
       <li><a href="#tasti">I comandi rapidi come tasti</a></li>
       <li><a href="#segnaposti">Segnaposti di titoli di coda e intervallo</a></li>
       <li><a href="#trigger">Trigger dell'IMS</a></li>
       <li><a href="#cue-sale">Il cerchio CUE nelle Playlist</a></li>
     </ol>
   </nav>
+
+<h2 id="tutte">Tasti in alto: una cue in tutte le sale</h2>
+  <p>Un tasto in alto a sinistra, accanto al lucchetto, che manda la stessa cue a tutte le sale del cinema insieme: per esempio
+    <b>ALLARME OFF</b> dopo un allarme. Si vede su tutte le pagine di GiuLi.</p>
+  <ul class="plain">
+    <li><b>Prepararlo</b>: in <b>Tasti in alto: una cue in tutte le sale</b> premi <kbd>+ Aggiungi tasto</kbd>, scrivi la scritta del tasto
+      (da 1 a 4 lettere o numeri, per esempio ALOF) e scegli la cue tra quelle dei server, poi <kbd>Salva</kbd>. Al massimo 4 tasti.</li>
+    <li><b>Usarlo</b>: tocca il tasto e conferma. GiuLi manda la cue a tutti i server delle sale insieme e dice in quali è partita; se in una
+      sala la cue non c'è o il server non risponde, lo scrive accanto al nome della sala.</li>
+    <li>Vale per i server Doremi, IMS3000, Barco Alchemy e Christie IMB-S4. Il nome della cue si confronta senza badare a maiuscole e
+      spazi. Chi ha solo la visione non vede il tasto; con GiuLi bloccato dal lucchetto non parte.</li>
+  </ul>
 
 <h2 id="tasti">I comandi rapidi come tasti</h2>
   <p>GiuLi riconosce dal nome i comandi rapidi (macro) dei server e li disegna come tasti con l'icona, nel Cruscotto e in Comandi. Per ogni
