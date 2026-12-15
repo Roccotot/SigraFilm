@@ -80,11 +80,17 @@
 
   <h2 id="rete">PC network and firewall</h2>
   <ul class="plain">
-    <li><b>Network</b>: the PC address can be changed from here. After the change GiuLi asks for a confirmation: if nobody confirms, it puts the
-      previous network back by itself, so you are never locked out.</li>
+    <li><b>Network</b>: choose which network adapter of the PC handles <b>Management</b> (Auditorium network, the screen devices), which
+      handles <b>Content</b> (Theater network) and, if there is one, the <b>Cinema</b> network (optional). The gateway goes on one network only.
+      The PC address can be changed from here. After the change GiuLi asks for a confirmation: if nobody confirms, it puts the previous network
+      back by itself, so you are never locked out.</li>
+    <li><b>Network on Linux</b>: GiuLi does not change the system network, but here you choose which adapter is <b>Auditorium</b>, which is
+      <b>Theater</b> and, if there is one, which is <b>Cinema</b>. Without a choice GiuLi detects them by itself (the adapter with the gateway is
+      Auditorium); if it gets it wrong, choose the adapters and press <kbd>Save</kbd>. <kbd>Detect automatically</kbd> removes the choice.
+      In copies the dot shows the network used: A, T or C.</li>
     <li><b>Firewall</b>: <kbd>Open the ports in the firewall</kbd> opens the ports needed to open GiuLi from other PCs and the phone and to let the
       screens download DCPs. If GiuLi is not running as administrator, it shows the script to paste into PowerShell.</li>
-    <li>On a Linux PC network and firewall are set from the system: GiuLi says so (see <a href="../installazione/#linux">On a Linux PC</a>).</li>
+    <li>On a Linux PC addresses and firewall are set from the system: GiuLi says so (see <a href="../installazione/#linux">On a Linux PC</a>).</li>
   </ul>
 
   <h2 id="avvisi">Telegram and KDMs from email</h2>
