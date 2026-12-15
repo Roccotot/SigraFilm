@@ -48,7 +48,9 @@
       server clock is wrong.</li>
     <li><b>The box colour</b>: green if the KDMs are there; red with a key if one is missing; a ⚠ if a clip is missing on the server. A clip
       that GiuLi is still copying to the screen counts as missing until the copy is finished: the server already lists it, but it cannot
-      be played yet. When the copy is finished the page updates by itself.</li>
+      be played yet. When the copy is finished the page updates by itself. <b>Light blue</b> if the show has a playlist changed only for it
+      (see <a href="#solo-questo">Edit this show only</a>); red still comes first. Shows already started are not checked again: if you
+      change their playlist afterwards, they stay as they were sent, with no red.</li>
     <li><b>The symbols</b> (hover for the explanation): ⇪ sent to the server; ⚠ to be resent, because the playlist changed after sending, or
       sending failed.</li>
     <li><b>Inside each box</b> the lines for the feature start, the intermission and the end credits.</li>
@@ -104,7 +106,8 @@
   <ul class="plain">
     <li><b>Open…</b>: the details, with the playlist as that screen plays it at that time, dynamic blocks included;</li>
     <li><b>Set time…</b>: see above;</li>
-    <li><b>Resync</b>: sends the show to the server again if the playlist or its dynamic blocks have changed;</li>
+    <li><b>Resync</b>: sends the show to the server again if the playlist or its dynamic blocks have changed. If the show has a playlist
+      changed only for it, the change is removed and it goes back to the normal playlist;</li>
     <li><b>Delete…</b>: removes it from GiuLi and from the server schedule. A show in progress cannot be deleted.</li>
   </ul>
   <p>A click on the box opens the same details. From there, if sending failed, there is <kbd>⇪ Retry sending to the server</kbd>, and there is
@@ -125,9 +128,11 @@
         before the end, then the command), ✕ to remove it with its commands. ✎ changes a command already placed. After each change you stay on
         the row you touched, which flashes for a moment.</p></div></li>
     <li><div><b>Press <kbd>Save for this show</kbd></b>
-      <p>The show goes to the server with its own playlist. Its details will show "Playlist of this show only".</p></div></li>
+      <p>The show goes to the server with its own playlist and turns light blue in Scheduling. Its details will show "Playlist of this show
+        only".</p></div></li>
   </ol>
-  <p>To go back to the normal playlist: open the show and press <kbd>Back to the playlist</kbd>.</p>
+  <p>To go back to the normal playlist: open the show and press <kbd>Back to the playlist</kbd>. Resync does it too (from the show menu,
+    Resync the day or the Resync page): the show takes the normal playlist again, is resent and turns green again.</p>
 
   <h2 id="pulisci">Clear schedule</h2>
   <p>The broom button removes in one go the GiuLi shows of some screens on some days, from the server schedules too. Before deleting, GiuLi
@@ -146,7 +151,7 @@
   <ul class="plain">
     <li>Shows go to the servers in a queue: one at a time per screen, different screens together. The queue is visible in Calendar › Resync.</li>
     <li>If you change a playlist or a dynamic block, the future shows already sent that use it are resent by themselves. Those starting within
-      30 minutes stay as they are: resend them by hand.</li>
+      30 minutes stay as they are: resend them by hand. Shows already started or past are never touched.</li>
     <li><kbd>Resync the day</kbd> sends again all the GiuLi shows of the day shown that need it. Those scheduled directly on the servers are
       not touched.</li>
     <li>If sending fails, the show stays in GiuLi with the ⚠ and the reason; an alert arrives too.</li>

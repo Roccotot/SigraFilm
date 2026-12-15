@@ -48,7 +48,9 @@
       server è sbagliato.</li>
     <li><b>Il colore del riquadro</b>: verde se i KDM ci sono; rosso con la chiave se ne manca uno; un ⚠ se sul server manca una clip. Una clip che
       GiuLi sta ancora copiando verso la sala conta come mancante finché la copia non è finita: il server la elenca già, ma non si può ancora
-      proiettare. Finita la copia la pagina si aggiorna da sola.</li>
+      proiettare. Finita la copia la pagina si aggiorna da sola. <b>Celeste chiaro</b> se lo spettacolo ha la playlist modificata solo per lui
+      (vedi <a href="#solo-questo">Modifica solo questo spettacolo</a>); il rosso resta più importante. Gli spettacoli già iniziati non si
+      ricontrollano più: se cambi la loro playlist dopo, restano come sono stati inviati, senza rosso.</li>
     <li><b>I simboli</b> (passaci sopra per la spiegazione): ⇪ inviato al server; ⚠ da reinviare, perché la playlist è cambiata dopo
       l'invio, oppure invio non riuscito.</li>
     <li><b>Dentro ogni riquadro</b> le linee d'inizio del film, dell'intervallo e dei titoli di coda.</li>
@@ -106,7 +108,8 @@
   <ul class="plain">
     <li><b>Apri…</b>: il dettaglio, con la playlist come la proietta quella sala a quell'orario, compresi i Blocchi Dinamici;</li>
     <li><b>Imposta orario…</b>: vedi sopra;</li>
-    <li><b>Risincronizza</b>: rimanda lo spettacolo al server se la playlist o i suoi Blocchi Dinamici sono cambiati;</li>
+    <li><b>Risincronizza</b>: rimanda lo spettacolo al server se la playlist o i suoi Blocchi Dinamici sono cambiati. Se lo spettacolo ha la
+      playlist modificata solo per lui, la modifica si toglie e torna alla playlist normale;</li>
     <li><b>Elimina…</b>: lo toglie da GiuLi e dal programma del server. Uno spettacolo in corso non si elimina.</li>
   </ul>
   <p>Un clic sul riquadro apre lo stesso dettaglio. Da lì, se l'invio non era riuscito, c'è <kbd>⇪ Riprova invio al server</kbd>, e c'è
@@ -127,9 +130,11 @@
         dall'inizio o prima della fine, poi il comando), ✕ per toglierla con i suoi comandi. ✎ cambia un comando già messo. Dopo ogni modifica
         resti sulla riga toccata, che lampeggia un attimo.</p></div></li>
     <li><div><b>Premi <kbd>Salva per questo spettacolo</kbd></b>
-      <p>Lo spettacolo va al server con la sua playlist. Nel dettaglio comparirà "Playlist solo di questo spettacolo".</p></div></li>
+      <p>Lo spettacolo va al server con la sua playlist e in Programmazione diventa celeste chiaro. Nel dettaglio comparirà "Playlist solo di
+        questo spettacolo".</p></div></li>
   </ol>
-  <p>Per tornare alla playlist normale: apri lo spettacolo e premi <kbd>Torna alla playlist</kbd>.</p>
+  <p>Per tornare alla playlist normale: apri lo spettacolo e premi <kbd>Torna alla playlist</kbd>. Ci torna anche con Risincronizza (dal menu
+    dello spettacolo, Risincronizza giornata o la pagina Risincronizza): lo spettacolo riprende la playlist normale, si rimanda e torna verde.</p>
 
   <h2 id="pulisci">Pulisci programmazione</h2>
   <p>Il tasto con la scopa toglie in un colpo gli spettacoli di GiuLi di alcune sale in alcuni giorni, anche dal programma dei server. Prima di
@@ -147,7 +152,7 @@
   <ul class="plain">
     <li>Gli spettacoli vanno ai server in coda: uno alla volta per sala, sale diverse insieme. La coda si vede in Calendario › Risincronizza.</li>
     <li>Se cambi una playlist o un Blocco Dinamico, gli spettacoli futuri già inviati che la usano vengono rimandati da soli. Quelli che
-      partono entro 30 minuti restano come sono: si reinviano a mano.</li>
+      partono entro 30 minuti restano come sono: si reinviano a mano. Quelli già iniziati o passati non si toccano mai.</li>
     <li><kbd>Risincronizza giornata</kbd> rimanda ai server tutti gli spettacoli di GiuLi del giorno in vista che lo richiedono. Quelli
       programmati direttamente sui server non si toccano.</li>
     <li>Se l'invio non riesce, lo spettacolo resta in GiuLi con il ⚠ e il motivo; arriva anche un avviso.</li>
