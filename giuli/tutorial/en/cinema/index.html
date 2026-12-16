@@ -54,7 +54,10 @@
     <li><b>What it is playing</b>: the screen name in large type, the playlist and the current clip, the progress bar with the position and the
       length of the playlist. The current clip is the one the screen server reports (Doremi, IMS3000): if the playlist time does not
       match to the second, the highlighted row is still the right one, even when paused.
-      When the playlist is over and the server stops, the Details list shows <b>Stopped</b> instead of the time left.</li>
+      When the playlist is over and the server stops, the Details list shows <b>Stopped</b> instead of the time left.
+      Clip times use the real length of the DCP, read from the TMS when it has it: so cues and the end match what the server does
+      even if the length written in the playlist is slightly different.
+      Playlist length and time to the end, in Details and Monitor, are the ones the server counts, as in the Dashboard.</li>
     <li><b>The markers</b>: FILM (when the feature starts), INT (the intermission) and the end credits, each with its time and a countdown.
       FILM and INT disappear as soon as they are past; "⚑ End credits running" when they are on.</li>
     <li><b>The format in use</b> read from the projector (Flat or Scope) and the time of the screen server, compared with the PC time.</li>
