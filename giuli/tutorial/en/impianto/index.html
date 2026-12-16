@@ -56,8 +56,8 @@
     <li><b>Lamp from a GPO</b>: for projectors whose light is driven by a GPO output (for example some lasers), GiuLi reads the lamp from the state of
       that GPO. For Barco DP and Cinemeccanica.</li>
     <li><b>Screen alarm light</b>: in the card of the Doremi or IMS3000 server choose the GPI input wired to the alarm (for example the fire
-      alarm relay) and whether the screen is in alarm when it is ON or OFF. By default it is GPI 1, in alarm when it is OFF, like the IMS "General Purpose Input"
-      trigger (Line Number 1, Value OFF); the number is the same Line Number as on the IMS. Leave the box empty if the server has no
+      alarm relay) and whether the screen is in alarm when it is ON or OFF. By default it is GPI 1, in alarm when it is ON;
+      the number is the same as in the IMS "General Purpose Input" trigger (Line Number). Leave the box empty if the server has no
       alarm wired. When that happens, the red dot lights up next to the screen
       circle until the alarm is reset, and the event goes into the log.<br>
       GiuLi asks the server for the input state at every screen check, with a read-only command, even with the screen idle; GPIs are
