@@ -72,7 +72,7 @@
       <p>Oppure trascina i file sulla pagina. Vanno bene file XML e archivi ZIP con più KDM dentro.</p></div></li>
     <li><div><b>GiuLi manda ogni KDM alla sua sala</b>
       <p>Non serve sapere a che sala va ogni chiave: GiuLi la riconosce dal numero di serie del server scritto nel KDM e la manda solo lì.
-        Se non riesce a riconoscerla, la manda a tutte le sale e ogni server tiene solo i KDM destinati a lui. Una copia resta nel TMS.</p></div></li>
+        Se non riesce a riconoscerla, prima guarda se una sala ce l'ha già (allora non la manda a nessuno), poi la manda alle altre sale e ogni server tiene solo i KDM destinati a lui. A una sala che ha già rifiutato un KDM non lo rimanda più. Una copia resta nel TMS.</p></div></li>
     <li><div><b>Leggi l'esito</b>
       <p>Per ogni KDM e ogni sala un simbolo: ✓ caricato, = già presente, · non mandato (il KDM è per un'altra sala), ✕ rifiutato. I rifiuti
         sono normali per le sale a cui il KDM non appartiene. Passa sopra un simbolo, o toccalo sul tablet, per il dettaglio.</p></div></li>
