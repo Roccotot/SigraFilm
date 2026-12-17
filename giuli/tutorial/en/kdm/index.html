@@ -68,8 +68,9 @@
       <p>Or drag the files onto the page. XML files and ZIP archives with several KDMs inside are fine.</p></div></li>
     <li><div><b>GiuLi sends each KDM to its screen</b>
       <p>You do not need to know which screen each key is for: GiuLi recognises it from the server serial number written in the KDM and sends it
-        only there. If it cannot recognise it, it sends it to all screens and every server keeps only the KDMs addressed to it. A copy stays in
-        the TMS.</p></div></li>
+        only there. If it cannot recognise it, it first checks whether a screen already has it (then it sends it nowhere), then it sends it to the
+        other screens and every server keeps only the KDMs addressed to it. A screen that has already rejected a KDM does not get it again.
+        A copy stays in the TMS.</p></div></li>
     <li><div><b>Read the outcome</b>
       <p>For each KDM and each screen a symbol: ✓ loaded, = already there, · not sent (the KDM is for another screen), ✕ rejected. Rejections are
         normal for the screens the KDM does not belong to. Hover a symbol, or tap it on a tablet, for the details.</p></div></li>
