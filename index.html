@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- versione 2026-11-28 18:09 UTC -->
-<html lang="it" data-versione="2026-11-28 18:09">
+<!-- versione 2026-12-18 16:43 UTC -->
+<html lang="it" data-versione="2026-12-18 16:43">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -191,6 +191,10 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   transition: top .2s var(--ease);
 }
 .skip-link:focus { top: 0; }
+
+/* "hidden" deve vincere anche sugli elementi a cui il foglio dà un display
+   suo (le voci del menu sono flex, le sezioni block) */
+[hidden] { display: none !important; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px;
@@ -1756,7 +1760,7 @@ footer {
     <nav class="nav-links" aria-label="Navigazione principale">
       <a href="#chisiamo">Chi siamo</a>
       <a href="#servizi">Servizi</a>
-      <a href="#giuli">GiuLi</a>
+      <a href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
       <a href="#galleria">Galleria</a>
       <a href="#marchi">Marchi</a>
     </nav>
@@ -1769,7 +1773,7 @@ footer {
 <div class="nav-drawer" id="nav-drawer">
   <a href="#chisiamo">Chi siamo</a>
   <a href="#servizi">Servizi</a>
-  <a href="#giuli">GiuLi</a>
+  <a href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
   <a href="#galleria">Galleria</a>
   <a href="#marchi">Marchi</a>
   <a href="#contatti">Contatti</a>
@@ -2032,7 +2036,11 @@ footer {
 </section>
 
 <!-- ============================ GIULI ============================ -->
-<section class="section giuli-spot" id="giuli">
+<!-- GiuLi è nascosto dalla home finché Rocco non dice di rimetterlo.
+     Per rimetterlo: togliere  hidden data-nascosto="giuli"  da questa
+     sezione, dalle due voci di menu e dalla riga nel piè di pagina
+     (cercare data-nascosto). Le pagine giuli/ restano online. -->
+<section class="section giuli-spot" id="giuli" hidden data-nascosto="giuli">
   <div class="wrap">
     <div class="giuli-grid">
       <div class="giuli-body reveal">
@@ -2591,7 +2599,7 @@ footer {
           <li><a href="#chisiamo">Chi siamo</a></li>
           <li><a href="#servizi">Servizi</a></li>
           <li><a href="#galleria">Galleria</a></li>
-          <li><a href="giuli/">GiuLi, il nostro TMS</a></li>
+          <li hidden data-nascosto="giuli"><a href="giuli/">GiuLi, il nostro TMS</a></li>
           <li><a href="#marchi">Marchi</a></li>
         </ul>
       </div>
@@ -2623,7 +2631,7 @@ footer {
 
     <div class="footer-credit">
       <span>Developed by <b>Rocco Totaro</b></span>
-      <span class="footer-ver" id="versione">v. 2026-11-28 18:09 UTC</span>
+      <span class="footer-ver" id="versione">v. 2026-12-18 16:43 UTC</span>
     </div>
   </div>
 </footer>
