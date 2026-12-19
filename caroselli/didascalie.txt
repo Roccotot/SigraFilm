@@ -36,3 +36,11 @@ Biblioteca.jpg = Proiezione in una biblioteca monumentale · proiettore e platea
 Cabina schermo.jpg = Dalla cabina allo schermo · proiettore e sala
 Regia convegno.jpg = Regia audio e video per un convegno · mixer e schermi
 Sala convegni.jpg = Sala convegni allestita per una proiezione · luci e schermo
+
+Cava di marmo - platea.jpg = Cava di marmo a Carrara · il pubblico alla serata di «Michelangelo – Infinito»
+Cava di marmo - tappeto rosso.jpg = Cava di marmo a Carrara · tappeto rosso e candele verso lo schermo
+Cava di marmo - proiettori.jpg = Cava di marmo a Carrara · i proiettori e la postazione di regia
+Cava di marmo - montaggio schermo.jpg = Cava di marmo a Carrara · montaggio del grande schermo in quota
+Biblioteca - schermo.jpg = Biblioteca monumentale · lo schermo in fondo alla sala di lettura
+Arena castello - cabina.jpg = Arena estiva fra le mura di un castello · cabina e schermo al tramonto
+Teatro palchi - regia.jpg = Teatro storico a palchi · la regia di proiezione da un palco
