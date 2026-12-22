@@ -316,10 +316,12 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
 .map-container{position:absolute;inset:0;display:none;z-index:1}
 .map-container.active{display:block}
 .leaflet-container{background:#07090e !important}
-.map-stats-bar{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:200;
+.map-stats-bar{position:absolute;top:16px;left:16px;z-index:200;
   display:flex;gap:12px;align-items:center;background:rgba(7,9,14,0.93);
   border:1px solid var(--border);border-radius:30px;padding:9px 22px;
   backdrop-filter:blur(14px);pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+/* Su schermi medi la barra dei filtri occupa la parte alta: la legenda va sotto */
+@media(max-width:1400px){.map-stats-bar{top:62px}}
 .msb-item{font-family:'Share Tech Mono',monospace;font-size:11px;color:#c0d8f0;letter-spacing:1px}
 .msb-legend{color:var(--text2);letter-spacing:0.5px}
 .msb-item span{font-weight:700;margin-left:4px;color:var(--accent)}
@@ -488,6 +490,8 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
 .cf-btn{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;
   padding:5px 16px;border-radius:6px;border:1px solid var(--border);background:var(--panel);
   color:var(--text2);cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+.cf-sep{width:1px;align-self:stretch;min-height:20px;margin:2px 4px;background:var(--border);flex-shrink:0}
+.map-filter-bar .cf-sep{background:rgba(255,255,255,0.18)}
 .cf-btn:hover{color:var(--text);border-color:rgba(41,121,255,0.4)}
 .cf-btn.active{color:#fff;border-color:var(--accent);background:rgba(41,121,255,0.15)}
 /* ONLINE: tasto verde pieno, più acceso quando è selezionato */
@@ -572,18 +576,20 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       VPN
     </button>
+    <button id="cf-portmap" class="cf-btn" onclick="setCinemaFilter('portmap')" title="Cinema raggiungibili da internet con port mapping">
+      🌐 PORT MAPPING
+    </button>
     <button id="cf-online" class="cf-btn" onclick="setCinemaFilter('online')"
       title="Solo i dispositivi in VPN che rispondono in questo momento">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
       ONLINE
     </button>
+    <span class="cf-sep" aria-hidden="true"></span>
     <button id="cf-offline" class="cf-btn" onclick="setCinemaFilter('offline')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-      OFFLINE
+      ALTRI
     </button>
-    <button id="cf-portmap" class="cf-btn" onclick="setCinemaFilter('portmap')" title="Cinema raggiungibili da internet con port mapping">
-      🌐 PORT MAPPING
-    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
     <button id="cf-estivi" class="cf-btn" onclick="setCinemaFilter('estivi')">
       ☀️ ESTIVI
     </button>
@@ -591,6 +597,7 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       AL CHIUSO
     </button>
+    <span class="cf-sep" aria-hidden="true"></span>
     <button id="cf-tutti" class="cf-btn" onclick="setCinemaFilter('tutti')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       TUTTI
@@ -635,13 +642,15 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       VPN
     </button>
-    <button id="tf-offline" class="cf-btn" onclick="setTypeFilter('offline')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-      OFFLINE
-    </button>
     <button id="tf-portmap" class="cf-btn" onclick="setTypeFilter('portmap')" title="Cinema raggiungibili da internet con port mapping">
       🌐 PORT MAPPING
     </button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="tf-offline" class="cf-btn" onclick="setTypeFilter('offline')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+      ALTRI
+    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
     <button id="tf-estivi" class="cf-btn" onclick="setTypeFilter('estivi')">
       ☀️ ESTIVI
     </button>
@@ -649,6 +658,7 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       AL CHIUSO
     </button>
+    <span class="cf-sep" aria-hidden="true"></span>
     <button id="tf-tutti" class="cf-btn active" onclick="setTypeFilter('tutti')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       TUTTI
@@ -725,10 +735,13 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
   <div class="map-container" id="map-chiuso"></div>
   <div class="map-filter-bar" role="group" aria-label="Filtro mappa">
     <button id="mf-vpn" class="mf-btn active" onclick="setMapFilter('vpn')">VPN</button>
-    <button id="mf-offline" class="mf-btn" onclick="setMapFilter('offline')">OFFLINE</button>
     <button id="mf-portmap" class="mf-btn" onclick="setMapFilter('portmap')">🌐 PORT MAPPING</button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="mf-offline" class="mf-btn" onclick="setMapFilter('offline')">ALTRI</button>
+    <span class="cf-sep" aria-hidden="true"></span>
     <button id="mf-estivi" class="mf-btn" onclick="setMapFilter('estivi')">☀️ ESTIVI</button>
     <button id="mf-chiuso" class="mf-btn" onclick="setMapFilter('chiuso')">AL CHIUSO</button>
+    <span class="cf-sep" aria-hidden="true"></span>
     <button id="mf-tutti" class="mf-btn" onclick="setMapFilter('tutti')">TUTTI</button>
   </div>
   <div class="map-stats-bar">
@@ -736,7 +749,7 @@ header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
     <div class="msb-sep">|</div>
     <div class="msb-item">HOST <span id="msb-host">—</span></div>
     <div class="msb-sep">|</div>
-    <div class="msb-item msb-legend">🛡️ VPN&ensp;🔓 LOCALE&ensp;☀️ ESTIVO</div>
+    <div class="msb-item msb-legend">🛡️ VPN&ensp;🌐 PORT MAPPING&ensp;🔓 ALTRI&ensp;☀️ ESTIVO</div>
   </div>
 </div>
 
@@ -1453,7 +1466,7 @@ function updateCardHealth(ck) {
 // CSV ed Excel esportano le stesse colonne e ciascuno rispetta il filtro
 // della propria vista: quello che scarichi è quello che vedi.
 const EXPORT_COLS = ['Cinema','Città','Rete','Sala','Dispositivo','IP','Software','Luce','Stato'];
-const NET_LABEL = {vpn:'VPN', offline:'Offline', portmap:'Port mapping', estivi:'Estivo'};
+const NET_LABEL = {vpn:'VPN', offline:'Altri', portmap:'Port mapping', estivi:'Estivo'};
 
 function exportRows(cinemas) {
   const rows = [];
@@ -2387,7 +2400,7 @@ function setCinemaFilter(f) {
   const titles = {
     vpn:    'Cinema VPN — Dispositivi Monitorati',
     online: 'Cinema VPN — Solo Dispositivi Online',
-    offline:'Cinema Offline — Rete Locale',
+    offline:'Altri Cinema — Rete Locale',
     estivi: 'Cinema Estivi ☀️',
     portmap:'Cinema in Port Mapping — IP Pubblico',
     chiuso: 'Tutti i Cinema al Chiuso',
