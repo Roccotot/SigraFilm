@@ -900,9 +900,11 @@ function pubblicoHTML(c) {
   const porte = (p.porte || []).map(x => {
     const dove = `${p.ip}:${x.porta}`;
     const title = `${x.nome} → ${x.verso || ''} (porta ${x.porta})`;
+    // Servizi senza link (es. Communicator): si copia solo l'IP pubblico,
+    // la porta la mette il programma da sé
     return x.link === 'vnc'
       ? `<a class="proto-btn vnc" href="vnc://${esc(dove)}" title="${esc(title)}">${esc(x.nome)} ${esc(x.verso || '')}</a>`
-      : `<span class="pub-lbl" title="${esc(title)}">${esc(x.nome)}</span><button class="ip-btn" type="button" data-ip="${esc(dove)}" title="Copia ${esc(dove)}">${esc(dove)}</button>`;
+      : '';
   }).join('');
   return `<div class="card-pub">🌐 <span class="pub-lbl">IP pubblico</span>`
     + `<button class="ip-btn" type="button" data-ip="${esc(p.ip)}" title="Copia ${esc(p.ip)}">${esc(p.ip)}</button>${porte}</div>`;
@@ -930,7 +932,7 @@ function devBtnsPubHTML(c, d) {
   const dove = `${x.ip}:${x.porta}`;
   const pub = x.link === 'vnc'
     ? `<a class="proto-btn vnc" href="vnc://${esc(dove)}" title="VNC da internet: ${esc(dove)}">🌐 VNC</a>`
-    : `<button class="ip-btn pub" type="button" data-ip="${esc(dove)}" title="${esc(x.nome)} da internet: copia ${esc(dove)}">${esc(dove)}</button>`;
+    : `<button class="ip-btn pub" type="button" data-ip="${esc(x.ip)}" title="${esc(x.nome)} da internet: copia ${esc(x.ip)} (porta ${x.porta})">${esc(x.ip)}</button>`;
   return pub + `<button class="ip-btn" type="button" data-ip="${d.ip}" title="IP interno: copia ${d.ip}">${d.ip}</button>`;
 }
 
