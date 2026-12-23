@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://www.sigrafilm.it/mappa/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGRA FILM — I Nostri Cinema</title>
+<meta name="description" content="La mappa dei cinema serviti da Sigra Film in Toscana e dintorni.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"/>
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css"/>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script src="cinema.js"></script>
+<script src="basemap.js"></script>
+<style>
+:root {
+  --bg:#07090e; --panel:#0c1018; --accent:#2979ff; --amber:#ff9100;
+  --text:#d8e8ff; --text2:#7a9bbf; --border:rgba(41,121,255,0.14);
+  --rb:linear-gradient(90deg,#e8192c,#1db954,#1565c0);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;display:flex;flex-direction:column}
+.rb-bar{height:3px;flex-shrink:0;z-index:300;
+  background:repeating-linear-gradient(90deg,#e8192c 0,#1db954 200px,#1565c0 400px,#e8192c 600px);
+  animation:rb-scorre 6s linear infinite}
+@keyframes rb-scorre{from{background-position:0 0}to{background-position:600px 0}}
+@media (prefers-reduced-motion:reduce){.rb-bar{animation:none}}
+header{flex-shrink:0;background:rgba(7,9,14,0.97);border-bottom:1px solid var(--border);height:70px;
+  display:flex;align-items:center;padding:0 28px;gap:14px;z-index:200}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.logo-wrap img{height:40px;width:auto;filter:drop-shadow(0 0 10px rgba(41,121,255,0.5))}
+.logo-div{width:1px;height:28px;background:linear-gradient(180deg,transparent,rgba(41,121,255,0.5),transparent)}
+.logo-text{font-family:'Share Tech Mono',monospace;font-size:10px;color:#c0d8f0;letter-spacing:2px;line-height:1.8;text-transform:uppercase}
+.logo-text b{color:var(--accent)}
+.view-toggle{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-left:auto}
+.view-btn{padding:9px 18px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;background:none;border:none;color:#c0d8f0;cursor:pointer;transition:all 0.2s;
+  border-right:1px solid var(--border);position:relative}
+.view-btn:last-child{border-right:none}
+.view-btn:hover{color:#fff;background:rgba(41,121,255,0.07)}
+.view-btn.active{background:rgba(41,121,255,0.13);color:#fff}
+.view-btn.active::after{content:'';position:absolute;bottom:0;left:6px;right:6px;height:2px;background:var(--rb);border-radius:2px 2px 0 0}
+.page-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:#fff;white-space:nowrap}
+#map{flex:1;position:relative}
+#map.hidden{display:none}
+.leaflet-container{background:#07090e !important}
+.map-stats-bar{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:500;
+  display:flex;gap:12px;align-items:center;background:rgba(7,9,14,0.93);
+  border:1px solid var(--border);border-radius:30px;padding:9px 22px;pointer-events:none;
+  backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(0,0,0,0.5);white-space:nowrap}
+.msb-item{font-family:'Share Tech Mono',monospace;font-size:11px;color:#c0d8f0;letter-spacing:1px}
+.msb-item span{font-weight:700;margin-left:4px;color:var(--accent)}
+.msb-sep{color:rgba(255,255,255,0.1)}
+.legend{position:absolute;bottom:24px;left:16px;z-index:500;background:rgba(7,9,14,0.93);
+  border:1px solid var(--border);border-radius:10px;padding:10px 16px;backdrop-filter:blur(14px);
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:#c0d8f0;line-height:2;letter-spacing:1px}
+.legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle;border:2px solid}
+.legend .dot.cin{background:rgba(41,121,255,0.25);border-color:var(--accent)}
+.legend .dot.est{background:rgba(255,145,0,0.25);border-color:var(--amber)}
+/* Sfondo di riserva (OpenStreetMap): reso scuro per non spaccare il tema */
+.tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(0.72) contrast(1.12) saturate(0.6)}
+.leaflet-control-attribution{background:rgba(7,9,14,0.7) !important;color:#5c7796 !important;
+  font-size:9px !important;padding:1px 6px !important}
+.leaflet-control-attribution a{color:#7a9bbf !important}
+.cluster-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:rgba(41,121,255,0.22);border:2.5px solid var(--accent);box-shadow:0 0 16px rgba(41,121,255,0.5);
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;color:#fff}
+.cmarker{width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  border:2.5px solid;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cmarker-inner{transform:rotate(45deg);display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:14px}
+.leaflet-tooltip.cinema-tip{background:rgba(7,9,14,0.95);border:1px solid var(--border);color:var(--text);
+  font-family:'Share Tech Mono',monospace;font-size:11px;border-radius:5px;padding:4px 10px;box-shadow:none}
+.leaflet-popup-content-wrapper{background:rgba(7,9,14,0.97) !important;border:1px solid rgba(41,121,255,0.3) !important;
+  border-radius:13px !important;box-shadow:0 12px 48px rgba(0,0,0,0.8) !important;padding:0 !important;min-width:220px;overflow:hidden}
+.leaflet-popup-tip-container{display:none !important}
+.leaflet-popup-close-button{color:var(--text2) !important;font-size:18px !important;top:8px !important;right:8px !important}
+.leaflet-popup-content{margin:0 !important;width:100% !important}
+.popup-rb{height:3px}
+.popup-body{padding:13px 16px;display:flex;align-items:flex-start;gap:11px}
+.popup-ico{width:36px;height:36px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid rgba(255,255,255,0.1)}
+.popup-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;line-height:1.2}
+.popup-city{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;margin-top:3px}
+.popup-badges{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.pbadge{font-family:'Share Tech Mono',monospace;font-size:9px;border-radius:3px;padding:2px 7px;border:1px solid;white-space:nowrap}
+.load-err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:600;
+  font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text2);text-align:center;padding:20px}
+/* ── ELENCO ── */
+#list{flex:1;display:none;overflow-y:auto;padding:22px 28px 56px}
+#list.active{display:block}
+#list::-webkit-scrollbar{width:5px}
+#list::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.list-inner{max-width:1100px;margin:0 auto}
+.list-tools{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.search-input{background:var(--panel);border:1px solid var(--border);border-radius:8px;
+  padding:9px 14px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text);
+  width:280px;max-width:100%;outline:none;transition:all 0.2s}
+.search-input::placeholder{color:var(--text2)}
+.search-input:focus{border-color:rgba(41,121,255,0.5);box-shadow:0 0 18px rgba(41,121,255,0.2)}
+.list-count{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);letter-spacing:1px}
+.city-group{margin-bottom:8px}
+.city-hdr{display:flex;align-items:center;gap:14px;padding:16px 4px 8px}
+.city-hdr-line{flex:1;height:1px;background:var(--border)}
+.city-hdr-label{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--text2);white-space:nowrap}
+.city-hdr-count{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);background:rgba(255,255,255,0.06);border-radius:10px;padding:2px 9px;letter-spacing:1px}
+.city-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cinema-row{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--border);
+  border-radius:11px;padding:11px 14px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s}
+.cinema-row:hover{border-color:rgba(41,121,255,0.45);box-shadow:0 4px 18px rgba(0,0,0,0.4);transform:translateY(-1px)}
+.cr-ico{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;border:1px solid rgba(255,255,255,0.1)}
+.cr-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;color:#fff;text-transform:uppercase;line-height:1.2;flex:1;min-width:0}
+.cr-badges{display:flex;gap:4px;flex-shrink:0}
+.no-results{text-align:center;padding:40px 20px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);display:none}
+@media(max-width:600px){
+  header{padding:0 12px;gap:8px}.logo-text,.logo-div{display:none}
+  .page-title{display:none}
+  .view-btn{padding:8px 13px;font-size:12px}
+  .map-stats-bar{top:10px;padding:7px 14px;gap:8px}.msb-item{font-size:10px}
+  #list{padding:14px 12px 40px}
+  .city-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="rb-bar"></div>
+<header>
+  <div class="logo-wrap">
+    <img src="data:image/png;base64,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" alt="Sigra Film">
+    <div class="logo-div"></div>
+    <div class="logo-text">SIGRA <b>FILM</b><br>CIRCUITO CINEMA</div>
+  </div>
+  <div class="view-toggle">
+    <button class="view-btn active" id="tab-map" onclick="switchView('map')">Mappa</button>
+    <button class="view-btn" id="tab-list" onclick="switchView('list')">Elenco</button>
+  </div>
+  <div class="page-title">I Nostri Cinema</div>
+</header>
+<div id="map">
+  <div class="map-stats-bar">
+    <div class="msb-item">CINEMA <span id="st-cinema">—</span></div>
+    <div class="msb-sep">|</div>
+    <div class="msb-item">CITTÀ <span id="st-citta">—</span></div>
+    <div class="msb-sep">|</div>
+    <div class="msb-item">SALE <span id="st-sale">—</span></div>
+  </div>
+  <div class="legend">
+    <span class="dot cin"></span>Cinema<br>
+    <span class="dot est"></span>Arene estive
+  </div>
+</div>
+<div id="list">
+  <div class="list-inner">
+    <div class="list-tools">
+      <input type="text" class="search-input" id="searchInput" aria-label="Cerca cinema o città"
+        placeholder="Cerca cinema o città..." oninput="filterList(this.value)">
+      <div class="list-count" id="listCount"></div>
+    </div>
+    <div id="listGroups"></div>
+    <div class="no-results" id="noResults">Nessun risultato</div>
+  </div>
+</div>
+<script>
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+// Dai dati condivisi (dati.js) questa pagina tiene solo nome, città,
+// coordinate e numero di sale: nessun IP o dato tecnico finisce nella
+// mappa pubblica.
+function parseCinemas(text, estivo){
+  const map = {};
+  text.split('\n').forEach(line => {
+    line = line.trim();
+    if (!line || line.startsWith('//')) return;
+    const cols  = line.split('\t');
+    const parts = cols[0].split(' - ').map(s => s.trim());
+    if (parts.length < 2) return;
+    const name = parts[0];
+    const city = parts[1].replace(/\s*-\s*[A-Z]{2}$/, '');
+    const key  = name + '|' + city;
+    if (!map[key]) map[key] = { name, city, estivo, rooms: new Set() };
+    if (cols[2] && cols[2].trim() === 'GEO') {
+      const [lat, lng] = (cols[1] || '').split(',').map(Number);
+      if (!isNaN(lat) && !isNaN(lng)) map[key].coords = [lat, lng];
+    } else if (parts.length >= 4 && parts[2] && parts[2] !== 'Rete') {
+      map[key].rooms.add(parts[2]);
+    }
+  });
+  return Object.values(map).filter(c => c.coords);
+}
+
+let map, _cluster, _markers = {}, _cinemas = [];
+
+function saleBadgeHTML(c, color){
+  return c.rooms.size
+    ? `<span class="pbadge" style="color:${color};border-color:${color}55">${c.rooms.size} sal${c.rooms.size === 1 ? 'a' : 'e'}</span>` : '';
+}
+
+function buildList(){
+  const groups = document.getElementById('listGroups');
+  const cities = new Map();
+  _cinemas.forEach(c => {
+    if (!cities.has(c.city)) cities.set(c.city, []);
+    cities.get(c.city).push(c);
+  });
+  let html = '';
+  [...cities.keys()].sort((a, b) => a.localeCompare(b, 'it')).forEach(city => {
+    const list = cities.get(city).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+    html += `<div class="city-group" data-search="${esc(city.toLowerCase())}">
+      <div class="city-hdr">
+        <div class="city-hdr-line"></div>
+        <span class="city-hdr-label">📍 ${esc(city)}</span>
+        <span class="city-hdr-count">${list.length} cinema</span>
+        <div class="city-hdr-line"></div>
+      </div>
+      <div class="city-cards">`;
+    list.forEach(c => {
+      const color = c.estivo ? '#ff9100' : '#2979ff';
+      const emoji = c.estivo ? '☀️' : '🎬';
+      const estBadge = c.estivo ? '<span class="pbadge" style="color:#ffb74d;border-color:rgba(255,183,77,0.4)">estiva</span>' : '';
+      html += `<div class="cinema-row" role="button" tabindex="0" title="Mostra sulla mappa"
+          data-key="${esc(c.name + '|' + c.city)}" data-search="${esc((c.name + ' ' + c.city).toLowerCase())}"
+          style="background:${color}0d;border-color:${color}33">
+        <div class="cr-ico" style="background:${color}20;border-color:${color}55">${emoji}</div>
+        <div class="cr-name">${esc(c.name)}</div>
+        <div class="cr-badges">${saleBadgeHTML(c, color)}${estBadge}</div>
+      </div>`;
+    });
+    html += '</div></div>';
+  });
+  groups.innerHTML = html;
+  document.getElementById('listCount').textContent =
+    _cinemas.length + ' cinema in ' + cities.size + ' città';
+  groups.querySelectorAll('.cinema-row').forEach(row => {
+    row.addEventListener('click', () => showOnMap(row.dataset.key));
+    row.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showOnMap(row.dataset.key); }
+    });
+  });
+}
+
+function showOnMap(key){
+  const marker = _markers[key];
+  if (!marker) return;
+  switchView('map');
+  setTimeout(() => {
+    map.invalidateSize();
+    _cluster.zoomToShowLayer(marker, () => marker.openPopup());
+  }, 60);
+}
+
+function filterList(q){
+  q = q.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('.cinema-row[data-search]').forEach(row => {
+    const show = !q || row.dataset.search.includes(q);
+    row.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.querySelectorAll('.city-group').forEach(g => {
+    const any = !!g.querySelector('.cinema-row:not([style*="none"])');
+    g.style.display = any ? '' : 'none';
+  });
+  document.getElementById('noResults').style.display = q && visible === 0 ? '' : 'none';
+}
+
+function switchView(v){
+  document.getElementById('tab-map').classList.toggle('active', v === 'map');
+  document.getElementById('tab-list').classList.toggle('active', v === 'list');
+  document.getElementById('map').classList.toggle('hidden', v !== 'map');
+  document.getElementById('list').classList.toggle('active', v === 'list');
+  if (v === 'map' && map) setTimeout(() => map.invalidateSize(), 60);
+}
+
+function init(){
+  if (typeof SIGRA_RAW === 'undefined') {
+    document.getElementById('map').insertAdjacentHTML('beforeend',
+      '<div class="load-err">Impossibile caricare i dati della mappa.<br>Riprova più tardi.</div>');
+    return;
+  }
+
+  _cinemas = [
+    ...parseCinemas(SIGRA_RAW.vpn,     false),
+    ...parseCinemas(SIGRA_RAW.offline, false),
+    ...parseCinemas(SIGRA_RAW.portmap || '', false),
+    ...parseCinemas(SIGRA_RAW.estivi,  true),
+  ];
+
+  document.getElementById('st-cinema').textContent = _cinemas.length;
+  document.getElementById('st-citta').textContent  = new Set(_cinemas.map(c => c.city)).size;
+  document.getElementById('st-sale').textContent   = _cinemas.reduce((s, c) => s + c.rooms.size, 0);
+
+  map = L.map('map', { center: [43.5, 11.2], zoom: 9, zoomControl: false });
+  addBasemap(map);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+  // Cluster: separa i cinema sovrapposti o molto vicini (es. Nuova Aurora e
+  // Cinema sotto le stelle a Sansepolcro hanno le stesse coordinate)
+  _cluster = L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 42,
+    iconCreateFunction: cl => L.divIcon({
+      html: `<div class="cluster-icon">${cl.getChildCount()}</div>`,
+      className: '', iconSize: [40, 40]
+    })
+  });
+
+  const bounds = [];
+  _cinemas.forEach(c => {
+    const color = c.estivo ? '#ff9100' : '#2979ff';
+    const emoji = c.estivo ? '☀️' : '🎬';
+    const icon = L.divIcon({
+      html: `<div class="cmarker" style="background:${color}26;border-color:${color};box-shadow:0 0 14px ${color}66"><div class="cmarker-inner">${emoji}</div></div>`,
+      className: '', iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -42]
+    });
+    const marker = L.marker(c.coords, { icon });
+    marker.bindTooltip(esc(c.name), { direction: 'top', offset: [0, -40], className: 'cinema-tip' });
+    const tipoBadge = c.estivo
+      ? '<span class="pbadge" style="color:#ffb74d;border-color:rgba(255,183,77,0.4)">Arena estiva ☀️</span>' : '';
+    marker.bindPopup(`
+      <div style="background:${color}0d">
+        <div class="popup-rb" style="background:${color}"></div>
+        <div class="popup-body">
+          <div class="popup-ico" style="background:${color}20;border-color:${color}55">${emoji}</div>
+          <div>
+            <div class="popup-title">${esc(c.name)}</div>
+            <div class="popup-city" style="color:${color}">📍 ${esc(c.city)}</div>
+            <div class="popup-badges">${saleBadgeHTML(c, color)}${tipoBadge}</div>
+          </div>
+        </div>
+      </div>`, { closeButton: true });
+    _markers[c.name + '|' + c.city] = marker;
+    _cluster.addLayer(marker);
+    bounds.push(c.coords);
+  });
+  map.addLayer(_cluster);
+  if (bounds.length) map.fitBounds(bounds, { padding: [50, 50] });
+
+  buildList();
+}
+init();
+</script>
+</body>
+</html>

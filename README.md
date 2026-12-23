@@ -9,6 +9,8 @@ Non serve compilare niente: quello che è nel ramo è quello che va online.
 index.html                      la pagina (CSS e JS inclusi)
 404.html                        la pagina per gli indirizzi che non esistono
 noc/index.html                  la scorciatoia www.sigrafilm.it/noc
+mappa/                          la mappa dei cinema per i clienti (www.sigrafilm.it/mappa)
+supporttool/                    il Support Tool, aperto con il PIN (www.sigrafilm.it/supporttool)
 robots.txt, sitemap.xml         le indicazioni per i motori di ricerca
 fonts/                          i caratteri Inter e Sora, serviti da qui
 img/                            logo e immagini fisse
@@ -136,3 +138,15 @@ Font License, che ne permette la ridistribuzione.
 L'indirizzo vero del portale è scritto solo in `noc/index.html`. Il tasto
 nella testata del sito punta lì, quindi se il portale cambia indirizzo basta
 correggere quel file.
+
+## Support Tool e mappa clienti
+
+`supporttool/` e `mappa/` **non si modificano a mano**: le genera lo script
+`pubblica_sigrafilm.mjs` del repository Support-Tool, che ne è la sorgente.
+
+- `supporttool/` contiene la dashboard NOC con i dati **cifrati** con il PIN
+  (AES-256-GCM): la pagina chiede il PIN e decifra nel browser. Con un PIN
+  di 4 cifre la protezione ferma i curiosi, non chi prova tutte le
+  combinazioni sul file scaricato.
+- `mappa/` contiene la mappa pubblica, con un file dati ridotto a nomi,
+  città, sale e coordinate: nessun indirizzo IP.

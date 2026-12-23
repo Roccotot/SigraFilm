@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGRA FILM — Support Tool</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;600;800&display=swap" rel="stylesheet">
+<!-- Leaflet è servito dal repo (cartella vendor/): niente dipendenze da CDN
+     esterni, quindi l'app funziona anche senza internet e nessun codice di
+     terze parti può cambiare sotto i piedi.
+     ExcelJS (~900 KB) viene caricato solo al primo click su "Scarica Excel". -->
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"/>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="dati.enc.js"></script>
+<script src="basemap.js"></script>
+<style>
+:root {
+  --bg:#07090e; --panel:#0c1018; --panel2:#101520; --panel3:#161d2b;
+  --red:#e8192c; --green:#1db954; --blue:#1565c0;
+  --accent:#2979ff; --lime:#00e676; --crimson:#ff1744; --amber:#ff9100;
+  --text:#d8e8ff; --text2:#7a9bbf;
+  --border:rgba(41,121,255,0.14); --border2:rgba(41,121,255,0.06);
+  --glow:0 0 28px rgba(41,121,255,0.3);
+  --rb:linear-gradient(90deg,#e8192c,#1db954,#1565c0);
+  --col:640px;        /* larghezza della colonna centrale dei cinema */
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;display:flex;flex-direction:column}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(ellipse 80% 60% at 10% 0%,rgba(232,25,44,0.04) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 100%,rgba(21,101,192,0.06) 0%,transparent 60%)}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(41,121,255,0.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(41,121,255,0.022) 1px,transparent 1px);background-size:44px 44px}
+
+/* La barra in alto scorre. Il gradiente si ripete ogni 600px invece di
+   essere spalmato su tutto lo schermo: così il movimento si vede davvero
+   (prima le tinte cambiavano troppo gradualmente per accorgersene).
+   Con prefers-reduced-motion attivo si ferma (regola più sotto). */
+.rb-bar{height:3px;flex-shrink:0;z-index:300;position:relative;
+  background:repeating-linear-gradient(90deg,#e8192c 0,#1db954 200px,#1565c0 400px,#e8192c 600px);
+  animation:rb-scorre 6s linear infinite}
+@keyframes rb-scorre{from{background-position:0 0}to{background-position:600px 0}}
+
+/* ── ACCESSIBILITÀ ── */
+/* Navigazione da tastiera: prima il focus era invisibile ovunque tranne che
+   sulla casella di ricerca. */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.ping-dot:focus-visible,.tc-ping:focus-visible{outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;scroll-behavior:auto !important}
+}
+
+/* ── HEADER ── */
+header{position:relative;z-index:200;flex-shrink:0;background:rgba(7,9,14,0.97);
+  backdrop-filter:blur(24px);border-bottom:1px solid var(--border);height:70px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:14px}
+.logo-wrap{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.logo-wrap img{height:40px;width:auto;filter:drop-shadow(0 0 10px rgba(41,121,255,0.5))}
+.logo-div{width:1px;height:28px;background:linear-gradient(180deg,transparent,rgba(41,121,255,0.5),transparent)}
+.logo-text{font-family:'Share Tech Mono',monospace;font-size:10px;color:#c0d8f0;letter-spacing:2px;line-height:1.8;text-transform:uppercase}
+.logo-text b{color:var(--accent)}
+.last-commit{display:block;font-size:9px;letter-spacing:1px;color:var(--text2);text-decoration:none;text-transform:none}
+.last-commit:hover{color:#fff}
+.last-commit:empty{display:none}
+.header-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+
+/* ── VIEW TOGGLE ── */
+.view-toggle{display:flex;background:var(--panel);border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.view-btn{display:flex;align-items:center;gap:7px;padding:9px 16px;
+  font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;background:none;border:none;color:#c0d8f0;cursor:pointer;
+  transition:all 0.2s;border-right:1px solid var(--border);position:relative}
+.view-btn:last-child{border-right:none}
+.view-btn svg{width:14px;height:14px;flex-shrink:0}
+.view-btn:hover{color:var(--text);background:rgba(41,121,255,0.07)}
+.view-btn.active{background:rgba(41,121,255,0.13);color:#fff}
+.view-btn.active::after{content:'';position:absolute;bottom:0;left:6px;right:6px;
+  height:2px;background:var(--rb);border-radius:2px 2px 0 0}
+
+/* ── VIEWS ── */
+.view{display:none;flex:1;overflow:hidden;position:relative}
+.view.active{display:flex;flex-direction:column}
+#view-cinema,#view-bytype,#view-giuli{overflow-y:auto}
+/* ── PAGINA TMS GIULI ── */
+.giuli-list{display:flex;flex-direction:column;gap:12px}
+.giuli-card{background:var(--panel);border:1px solid rgba(77,208,225,0.3);border-radius:12px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:9px;animation:fadeUp 0.4s ease both}
+.giuli-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.giuli-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;letter-spacing:1.5px;
+  text-transform:uppercase;color:#fff;line-height:1.1}
+.giuli-city{font-family:'Share Tech Mono',monospace;font-size:12px;color:#4dd0e1;letter-spacing:1px}
+.giuli-top .dev-btns{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.giuli-sale{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.giuli-sale .tag{color:#c0d8f0}
+.giuli-n{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);letter-spacing:1px;margin-right:4px}
+@media(min-width:901px){.giuli-n{font-size:13px}}
+#view-cinema::-webkit-scrollbar,#view-bytype::-webkit-scrollbar{width:5px}
+#view-cinema::-webkit-scrollbar-thumb,#view-bytype::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── INDICE CITTÀ ── */
+/* Sta nella fascia vuota a sinistra della colonna centrale: sparisce da
+   solo quando lo schermo non è abbastanza largo da contenerlo senza
+   finire sopra le card. */
+.side-index{position:fixed;left:16px;top:132px;max-height:calc(100vh - 154px);width:196px;z-index:120;
+  display:flex;flex-direction:column;background:rgba(12,16,24,0.72);
+  backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;
+  padding:10px 6px 8px;overflow:hidden}
+.ci-title{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--text2);padding:2px 8px 8px;flex-shrink:0}
+.ci-list{overflow-y:auto;display:flex;flex-direction:column;gap:1px;padding-right:2px}
+.ci-list::-webkit-scrollbar{width:4px}
+.ci-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.ci-item{display:flex;align-items:center;gap:7px;width:100%;text-align:left;
+  background:none;border:none;cursor:pointer;color:#c0d8f0;border-radius:7px;
+  font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:0.6px;
+  padding:5px 8px;transition:background 0.15s,color 0.15s}
+.ci-item:hover{background:rgba(41,121,255,0.12);color:#fff}
+.ci-item.active{background:rgba(41,121,255,0.16);color:#fff}
+.ci-item.active::before{content:'';position:absolute;left:0;width:3px;height:16px;
+  background:var(--rb);border-radius:0 2px 2px 0}
+.ci-item{position:relative}
+.ci-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-count{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2)}
+.ci-item.hidden,.ci-sez.hidden{display:none}
+.ci-sez{font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--text2);padding:9px 8px 3px;opacity:.75}
+.ci-sez:first-child{padding-top:2px}
+.ci-item.ci-sotto{padding-left:16px;font-size:12.5px}
+@media(max-width:1180px){.side-index{display:none}}
+
+/* ── STATS ── */
+/* Statistiche, barra di stato e intestazione stanno sulla stessa colonna
+   centrale delle card: così la fascia di sinistra resta libera per
+   l'indice delle città e niente ci finisce sotto. */
+.stats-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;padding:22px 28px 0;max-width:calc(var(--col) + 56px);margin:0 auto;width:100%}
+.stat-tile{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:16px 20px;position:relative;overflow:hidden;animation:fadeUp 0.5s ease both}
+.stat-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.stat-tile:nth-child(1)::before{background:#1565c0}
+.stat-tile:nth-child(2)::before{background:#1db954}
+.stat-tile:nth-child(3)::before{background:var(--rb)}
+.stat-tile:nth-child(1){animation-delay:.05s}.stat-tile:nth-child(2){animation-delay:.10s}.stat-tile:nth-child(3){animation-delay:.15s}
+.st-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#c0d8f0;margin-bottom:7px}
+.st-value{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;line-height:1;color:var(--accent)}
+
+/* ── MAIN ── */
+.main{position:relative;z-index:1;padding:20px 28px 56px;max-width:calc(var(--col) + 56px);margin:0 auto;width:100%}
+.section-hdr{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border2)}
+.section-title{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:#c0d8f0;text-transform:uppercase;white-space:nowrap}
+#lastUpdate{color:#fff !important;font-size:11px;letter-spacing:1.5px}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+/* ── CINEMA GRID ── */
+/* Colonna unica centrata: i cinema stanno uno sotto l'altro, con le fasce
+   laterali vuote. La larghezza è limitata apposta — più larga la card,
+   più si allontanano i nomi dei modelli dagli IP e dai tasti a destra
+   (a 640px restano ~280px di vuoto, a 760px diventano 400). */
+.cinemas-grid{display:flex;flex-direction:column;gap:18px;
+  max-width:var(--col);margin:0 auto;width:100%}
+.city-col{display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:14px}
+.city-col .cinema-cards{display:flex;flex-direction:column;gap:14px}
+.city-col .cinema-cards .cinema-card{min-width:0}
+.city-col-hdr{display:flex;align-items:center;gap:14px;padding:14px 4px 2px;scroll-margin-top:12px}
+.city-col-hdr-line{flex:1;height:1px;background:var(--border)}
+.city-col-hdr-label{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:#c0d8f0;white-space:nowrap}
+.city-divider{display:flex;align-items:center;gap:14px;padding:22px 4px 6px;margin-top:4px;grid-column:1/-1}
+.city-divider-line{flex:1;height:1px;background:var(--border)}
+.city-divider-label{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--text2);white-space:nowrap}
+.cinema-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;animation:fadeUp 0.6s ease both;transition:border-color 0.25s,box-shadow 0.25s,transform 0.2s}
+.cinema-card:hover{border-color:rgba(41,121,255,0.4);box-shadow:0 8px 36px rgba(0,0,0,0.5),var(--glow);transform:translateY(-1px)}
+.cinema-card:nth-child(1){animation-delay:.04s}.cinema-card:nth-child(2){animation-delay:.08s}
+.cinema-card:nth-child(3){animation-delay:.12s}.cinema-card:nth-child(4){animation-delay:.16s}
+.cinema-card:nth-child(5){animation-delay:.20s}.cinema-card:nth-child(6){animation-delay:.24s}
+.cinema-card:nth-child(7){animation-delay:.28s}
+.card-hdr{background:linear-gradient(135deg,var(--panel2),var(--panel3));padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);cursor:pointer;user-select:none;position:relative;overflow:hidden}
+.card-hdr::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--rb);opacity:0.55}
+.card-title-block{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+.card-icon{width:34px;height:34px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid rgba(255,255,255,0.1)}
+.card-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;line-height:1.2}
+.card-city{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;margin-top:2px}
+.card-rtr{display:flex;align-items:center;gap:6px;margin-top:5px;
+  font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:0.5px}
+.card-rtr .ping-dot{width:7px;height:7px;flex-shrink:0;cursor:pointer}
+@media(min-width:901px){.card-rtr{font-size:12px;margin-top:6px}.card-rtr .ping-dot{width:10px;height:10px}}
+.card-actions{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.tms-btn{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px;border:1px solid #00bcd455;color:#00bcd4;text-decoration:none;background:#00bcd410;transition:background .15s}
+.tms-btn:hover{background:#00bcd430;color:#00e5ff}
+.tag{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px;
+  background:rgba(0,0,0,0.3);border:1px solid var(--border);color:#c0d8f0;white-space:nowrap}
+.health{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px;
+  white-space:nowrap;border:1px solid;display:none}
+.health.ok{display:inline-block;color:var(--lime);border-color:rgba(0,230,118,0.35);background:rgba(0,230,118,0.07)}
+.health.err{display:inline-block;color:var(--crimson);border-color:rgba(255,23,68,0.45);background:rgba(255,23,68,0.1)}
+.chevron{width:16px;height:16px;color:#c0d8f0;transition:transform 0.3s;flex-shrink:0}
+.cinema-card.collapsed .chevron{transform:rotate(-90deg)}
+.card-body{overflow:hidden;max-height:2000px;transition:max-height 0.42s cubic-bezier(0.4,0,0.2,1)}
+.cinema-card.collapsed .card-body{max-height:0}
+
+/* ── ROOM SEPARATOR ── */
+.room-sep{display:flex;align-items:center;gap:9px;padding:8px 16px 4px;margin-top:3px}
+.room-sep-line{flex:1;height:1px;background:var(--border2)}
+.room-sep-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:#fff;text-transform:uppercase;white-space:nowrap}
+.room-sep-dot{width:5px;height:5px;border-radius:50%;opacity:0.6;flex-shrink:0}
+
+/* ── DEVICE ROW ── */
+.dev-row{display:flex;align-items:center;gap:10px;
+  padding:8px 16px;border-bottom:1px solid rgba(255,255,255,0.03);transition:background 0.15s}
+.dev-row:last-child{border-bottom:none}
+.dev-row:hover{background:rgba(41,121,255,0.04)}
+
+/* ping dot */
+.ping-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  background:var(--text2);cursor:pointer;transition:all 0.3s;
+  border:1px solid rgba(255,255,255,0.1)}
+.ping-dot:hover{transform:scale(1.3)}
+.ping-dot.ok{background:var(--lime);box-shadow:0 0 6px var(--lime);border-color:var(--lime);animation:blinkdot 1.5s infinite}
+.ping-dot.err{background:var(--crimson);box-shadow:0 0 6px var(--crimson);border-color:var(--crimson);animation:blinkdot 1.5s infinite}
+.ping-dot.checking{background:var(--amber);box-shadow:0 0 6px var(--amber);border-color:var(--amber);animation:blinkdot 0.5s infinite}
+@keyframes blinkdot{0%,100%{opacity:1}50%{opacity:0.15}}
+
+.dev-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.dev-ver{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--text2);letter-spacing:0.3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.dev-ver b{color:#a5d6a7;font-weight:400}
+.dev-ver.vecchia b{color:var(--amber)}
+.tc-name + .dev-ver{margin:-6px 0 8px}
+.ip-btn.pub{color:#4dd0e1;border-color:rgba(77,208,225,0.4);background:rgba(77,208,225,0.08)}
+.card-pub{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px;
+  font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2)}
+.card-pub .pub-lbl{letter-spacing:0.5px;margin-left:4px}
+.card-pub .ip-btn,.card-pub .proto-btn{font-size:10px;padding:2px 7px}
+.dev-luce{font-family:'Share Tech Mono',monospace;font-size:9.5px;letter-spacing:0.3px;margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dev-luce.laser{color:#ff80ab}
+.dev-luce.lampada{color:#ffd180}
+.tc-name ~ .dev-luce{margin:-6px 0 8px}
+.dev-name{font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.dev-type{font-family:'Share Tech Mono',monospace;font-size:9px;padding:2px 7px;border-radius:3px;white-space:nowrap;flex-shrink:0}
+.dev-type.proj{color:#b39ddb;border:1px solid rgba(179,157,219,0.3)}
+.dev-type.srv{color:#90caf9;border:1px solid rgba(144,202,249,0.3)}
+.dev-type.rtr{color:#ffb74d;border:1px solid rgba(255,183,77,0.3)}
+
+/* ── DEVICE BUTTONS ── */
+.dev-btns{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.ip-btn{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--accent);
+  padding:3px 9px;border-radius:3px;border:1px solid rgba(41,121,255,0.3);
+  background:rgba(41,121,255,0.07);cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.ip-btn:hover{color:#fff;background:rgba(41,121,255,0.2);border-color:var(--accent)}
+.ip-btn.copied{color:var(--lime);border-color:rgba(0,230,118,0.4);background:rgba(0,230,118,0.09)}
+.proto-btn{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.5px;
+  padding:3px 7px;border-radius:3px;border:1px solid;cursor:pointer;
+  transition:all 0.15s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.proto-btn.web{color:#a5d6a7;border-color:rgba(165,214,167,0.3);background:rgba(165,214,167,0.07)}
+.proto-btn.web:hover{background:rgba(165,214,167,0.2);border-color:#a5d6a7;color:#fff}
+.proto-btn.ssh{color:#64b5f6;border-color:rgba(100,181,246,0.3);background:rgba(100,181,246,0.07)}
+.proto-btn.ssh:hover{background:rgba(100,181,246,0.2);border-color:#64b5f6;color:#fff}
+.proto-btn.vnc{color:#ffcc80;border-color:rgba(255,204,128,0.3);background:rgba(255,204,128,0.07)}
+.proto-btn.vnc:hover{background:rgba(255,204,128,0.2);border-color:#ffcc80;color:#fff}
+
+/* ── BY TYPE VIEW ── */
+.type-section{margin-bottom:30px}
+.type-hdr{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border2)}
+.type-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.type-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;letter-spacing:2px;text-transform:uppercase}
+.type-count{font-family:'Share Tech Mono',monospace;font-size:10px;color:#c0d8f0;letter-spacing:1px;margin-left:auto}
+.type-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.type-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:11px 14px;transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s;animation:fadeUp 0.4s ease both}
+.type-card:hover{border-color:rgba(41,121,255,0.4);box-shadow:0 4px 18px rgba(0,0,0,0.4);transform:translateY(-1px)}
+.tc-cinema{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1.5px;color:#c0d8f0;text-transform:uppercase;margin-bottom:4px}
+.tc-name{font-size:12px;color:var(--text);font-weight:600;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-btns{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tc-ping{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--text2);
+  cursor:pointer;transition:all 0.3s;border:1px solid rgba(255,255,255,0.1);margin-right:2px}
+.tc-ping:hover{transform:scale(1.3)}
+.tc-ping.ok{background:var(--lime);box-shadow:0 0 5px var(--lime);border-color:var(--lime);animation:blinkdot 1.5s infinite}
+.tc-ping.err{background:var(--crimson);box-shadow:0 0 5px var(--crimson);animation:blinkdot 1.5s infinite}
+.tc-ping.checking{background:var(--amber);box-shadow:0 0 5px var(--amber);animation:blinkdot 0.5s infinite}
+.model-group-header{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:0;cursor:pointer;user-select:none}
+.model-group-header:hover .mgh-label{color:#fff}
+.model-group-header .mgh-line{flex:1;height:1px;background:rgba(255,255,255,0.08)}
+/* La foto del modello era tarata sulla griglia larga: nella colonna da
+   640px si prendeva un terzo della riga. */
+.model-group-header .mgh-img{width:132px;height:84px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.04);flex-shrink:0;padding:4px}
+.model-group-header .mgh-img.white-bg{background:#fff}
+.model-group-header .mgh-label{font-family:'Share Tech Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;color:#c0d8f0;white-space:nowrap;text-transform:uppercase;transition:color .15s}
+.model-group-header .mgh-count{font-size:9px;color:var(--text2);background:rgba(255,255,255,0.06);border-radius:10px;padding:1px 8px;letter-spacing:.5px}
+.model-group-header .mgh-chevron{font-size:10px;color:var(--text2);transition:transform .2s;flex-shrink:0}
+.model-group-header{scroll-margin-top:14px}
+.model-group-header.collapsed .mgh-chevron{transform:rotate(-90deg)}
+.model-group-header.collapsed .mgh-img{display:none}
+/* Un dispositivo per riga, come nella vista Cinema */
+.model-group-cards{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:10px;overflow:hidden;transition:opacity .2s}
+.model-group-cards.hidden{display:none}
+/* .hidden = nascosto dalla ricerca, .filtered-out = gruppo rimasto vuoto */
+.dev-row.spento,.room-sep.spento,.solo-online .card-rtr{display:none}
+.cinema-card.hidden,.city-col.hidden,.type-card.hidden,
+.model-group-cards.filtered-out,.model-group-header.filtered-out{display:none}
+
+/* ── MAP ── */
+#view-mappa{position:relative}
+.map-container{position:absolute;inset:0;display:none;z-index:1}
+.map-container.active{display:block}
+.leaflet-container{background:#07090e !important}
+.map-stats-bar{position:absolute;top:16px;left:16px;z-index:200;
+  display:flex;gap:12px;align-items:center;background:rgba(7,9,14,0.93);
+  border:1px solid var(--border);border-radius:30px;padding:9px 22px;
+  backdrop-filter:blur(14px);pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+/* Su schermi medi la barra dei filtri occupa la parte alta: la legenda va sotto */
+@media(max-width:1400px){.map-stats-bar{top:62px}}
+.msb-item{font-family:'Share Tech Mono',monospace;font-size:11px;color:#c0d8f0;letter-spacing:1px}
+.msb-legend{color:var(--text2);letter-spacing:0.5px}
+.msb-item span{font-weight:700;margin-left:4px;color:var(--accent)}
+.msb-sep{color:rgba(255,255,255,0.1)}
+.cmarker{width:40px;height:40px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  border:2.5px solid;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+/* Sfondo di riserva (OpenStreetMap): reso scuro per non spaccare il tema */
+.tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(0.72) contrast(1.12) saturate(0.6)}
+.leaflet-control-attribution{background:rgba(7,9,14,0.7) !important;color:#5c7796 !important;
+  font-size:9px !important;padding:1px 6px !important;border-radius:4px 0 0 0}
+.leaflet-control-attribution a{color:#7a9bbf !important}
+.cmarker-inner{transform:rotate(45deg);display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:15px}
+.cmarker-status{position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;
+  background:rgba(122,155,191,0.35);border:2px solid rgba(7,9,14,0.9);
+  transform:rotate(45deg);z-index:10;transition:background 0.3s,box-shadow 0.3s}
+.cmarker-status.ok{background:#00e676;box-shadow:0 0 7px #00e676;animation:blinkdot 1.5s infinite}
+.cmarker-status.err{background:#ff1744;box-shadow:0 0 7px #ff1744;animation:blinkdot 1.5s infinite}
+.cmarker-status.partial{background:#ff9100;box-shadow:0 0 7px #ff9100}
+.leaflet-popup-content-wrapper{background:rgba(7,9,14,0.97) !important;border:1px solid rgba(41,121,255,0.3) !important;
+  border-radius:13px !important;box-shadow:0 12px 48px rgba(0,0,0,0.8),0 0 24px rgba(41,121,255,0.15) !important;
+  padding:0 !important;min-width:300px;max-width:380px;overflow:hidden}
+.leaflet-popup-tip-container{display:none !important}
+.leaflet-popup-close-button{color:var(--text2) !important;font-size:18px !important;top:10px !important;right:10px !important;z-index:10}
+.leaflet-popup-close-button:hover{color:#fff !important}
+.leaflet-popup-content{margin:0 !important;width:100% !important}
+.popup-rb{height:3px}
+.popup-hdr{padding:12px 15px 10px;border-bottom:1px solid rgba(41,121,255,0.1);display:flex;align-items:flex-start;gap:11px}
+.popup-ico{width:36px;height:36px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid rgba(255,255,255,0.1)}
+.popup-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;line-height:1.2}
+.popup-city{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;margin-top:3px}
+.popup-badges{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.pbadge{font-family:'Share Tech Mono',monospace;font-size:9px;border-radius:3px;padding:2px 7px;border:1px solid;white-space:nowrap;text-decoration:none;display:inline-block}
+.popup-room-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:#ffe066;letter-spacing:2px;text-transform:uppercase;padding:6px 15px 3px;border-top:1px solid rgba(41,121,255,0.06);margin-top:2px}
+.popup-devs{padding:2px 0;max-height:230px;overflow-y:auto}
+.popup-devs::-webkit-scrollbar{width:3px}
+.popup-devs::-webkit-scrollbar-thumb{background:rgba(41,121,255,0.2);border-radius:2px}
+.popup-dev-row{display:flex;align-items:center;gap:8px;padding:5px 15px;transition:background 0.12s}
+.popup-dev-row:hover{background:rgba(41,121,255,0.05)}
+.pdev-name{font-size:11px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.pdev-btns{display:flex;gap:4px;flex-shrink:0}
+.pdev-btns .proto-btn{font-size:8px}
+.pdev-btns .ip-btn{font-size:9px;padding:2px 6px}
+.cinema-tooltip .leaflet-tooltip{background:transparent !important;border:none !important;box-shadow:none !important}
+
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:50px;right:20px;z-index:9999;background:var(--panel2);
+  border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:9px;
+  padding:11px 17px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);
+  opacity:0;transform:translateX(20px);transition:all 0.3s;pointer-events:none;
+  max-width:300px;box-shadow:0 8px 32px rgba(0,0,0,0.5)}
+.toast.show{opacity:1;transform:translateX(0)}
+.toast-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.toast-title.ok{color:var(--lime)}.toast-title.err{color:var(--crimson)}.toast-title.info{color:var(--accent)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(min-width:901px){
+  .card-name{font-size:22px}
+  .card-city{font-size:14px}
+  .room-sep-label{font-size:13px;letter-spacing:2.5px}
+  .dev-name{font-size:17px}
+  .dev-ver,.dev-luce{font-size:12px}
+  .dev-type{font-size:13px;padding:4px 12px}
+  .city-divider-label{font-size:20px}
+  .tag,.health{font-size:13px;padding:5px 13px}
+  .ip-btn{font-size:13px;padding:4px 10px}
+  .proto-btn{font-size:12px;padding:4px 10px;letter-spacing:0.5px}
+  .dev-btns{gap:6px}
+  .dev-row{gap:13px;padding:8px 18px}
+  .ping-dot{width:11px;height:11px}
+  .chevron{width:20px;height:20px}
+  .action-btn{font-size:14px;padding:8px 20px}
+  .section-title{font-size:15px;letter-spacing:2px}
+}
+@media(max-width:900px){
+  .stats-strip{grid-template-columns:repeat(3,1fr);padding:12px}
+  .main{padding:12px 12px 56px}
+  .cinemas-grid{max-width:none}
+  .stats-strip,.global-status-bar,.main{max-width:1600px}
+  header{padding:0 12px}
+}
+/* ── SEARCH ── */
+.search-input{background:var(--panel);border:1px solid var(--border);border-radius:8px;
+  padding:7px 13px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);
+  width:230px;outline:none;transition:all 0.2s}
+.search-input::placeholder{color:var(--text2)}
+.search-wrap{position:relative;display:flex;align-items:center;min-width:0}
+.search-wrap .search-input{padding-right:26px}
+.search-clear{display:none;position:absolute;right:6px;background:none;border:none;cursor:pointer;
+  color:var(--text2);font-size:12px;line-height:1;padding:3px 4px;border-radius:4px}
+.search-clear:hover{color:var(--text);background:rgba(41,121,255,0.12)}
+.search-clear.show{display:block}
+.action-btn.busy{opacity:.55;pointer-events:none}
+.search-input:focus{border-color:rgba(41,121,255,0.5);box-shadow:var(--glow)}
+/* ── GLOBAL STATUS BAR ── */
+.global-status-bar{position:relative;z-index:1;display:flex;align-items:center;gap:10px;
+  padding:10px 28px 0;max-width:calc(var(--col) + 56px);margin:0 auto;width:100%;flex-wrap:wrap}
+.gs-item{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);
+  display:inline-flex;align-items:center;gap:5px}
+.gs-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
+.gs-dot.ok{background:var(--lime);box-shadow:0 0 4px var(--lime)}
+.gs-dot.err{background:var(--crimson);box-shadow:0 0 4px var(--crimson)}
+.gs-toggle{background:none;border:1px solid transparent;border-radius:6px;padding:2px 7px;margin:0 -7px;
+  cursor:pointer;transition:all 0.2s}
+.gs-toggle:hover{color:var(--text);border-color:rgba(255,23,68,0.4)}
+.gs-toggle[aria-pressed="true"]{color:#fff;border-color:var(--crimson);background:rgba(255,23,68,0.14)}
+.gs-sep{color:rgba(255,255,255,0.12);font-family:'Share Tech Mono',monospace;font-size:10px}
+.gs-spacer{flex:1}
+.action-btn{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;
+  padding:5px 13px;border-radius:6px;border:1px solid var(--border);background:var(--panel);
+  color:var(--text);cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.action-btn.refresh:hover{border-color:rgba(41,121,255,0.5);color:#fff;background:rgba(41,121,255,0.1)}
+.action-btn.export:hover{border-color:rgba(0,230,118,0.4);color:var(--lime);background:rgba(0,230,118,0.07)}
+.action-btn:disabled{opacity:0.5;cursor:not-allowed}
+.no-results{grid-column:1/-1;text-align:center;padding:40px 20px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);display:none}
+@media(max-width:900px){.global-status-bar{padding:8px 12px 0}.map-stats-bar{display:none}}
+/* ── BOTTONE CICLO VISTE (mobile) ── */
+.view-cycle-btn{display:none;align-items:center;gap:6px;padding:9px 13px;
+  font-family:'Rajdhani',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;background:var(--panel);border:1px solid var(--border);
+  border-radius:9px;color:#c0d8f0;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.view-cycle-btn:hover{color:#fff;background:rgba(41,121,255,0.09)}
+.view-cycle-btn:active{background:rgba(41,121,255,0.18)}
+@media(max-width:600px){.logo-text,.logo-div{display:none}.search-input{width:130px}
+  .view-toggle{display:none}.view-cycle-btn{display:flex}}
+/* Su schermo stretto i cinque filtri non ci stanno in fila: vanno a capo
+   invece di uscire dallo schermo (prima "AL CHIUSO" era tagliato e
+   "TUTTI" irraggiungibile). */
+@media(max-width:760px){
+  .cinema-filter-bar{flex-wrap:wrap;padding:8px 12px;gap:6px}
+  .cf-btn{padding:5px 11px;letter-spacing:1.5px}
+  .map-filter-bar{flex-wrap:wrap;max-width:calc(100vw - 24px)}
+  /* titolo e data della sezione vanno a capo invece di uscire a destra */
+  .section-hdr{flex-wrap:wrap;gap:6px}
+  .section-line{min-width:20px}
+}
+@media(max-width:420px){
+  header{padding:0 8px;gap:8px}
+  .logo-wrap img{height:30px}
+  .search-input{width:80px;padding:6px 8px;font-size:10px}
+  .view-cycle-btn{padding:6px 9px;font-size:11px;gap:4px}
+  .view-cycle-btn svg:last-child{display:none}
+}
+
+/* Su schermo stretto i tasti dell'intestazione vanno a capo invece di
+   uscire dalla card (MAPS + uno o due TMS + stato + host non ci stanno) */
+@media(max-width:600px){
+  .card-hdr{gap:8px}
+  .card-title-block{min-width:0;flex:1 1 auto}
+  .card-actions{flex-wrap:wrap;justify-content:flex-end;row-gap:5px;flex:0 1 auto;min-width:0}
+}
+.proto-btn.maps,.pbadge.maps{color:#ff8a80;border-color:rgba(255,138,128,0.35);background:rgba(255,138,128,0.08)}
+.proto-btn.maps:hover,.pbadge.maps:hover{background:rgba(255,138,128,0.22);border-color:#ff8a80;color:#fff}
+.proto-btn.tms-web{color:#4dd0e1;border-color:rgba(77,208,225,0.3);background:rgba(77,208,225,0.07)}
+.proto-btn.tms-web:hover{background:rgba(77,208,225,0.2);border-color:#4dd0e1;color:#fff}
+
+/* ── CINEMA FILTER BAR ── */
+.cinema-filter-bar{position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 28px;
+  background:rgba(7,9,14,0.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border2);width:100%}
+.cf-btn{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 16px;border-radius:6px;border:1px solid var(--border);background:var(--panel);
+  color:var(--text2);cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+.cf-sep{width:1px;align-self:stretch;min-height:20px;margin:2px 4px;background:var(--border);flex-shrink:0}
+.map-filter-bar .cf-sep{background:rgba(255,255,255,0.18)}
+.cf-btn:hover{color:var(--text);border-color:rgba(41,121,255,0.4)}
+.cf-btn.active{color:#fff;border-color:var(--accent);background:rgba(41,121,255,0.15)}
+/* ONLINE: tasto verde pieno, più acceso quando è selezionato */
+#cf-online{color:#04140a;background:#1db954;border-color:#1db954;font-weight:700}
+#cf-online:hover{background:#25d366;border-color:#25d366;color:#04140a}
+#cf-online.active{background:var(--lime);color:#04140a}
+/* Tasto attivo: bordo rosso, che si vede anche sul verde di ONLINE.
+   Fatto con box-shadow per non cambiare le dimensioni del tasto. */
+.cf-btn.active,.mf-btn.active,#cf-online.active{border-color:var(--crimson);box-shadow:0 0 0 1px var(--crimson)}
+
+/* ── MAP FILTER BAR ── */
+.map-filter-bar{position:absolute;top:16px;right:16px;z-index:200;display:flex;gap:6px}
+.mf-btn{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 14px;border-radius:6px;border:1px solid var(--border);
+  background:rgba(7,9,14,0.93);backdrop-filter:blur(14px);
+  color:var(--text2);cursor:pointer;transition:all 0.2s}
+.mf-btn:hover{color:var(--text);border-color:rgba(41,121,255,0.4)}
+.mf-btn.active{color:#fff;border-color:var(--accent);background:rgba(41,121,255,0.2)}
+</style>
+</head>
+<body>
+
+<div class="rb-bar"></div>
+
+<header>
+  <div class="logo-wrap">
+    <img src="data:image/png;base64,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" alt="Sigra Film">
+    <div class="logo-div"></div>
+    <div class="logo-text">SUPPORT TOOL<br><b>di Rocco Totaro</b> — V3.2
+      <a class="last-commit" id="lastCommit" target="_blank" rel="noopener"></a></div>
+  </div>
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" autocomplete="off" spellcheck="false"
+      aria-label="Cerca cinema, città, sala, dispositivo o IP"
+      placeholder="Cerca cinema, IP, dispositivo…" oninput="onSearchInput(this.value)">
+    <button type="button" class="search-clear" id="searchClear" onclick="clearSearch()"
+      title="Pulisci ricerca (Esc)" aria-label="Pulisci ricerca">✕</button>
+  </div>
+  <div class="header-right">
+    <button class="view-cycle-btn" id="viewCycleBtn" onclick="cycleView()" title="Cambia vista">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+        <line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+      </svg>
+      <span id="viewCycleLabel">Mappa</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+    <div class="view-toggle" role="tablist" aria-label="Viste">
+      <button class="view-btn" id="tab-cinema" role="tab" aria-controls="view-cinema" aria-selected="false" onclick="switchView('cinema')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>Cinema
+      </button>
+      <button class="view-btn" id="tab-mappa" role="tab" aria-controls="view-mappa" aria-selected="false" onclick="switchView('mappa')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+          <line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+        </svg>Mappa
+      </button>
+      <button class="view-btn" id="tab-bytype" role="tab" aria-controls="view-bytype" aria-selected="false" onclick="switchView('bytype')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="6" height="18"/><rect x="9" y="3" width="6" height="12"/>
+          <rect x="16" y="3" width="6" height="8"/>
+        </svg>Per tipo
+      </button>
+      <button class="view-btn" id="tab-giuli" role="tab" aria-controls="view-giuli" aria-selected="false" onclick="switchView('giuli')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>Giuli
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- CINEMA (VPN + OFFLINE) -->
+<div class="view active" id="view-cinema" role="tabpanel" aria-labelledby="tab-cinema">
+  <div class="cinema-filter-bar" role="group" aria-label="Filtro cinema">
+    <button id="cf-vpn" class="cf-btn active" onclick="setCinemaFilter('vpn')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      VPN
+    </button>
+    <button id="cf-portmap" class="cf-btn" onclick="setCinemaFilter('portmap')" title="Cinema raggiungibili da internet con port mapping">
+      🌐 PORT MAPPING
+    </button>
+    <button id="cf-online" class="cf-btn" onclick="setCinemaFilter('online')"
+      title="Solo i dispositivi in VPN che rispondono in questo momento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      ONLINE
+    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="cf-offline" class="cf-btn" onclick="setCinemaFilter('offline')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+      ALTRI
+    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="cf-estivi" class="cf-btn" onclick="setCinemaFilter('estivi')">
+      ☀️ ESTIVI
+    </button>
+    <button id="cf-chiuso" class="cf-btn" onclick="setCinemaFilter('chiuso')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      AL CHIUSO
+    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="cf-tutti" class="cf-btn" onclick="setCinemaFilter('tutti')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      TUTTI
+    </button>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-tile"><div class="st-label">Cinema</div><div class="st-value" id="statCinema">—</div></div>
+    <div class="stat-tile"><div class="st-label">Host Totali</div><div class="st-value" id="statDevices">—</div></div>
+    <div class="stat-tile"><div class="st-label">Gruppi Sala</div><div class="st-value" id="statRooms">—</div></div>
+  </div>
+  <div class="global-status-bar">
+    <span class="gs-item"><span class="gs-dot ok"></span><span id="gs-online-count">—</span> online</span>
+    <span class="gs-sep">|</span>
+    <button type="button" class="gs-item gs-toggle" id="problemsBtn" aria-pressed="false"
+      onclick="toggleProblems()" title="Mostra solo i cinema con dispositivi che non rispondono">
+      <span class="gs-dot err"></span><span id="gs-offline-count">—</span> offline</button>
+    <span class="gs-sep">|</span>
+    <span class="gs-item"><span id="gs-unknown-count">—</span> non verificati</span>
+    <span class="gs-spacer"></span>
+    <button class="action-btn refresh" id="refreshBtn" onclick="autoPing()" title="Verifica tutti i dispositivi">⟳ Refresh All</button>
+    <button class="action-btn export" onclick="exportCSV()" title="Scarica lista dispositivi CSV">↓ Export CSV</button>
+  </div>
+  <nav class="side-index" id="cityIndex" aria-label="Indice delle città">
+    <div class="ci-title">Città</div>
+    <div class="ci-list" id="cityIndexList"></div>
+  </nav>
+  <div class="main">
+    <div class="section-hdr">
+      <div class="section-title" id="cinemaTitle">Cinema VPN — Dispositivi Monitorati</div>
+      <div class="section-line"></div>
+      <div class="section-title" id="lastUpdate" style="white-space:nowrap">—</div>
+    </div>
+    <div class="cinemas-grid" id="cinemasGrid"></div>
+    <div class="no-results" id="noResults"></div>
+  </div>
+</div>
+
+<!-- PER TIPO -->
+<div class="view" id="view-bytype" role="tabpanel" aria-labelledby="tab-bytype">
+  <div class="cinema-filter-bar" role="group" aria-label="Filtro per tipo">
+    <button id="tf-vpn" class="cf-btn" onclick="setTypeFilter('vpn')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      VPN
+    </button>
+    <button id="tf-portmap" class="cf-btn" onclick="setTypeFilter('portmap')" title="Cinema raggiungibili da internet con port mapping">
+      🌐 PORT MAPPING
+    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="tf-offline" class="cf-btn" onclick="setTypeFilter('offline')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+      ALTRI
+    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="tf-estivi" class="cf-btn" onclick="setTypeFilter('estivi')">
+      ☀️ ESTIVI
+    </button>
+    <button id="tf-chiuso" class="cf-btn" onclick="setTypeFilter('chiuso')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      AL CHIUSO
+    </button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="tf-tutti" class="cf-btn active" onclick="setTypeFilter('tutti')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      TUTTI
+    </button>
+    <button class="action-btn export" onclick="downloadExcel()" title="Scarica lista dispositivi Excel" style="margin-left:auto">↓ Scarica Excel</button>
+  </div>
+  <nav class="side-index" id="typeIndex" aria-label="Indice dei dispositivi">
+    <div class="ci-title">Dispositivi</div>
+    <div class="ci-list" id="typeIndexList"></div>
+  </nav>
+  <div class="main">
+    <div class="type-section">
+      <div class="type-hdr">
+        <div class="type-icon" style="background:rgba(255,183,77,0.15);border:1px solid rgba(255,183,77,0.3)">🌐</div>
+        <div><div class="type-title" style="color:#ffb74d">MikroTik / Rete</div></div>
+        <div class="type-count" id="count-rtr">—</div>
+      </div>
+      <div class="type-grid" id="grid-rtr"></div>
+    </div>
+    <div class="type-section">
+      <div class="type-hdr">
+        <div class="type-icon" style="background:rgba(0,188,212,0.15);border:1px solid rgba(0,188,212,0.3)">🖥</div>
+        <div><div class="type-title" style="color:#4dd0e1">TMS</div></div>
+        <div class="type-count" id="count-tms">—</div>
+      </div>
+      <div class="type-grid" id="grid-tms"></div>
+    </div>
+    <div class="type-section">
+      <div class="type-hdr">
+        <div class="type-icon" style="background:rgba(144,202,249,0.15);border:1px solid rgba(144,202,249,0.3)">🖥️</div>
+        <div><div class="type-title" style="color:#90caf9">Server / IMS</div></div>
+        <div class="type-count" id="count-srv">—</div>
+      </div>
+      <div class="type-grid" id="grid-srv"></div>
+    </div>
+    <div class="type-section">
+      <div class="type-hdr">
+        <div class="type-icon" style="background:rgba(179,157,219,0.15);border:1px solid rgba(179,157,219,0.3)">🎥</div>
+        <div><div class="type-title" style="color:#b39ddb">Proiettori</div></div>
+        <div class="type-count" id="count-proj">—</div>
+      </div>
+      <div class="type-grid" id="grid-proj"></div>
+    </div>
+    <div class="type-section">
+      <div class="type-hdr">
+        <div class="type-icon" style="background:rgba(102,187,106,0.15);border:1px solid rgba(102,187,106,0.3)">🔊</div>
+        <div><div class="type-title" style="color:#81c784">Processori Audio</div></div>
+        <div class="type-count" id="count-aud">—</div>
+      </div>
+      <div class="type-grid" id="grid-aud"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TMS GIULI -->
+<div class="view" id="view-giuli" role="tabpanel" aria-labelledby="tab-giuli">
+  <div class="main">
+    <div class="section-hdr">
+      <div class="section-title">TMS Giuli installati</div>
+      <div class="section-line"></div>
+      <div class="section-title" id="giuliSummary">—</div>
+    </div>
+    <div class="giuli-list" id="giuliList"></div>
+  </div>
+</div>
+
+<!-- MAPPA (VPN + OFFLINE) -->
+<div class="view" id="view-mappa" role="tabpanel" aria-labelledby="tab-mappa">
+  <div class="map-container" id="map-vpn"></div>
+  <div class="map-container" id="map-offline"></div>
+  <div class="map-container" id="map-tutti"></div>
+  <div class="map-container" id="map-estivi"></div>
+  <div class="map-container" id="map-portmap"></div>
+  <div class="map-container" id="map-chiuso"></div>
+  <div class="map-filter-bar" role="group" aria-label="Filtro mappa">
+    <button id="mf-vpn" class="mf-btn active" onclick="setMapFilter('vpn')">VPN</button>
+    <button id="mf-portmap" class="mf-btn" onclick="setMapFilter('portmap')">🌐 PORT MAPPING</button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="mf-offline" class="mf-btn" onclick="setMapFilter('offline')">ALTRI</button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="mf-estivi" class="mf-btn" onclick="setMapFilter('estivi')">☀️ ESTIVI</button>
+    <button id="mf-chiuso" class="mf-btn" onclick="setMapFilter('chiuso')">AL CHIUSO</button>
+    <span class="cf-sep" aria-hidden="true"></span>
+    <button id="mf-tutti" class="mf-btn" onclick="setMapFilter('tutti')">TUTTI</button>
+  </div>
+  <div class="map-stats-bar">
+    <div class="msb-item">CINEMA <span id="msb-cinema">—</span></div>
+    <div class="msb-sep">|</div>
+    <div class="msb-item">HOST <span id="msb-host">—</span></div>
+    <div class="msb-sep">|</div>
+    <div class="msb-item msb-legend">🛡️ VPN&ensp;🌐 PORT MAPPING&ensp;🔓 ALTRI&ensp;☀️ ESTIVO</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="toast-title info" id="toastTitle"></div>
+  <div id="toastMsg"></div>
+</div>
+
+<script type="text/plain" id="app-src">
+// ── DATI ─────────────────────────────────────────────────────
+const RAW        = SIGRA_RAW.vpn;
+
+const RAW_NOVPN  = SIGRA_RAW.offline;
+
+const RAW_ESTIVI = SIGRA_RAW.estivi;
+
+const RAW_PORTMAP = SIGRA_RAW.portmap || '';
+
+// ── COLORI ────────────────────────────────────────────────────
+// Una famiglia di tinta per rete — blu VPN, viola rete locale, ambra
+// estivi — e dentro la famiglia una sfumatura diversa per ogni cinema
+// della stessa città, così due card vicine non si confondono mai.
+// Verde, rosso e arancio restano liberi: sono lo stato dei ping, e un
+// cinema colorato di rosso si leggerebbe come "tutto giù".
+const FAMIGLIE = {
+  vpn:     {h: 252, L: 0.76},   // blu
+  offline: {h: 322, L: 0.73},   // viola
+  estivi:  {h: 80,  L: 0.83},   // ambra
+  portmap: {h: 200, L: 0.80},   // azzurro
+};
+// Ventaglio di tonalità e luminosità dentro la famiglia: 7 × 5 = 35
+// combinazioni prima di ripetersi, più di quante ne servano in una città.
+const D_TINTA = [0, 20, -20, 38, -38, 10, -10];
+const D_LUCE  = [0, -0.06, 0.05, -0.03, 0.03];
+const CROMA   = 0.145;
+
+// OKLCH → hex. Lavorare in OKLCH serve perché a parità di L tutte le
+// tinte hanno la stessa luminosità percepita: nella vecchia palette
+// variava del 34% e alcune tinte sembravano sbiadite accanto ad altre.
+// Se il colore esce dal gamut sRGB si abbassa solo il croma: tinta e
+// luminosità restano quelle chieste.
+function oklchHex(L, C, H) {
+  const gamma = x => (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1/2.4) - 0.055);
+  for (let c = C; ; c -= 0.004) {
+    const rad = H * Math.PI / 180, a = c * Math.cos(rad), b = c * Math.sin(rad);
+    const l_ = L + 0.3963377774*a + 0.2158037573*b;
+    const m_ = L - 0.1055613458*a - 0.0638541728*b;
+    const s_ = L - 0.0894841775*a - 1.2914855480*b;
+    const l = l_*l_*l_, m = m_*m_*m_, s = s_*s_*s_;
+    const rgb = [ 4.0767416621*l - 3.3077115913*m + 0.2309699292*s,
+                 -1.2684380046*l + 2.6097574011*m - 0.3413193965*s,
+                 -0.0041960863*l - 0.7034186147*m + 1.7076147010*s];
+    if (c <= 0.004 || rgb.every(v => v >= -0.001 && v <= 1.001)) {
+      return '#' + rgb.map(v =>
+        Math.round(Math.min(1, Math.max(0, gamma(v))) * 255).toString(16).padStart(2, '0')).join('');
+    }
+  }
+}
+
+const _colorMap = {};
+
+function initColors(cinemas) {
+  Object.keys(_colorMap).forEach(k => delete _colorMap[k]);
+  const conta = {};
+  cinemas.forEach(c => {
+    // Chiave nome+città: esistono cinema omonimi in città diverse.
+    const k = c.name + '|' + c.city;
+    if (_colorMap[k]) return;
+    const fam = FAMIGLIE[c.net] || FAMIGLIE.vpn;
+    const gruppo = c.net + '|' + c.city;          // sfumature per città
+    const i = conta[gruppo] = (conta[gruppo] === undefined ? 0 : conta[gruppo] + 1);
+    _colorMap[k] = oklchHex(fam.L + D_LUCE[i % D_LUCE.length], CROMA,
+                            fam.h + D_TINTA[i % D_TINTA.length]);
+  });
+}
+
+function cinemaColor(name, city) {
+  return _colorMap[name + '|' + city] || '#2979ff';
+}
+
+// ── PARSE ─────────────────────────────────────────────────────
+// Escape per interpolazioni in innerHTML / attributi
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+const IP_RE = /^\d{1,3}(\.\d{1,3}){3}(:\d+)?$/;
+
+// ── IDENTITÀ ──────────────────────────────────────────────────
+// Un cinema non è identificato dal solo nome: ci sono omonimi in città
+// diverse (Italia a Soci e a Castellina in Chianti, Puccini ad Altopascio e
+// a Fornaci di Barga, Cinema Castello a Firenze e a Castiglione della
+// Pescaia...). Chiave = nome + città, sempre.
+// La rete fa parte della chiave: lo stesso cinema può comparire in due
+// blocchi dati (Flora a Firenze è sia in VPN sia fra gli offline), e i due
+// elenchi di dispositivi non vanno mescolati.
+function cinemaKey(c) { return c.name + '|' + c.city + (c.net ? '|' + c.net : ''); }
+
+// Un dispositivo non è identificato dal solo IP: le reti locali dei cinema
+// offline ed estivi riusano gli stessi indirizzi ovunque (192.168.1.10
+// compare in 77 cinema diversi). Chiave = cinema + città + IP, altrimenti
+// un ping colora i pallini di decine di cinema sbagliati.
+function devKey(c, ip) { return cinemaKey(c) + '|' + ip; }
+
+// ── VERSIONI SOFTWARE ─────────────────────────────────────────
+// Lette fuori dal browser da leggi_versioni.py e salvate in versioni.js.
+// Chiave = cinema + IP + nome del dispositivo: proiettore e ICMP spesso
+// condividono l'IP ma hanno software diversi.
+const VERSIONI = (typeof SIGRA_VERSIONI !== 'undefined' && SIGRA_VERSIONI.dispositivi) || {};
+const VERSIONE_VECCHIA_GG = 30;
+function versione(c, d) { return VERSIONI[cinemaKey(c) + '|' + d.ip + '|' + d.label] || null; }
+
+function verHTML(c, d) {
+  const v = versione(c, d);
+  if (!v) return '';
+  const quando = v.letto ? new Date(v.letto) : null;
+  const giorni = quando ? (Date.now() - quando) / 864e5 : 0;
+  const title = `Software ${v.sw}` + (v.fw ? ` · firmware ${v.fw}` : '')
+    + (v.seriale ? ` · S/N ${v.seriale}` : '')
+    + (quando ? ` — letto il ${quando.toLocaleDateString('it-IT')}` : '')
+    + (giorni > VERSIONE_VECCHIA_GG ? ' (lettura vecchia)' : '');
+  return `<div class="dev-ver${giorni > VERSIONE_VECCHIA_GG ? ' vecchia' : ''}" title="${esc(title)}">SW <b>${esc(v.sw)}</b>`
+    + (v.fw && v.fw !== v.sw ? ` · FW ${esc(v.fw)}` : '') + '</div>';
+}
+function verTesto(c, d) { const v = versione(c, d); return v ? v.sw : ''; }
+
+// ── CORPI ILLUMINANTI ─────────────────────────────────────────
+// Il laser di fabbrica si riconosce dal modello; lampade e kit laser
+// montati dopo (LLU, Lucilla) si scrivono in SIGRA_LUCE, in dati.js, per
+// cinema e sala: un testo che comincia con "Laser" vale come laser.
+const LASER_RE = /\bsp[24]k-|\bnc\d{4}l\b|-rbe\b|\bdp2k-\d+slp\b/i;
+const LUCE = (typeof SIGRA_LUCE !== 'undefined' && SIGRA_LUCE) || {};
+function luce(c, room, d) {
+  if (devType(d.label)[0] !== 'proj') return null;
+  const voce = LUCE[c.name + '|' + c.city + '|' + room];
+  if (voce) return {tipo: /^laser/i.test(voce) ? 'laser' : 'lampada', testo: voce};
+  return LASER_RE.test(d.label) ? {tipo:'laser', testo:'Laser'} : null;
+}
+// ── IP PUBBLICI ───────────────────────────────────────────────
+// Cinema raggiungibili da internet con port mapping (SIGRA_PUBBLICO in
+// dati.js): IP pubblico da copiare, pulsante VNC e IP:porta da copiare per
+// gli altri servizi (es. il Communicator del proiettore).
+const PUBBLICO = (typeof SIGRA_PUBBLICO !== 'undefined' && SIGRA_PUBBLICO) || {};
+function pubblicoHTML(c) {
+  const p = PUBBLICO[c.name + '|' + c.city];
+  if (!p || !p.ip) return '';
+  const porte = (p.porte || []).map(x => {
+    const dove = `${p.ip}:${x.porta}`;
+    const title = `${x.nome} → ${x.verso || ''} (porta ${x.porta})`;
+    // Servizi senza link (es. Communicator): si copia solo l'IP pubblico,
+    // la porta la mette il programma da sé
+    return x.link === 'vnc'
+      ? `<a class="proto-btn vnc" href="vnc://${esc(dove)}" title="${esc(title)}">${esc(x.nome)} ${esc(x.verso || '')}</a>`
+      : '';
+  }).join('');
+  return `<div class="card-pub">🌐 <span class="pub-lbl">IP pubblico</span>`
+    + `<button class="ip-btn" type="button" data-ip="${esc(p.ip)}" title="Copia ${esc(p.ip)}">${esc(p.ip)}</button>${porte}</div>`;
+}
+
+// Pulsanti di un dispositivo raggiunto con port mapping: la porta di
+// SIGRA_PUBBLICO il cui "verso" corrisponde al dispositivo (proiettore,
+// Doremi/server, oppure una parola del nome) sostituisce i collegamenti
+// all'IP interno, che da fuori non servono. L'IP interno resta da copiare.
+function portaPubblica(c, d) {
+  const p = PUBBLICO[c.name + '|' + c.city];
+  if (!p || !p.ip) return null;
+  const tc = devType(d.label)[0], lab = d.label.toLowerCase();
+  const x = (p.porte || []).find(x => {
+    const v = (x.verso || '').toLowerCase();
+    if (/proiettore/.test(v)) return tc === 'proj';
+    if (/doremi|server|ims/.test(v)) return tc === 'srv';
+    return v && lab.includes(v);
+  });
+  return x ? {ip: p.ip, ...x} : null;
+}
+function devBtnsPubHTML(c, d) {
+  const x = portaPubblica(c, d);
+  if (!x) return devBtnsHTML(d);
+  const dove = `${x.ip}:${x.porta}`;
+  const pub = x.link === 'vnc'
+    ? `<a class="proto-btn vnc" href="vnc://${esc(dove)}" title="VNC da internet: ${esc(dove)}">🌐 VNC</a>`
+    : `<button class="ip-btn pub" type="button" data-ip="${esc(x.ip)}" title="${esc(x.nome)} da internet: copia ${esc(x.ip)} (porta ${x.porta})">${esc(x.ip)}</button>`;
+  return pub + `<button class="ip-btn" type="button" data-ip="${d.ip}" title="IP interno: copia ${d.ip}">${d.ip}</button>`;
+}
+
+function luceHTML(c, room, d) {
+  const l = luce(c, room, d);
+  return l ? `<div class="dev-luce ${l.tipo}">${l.tipo === 'laser' ? '🔆' : '💡'} ${esc(l.testo)}</div>` : '';
+}
+function luceTesto(c, room, d) { const l = luce(c, room, d); return l ? l.testo : ''; }
+
+// Porta su cui ha senso tentare il probe HTTP: i TMS espongono la loro UI
+// sulla 9000, tutto il resto sulla 80. Una porta diversa dalla 161 scritta
+// nei dati è quella dell'interfaccia web e vince (es. TMS Giuli sulla 8600).
+function probePort(dev) {
+  if (dev.webPort) return dev.webPort;
+  return devType(dev.label)[0] === 'tms' ? '9000' : '';
+}
+
+// Indirizzo dell'interfaccia web di un TMS: quello standard sta sulla 9000
+// con il redirect a /tms/, gli altri (Giuli) rispondono alla radice.
+function tmsUrl(dev) {
+  const port = probePort(dev);
+  return `http://${dev.ip}:${port}/` + (port === '9000' ? '?redirect=/tms/' : '');
+}
+
+function parseRaw(raw, net) {
+  const cinemas = {};
+  // Firme già viste: una riga incollata due volte (stesso cinema, stessa
+  // sala, stesso dispositivo, stesso IP) sdoppiava tutto in card, popup e
+  // contatori senza che nulla lo segnalasse.
+  const visti = new Set();
+  raw.split('\n').forEach(line => {
+    line = line.trim();
+    if (!line || line.startsWith('//')) return;
+    const cols = line.split('\t');
+    // Riga coordinate: "Nome - Città - Coord\tlat,lng\tGEO"
+    if (cols[2] === 'GEO') {
+      const parts = cols[0].split(' - ');
+      if (parts.length < 2) return;
+      const name = parts[0].trim();
+      const city = parts[1].trim().replace(/\s*-\s*[A-Z]{2}$/,'').trim();
+      const key  = name + '|||' + city;
+      if (!cinemas[key]) cinemas[key] = { name, city, net, rooms:{} };
+      const [lat, lng] = (cols[1]||'').split(',').map(Number);
+      if (isNaN(lat) || isNaN(lng)) return;
+      const prec = cinemas[key].coords;
+      if (prec && (prec[0] !== lat || prec[1] !== lng)) {
+        console.warn(`parseRaw: ${name} (${city}) ha due righe GEO diverse, ` +
+          `vince l'ultima: ${prec} → ${[lat, lng]}`);
+      }
+      cinemas[key].coords = [lat, lng];
+      return;
+    }
+    if (!IP_RE.test((cols[1]||'').trim())) {
+      console.warn('parseRaw: riga ignorata (manca IP):', line);
+      return;
+    }
+    const full   = cols[0];
+    const ipPort = cols[1].trim();
+    const ip     = ipPort.replace(/:\d+$/,'');
+    // La porta scritta nei dati è quella del monitoraggio SNMP (161/UDP):
+    // la conserviamo solo come informazione, non ci si può fare un probe HTTP.
+    const snmpPort = (ipPort.match(/:(\d+)$/) || [])[1] || '';
+    const webPort  = snmpPort && snmpPort !== '161' ? snmpPort : '';
+    const parts = full.split(' - ');
+    if (parts.length < 2) return;
+    const name = parts[0].trim();
+    const city = parts[1].trim().replace(/\s*-\s*[A-Z]{2}$/,'').trim();
+    const room = (parts[2] ? parts[2].trim() : 'Dispositivi').replace(/^(Sala)\s+0*(\d+)$/, '$1 $2');
+    const dev  = parts.slice(3).join(' - ').trim() || 'Unità';
+    const key  = name + '|||' + city;
+    const firma = key + '|||' + room + '|||' + dev + '|||' + ip;
+    if (visti.has(firma)) {
+      console.warn('parseRaw: riga duplicata, ignorata:', line);
+      return;
+    }
+    visti.add(firma);
+    if (!cinemas[key]) cinemas[key] = { name, city, net, rooms:{} };
+    if (!cinemas[key].rooms[room]) cinemas[key].rooms[room] = [];
+    cinemas[key].rooms[room].push({ label:dev, ip, snmpPort, webPort, cinema:name, city });
+  });
+  const result = Object.values(cinemas).sort((a,b) => a.city.localeCompare(b.city));
+  result.forEach(c => Object.keys(c.rooms).forEach(r => {
+    c.rooms[r].sort((a,b) => {
+      const ta = devType(a.label)[0], tb = devType(b.label)[0];
+      const TYPE_ORDER = {proj:0,srv:1,aud:2,pc:3,tms:4,rtr:5};
+      const oa = TYPE_ORDER[ta]??9, ob = TYPE_ORDER[tb]??9;
+      if (oa !== ob) return oa - ob;
+      if (ta === 'proj') return modelYear(a.label) - modelYear(b.label);
+      return 0;
+    });
+  }));
+  return result;
+}
+
+function devType(label) {
+  if (/mikrotik|router/i.test(label))                          return ['rtr','ROUTER'];
+  if (/\btms\b/i.test(label))                                  return ['tms','TMS'];
+  if (/\bpc\b/i.test(label))                                   return ['pc','PC'];
+  if (/server|ims3000|dcp2000|cinecloud|doremi|qube|srv|showvault|alchemy|\bicmp\b|\bimb\b/i.test(label)) return ['srv','SERVER'];
+  if (/proiettore|barco|christie|nec|projector|dp2k|sp2k|dp4k|sp4k|cinemeccanica|dpc-/i.test(label)) return ['proj','PROIETT.'];
+  if (/processore audio|mixer|dolby|jbl|cp[0-9]|cpi[0-9]/i.test(label)) return ['aud','AUDIO'];
+  return ['proj','UNITÀ'];
+}
+
+// Anno di lancio commerciale per ogni modello — usato per ordinare "per tipo" e nelle sale
+// Fonte: press release CinemaCon / NAB / IBC / produttori
+const MODEL_YEAR = {
+  // ── AUDIO PROCESSORS ─────────────────────────────────────────
+  'cp55':      1986,
+  'cp650':     2002,
+  'cp65':      1991,
+  'cp45':      1996,
+  'cp500':     1998,
+  'cp750':     2009,
+  'cp850':     2012,
+  'cpi2000':   2018,
+  'cp950':     2019,
+  // ── SERVER / MEDIA BLOCK ─────────────────────────────────────
+  'dcp-2000':  2005,  'dcp2000':  2005,   // Doremi DCP-2000
+  'dcp-2k4':   2008,  'dcp2k4':   2008,   // Doremi DCP-2K4
+  'qube xp-d': 2012,  // Qube XP-D DCI server Series 2
+  'qube':      2005,
+  'showvault': 2011,
+  'cinecloud': 2013,
+  'icmp':      2014,  // Barco ICMP / Alchemy
+  'ims3000':   2017,  // Dolby IMS3000
+  'imb-s4':    2024,  // Christie IMB-S4
+  // ── PROJECTORS ───────────────────────────────────────────────
+  'cmc4':      2006,  // Cinemeccanica CMC4 D2
+  'nc2000':    2008,  // NEC NC2000C (DCI cert. 2008)
+  'nc2041l':   2017,  'nc3541l':  2017,  // NEC laser (Omnia Center)
+  'dp-2000':   2008,  'dp2000':   2008,  // Barco DP-2000
+  'dpc-80':    2010,  'dpc80':    2010,  // Cinemeccanica DPC-80
+  'cp2210':    2010,  // Christie CP2210
+  'dp2k-19b':  2012,  'dp4k-19b': 2012,
+  'dp2k-20c':  2013,  'dp2k-15c': 2013, 'dp2k-12c': 2013,
+  'dp2k-10s':  2013,  'dp2k-8s':  2013,
+  'dp2k-6e':   2015,
+  'sp4k-':     2019,  // Barco Series 4 (laser) — SP4K-B
+  'sp2k-':     2020,  // Cinionic SP2K Series 4 — SP2K-11S/9S/7S
+  'cp2406':    2024,  // Christie CineLife+ RBe
+  'cp2409':    2024,
+  'cp2411':    2024,
+};
+// Chiavi ordinate per lunghezza decrescente: la chiave più specifica vince
+// (es. 'cp650' deve essere testata prima di 'cp65', che ne è substring)
+const MODEL_YEAR_KEYS = Object.keys(MODEL_YEAR).sort((a,b) => b.length - a.length);
+function modelYear(label) {
+  const l = label.toLowerCase();
+  for (const k of MODEL_YEAR_KEYS) if (l.includes(k)) return MODEL_YEAR[k];
+  return 9999;
+}
+
+const MODEL_IMG = {
+  mikrotik: 'img/mikrotik.png',
+  cmc4:     'img/cmc4.jpg',
+  dp4k:     'img/dp4k.jpg',
+  icmp:     'img/icmp.jpg',
+  sp2k:     'img/sp2k.jpg',
+  sp_b:     'img/sp_b.png',
+  sp_c:     'img/sp_c.png',
+  dp2k_c:   'img/dp2k_c.jpg',
+  dp2k_s:   'img/dp2k_s.jpg',
+  dp2k_e:   'img/dp2k_e.jpg',
+  dp2000:   'img/dp2000.jpg',
+  ims3000:  'img/ims3000.jpg',
+  cinecloud: 'img/cinecloud.jpg',
+  cp45:      'img/cp45.jpg',
+  christie:    'img/christie.jpg',
+  cp2406rbe:   'img/cp2406rbe.png',
+  cp2411rbe:   'img/cp2411rbe.png',
+  imbs4:       'img/imbs4.png',
+  nec_nc2000c: 'img/nec_nc2000c.jpg',
+  dpc80:    'img/dpc80.jpg',
+  dcp2000:  'img/dcp2000.png',
+  dcp2k4:   'img/dcp2k4.png',
+  showvault:'img/showvault.jpg',
+  cp55:     'img/cp55.jpg',
+  cp65:     'img/cp65.webp',
+  cp500:    'img/cp500.jpg',
+  cp650:    'img/cp650.png',
+  cp750:    'img/cp750.jpg',
+  cp850:    'img/cp850.jpg',
+  cp950:    'img/cp950.jpg',
+  cpi2000:  'img/cpi2000.jpg',
+};
+
+function getModelImage(label) {
+  const l = label.toLowerCase();
+  if (/mikrotik|router/i.test(l))   return MODEL_IMG.mikrotik;
+  if (/cmc4/.test(l))               return MODEL_IMG.cmc4;
+  if (/dp4k/.test(l))               return MODEL_IMG.dp4k;
+  if (/sp4k-\d+b\b|sp2k-\d+b\b/.test(l)) return MODEL_IMG.sp_b;
+  if (/sp4k-\d+c\b|sp2k-\d+c\b/.test(l)) return MODEL_IMG.sp_c;
+  if (/sp2k/.test(l))               return MODEL_IMG.sp2k;
+  if (/dp2k-\d+c\b/.test(l))       return MODEL_IMG.dp2k_c;
+  if (/dp2k-\d+e\b/.test(l))       return MODEL_IMG.dp2k_e;
+  if (/dp2k-\d+b\b/.test(l))       return MODEL_IMG.dp4k;
+  if (/dp2k-\d+s[a-z]*/i.test(l))  return MODEL_IMG.dp2k_s;
+  if (/dp[-\s]?2000/.test(l))      return MODEL_IMG.dp2000;
+  if (/\bicmp\b/.test(l))           return MODEL_IMG.icmp;
+  if (/ims3000/.test(l))            return MODEL_IMG.ims3000;
+  if (/cinecloud/.test(l))          return MODEL_IMG.cinecloud;
+  if (/cp2411-?rbe/i.test(l))        return MODEL_IMG.cp2411rbe;
+  // CP2406 e CP2409 condividono lo stesso chassis: stessa foto
+  if (/cp240[69]-?rbe/i.test(l))     return MODEL_IMG.cp2406rbe;
+  if (/imb-?s4/i.test(l))            return MODEL_IMG.imbs4;
+  if (/christie|cp2210/i.test(l))    return MODEL_IMG.christie;
+  if (/nec|nc2000/i.test(l))        return MODEL_IMG.nec_nc2000c;
+  if (/dpc-?80/.test(l))            return MODEL_IMG.dpc80;
+  if (/dcp-?2k4/i.test(l))          return MODEL_IMG.dcp2k4;
+  if (/dcp2000/.test(l))            return MODEL_IMG.dcp2000;
+  if (/showvault/.test(l))          return MODEL_IMG.showvault;
+  if (/cp45\b/.test(l))             return MODEL_IMG.cp45;
+  if (/cp950/.test(l))              return MODEL_IMG.cp950;
+  if (/cp850/.test(l))              return MODEL_IMG.cp850;
+  if (/cp750/.test(l))              return MODEL_IMG.cp750;
+  if (/cp650/.test(l))              return MODEL_IMG.cp650;
+  if (/cp500\b/.test(l))            return MODEL_IMG.cp500;
+  if (/cp65\b/.test(l))             return MODEL_IMG.cp65;
+  if (/cp55\b/.test(l))             return MODEL_IMG.cp55;
+  if (/cpi2000/.test(l))            return MODEL_IMG.cpi2000;
+  return null;
+}
+
+// ── DATI PARSATI (una volta sola, all'avvio) ─────────────────
+const DATA = {
+  vpn:     parseRaw(RAW,        'vpn'),
+  offline: parseRaw(RAW_NOVPN,  'offline'),
+  estivi:  parseRaw(RAW_ESTIVI, 'estivi'),
+  portmap: parseRaw(RAW_PORTMAP, 'portmap'),
+};
+const ALL_CINEMAS = [...DATA.vpn, ...DATA.offline, ...DATA.portmap, ...DATA.estivi];
+// I colori si assegnano una volta sola su tutti i cinema: così lo stesso
+// cinema ha lo stesso colore in vista Cinema, Per tipo e Mappa.
+initColors(ALL_CINEMAS);
+// Dispositivi dei cinema VPN: base del contatore globale online/offline
+const VPN_KEYS = new Set(
+  DATA.vpn.flatMap(c => Object.values(c.rooms).flat().map(d => devKey(c, d.ip)))
+);
+
+// ── PING ─────────────────────────────────────────────────────
+const pingState = {};   // chiave dispositivo → 'ok' | 'err' | 'checking'
+const pingMs    = {};   // chiave dispositivo → latenza dell'ultima risposta
+
+function updateGlobalStatus() {
+  // Conta solo i dispositivi dei cinema VPN: pingState può contenere anche
+  // dispositivi pingati a mano nelle viste estivi/tutti
+  let online = 0, offline = 0, checking = 0;
+  VPN_KEYS.forEach(k => {
+    const s = pingState[k];
+    if (s === 'ok') online++;
+    else if (s === 'err') offline++;
+    else if (s === 'checking') checking++;
+  });
+  const unknown = VPN_KEYS.size - online - offline - checking;
+  const onEl  = document.getElementById('gs-online-count');
+  const offEl = document.getElementById('gs-offline-count');
+  const unkEl = document.getElementById('gs-unknown-count');
+  if(onEl)  onEl.textContent  = online;
+  if(offEl) offEl.textContent = offline;
+  if(unkEl) unkEl.textContent = unknown;
+}
+
+// Applica uno stato a tutti i pallini dello stesso dispositivo (lo stesso
+// dispositivo compare nella card, nell'header del cinema, nel popup mappa e
+// nella vista Per tipo): la chiave è cinema+IP, non l'IP.
+function setDotState(pk, state, title) {
+  document.querySelectorAll(`[data-pk="${CSS.escape(pk)}"]`).forEach(d => {
+    d.classList.remove('ok','err','checking');
+    if (state) d.classList.add(state);
+    if (title) d.title = title;
+  });
+}
+
+const PING_TIMEOUT = 3000;
+
+// Un dispositivo acceso che non offre una pagina web sulla porta del
+// controllo (porta chiusa, solo HTTPS con certificato non valido, come i
+// Barco Series 4 e gli ICMP) fa fallire la richiesta SUBITO; uno spento la
+// lascia andare in timeout. Un errore rapido però può avere anche altre
+// cause (VPN giù, browser che blocca): vale come "acceso" solo se nello
+// stesso momento il MikroTik del cinema risponde davvero.
+const FAST_FAIL_MS     = 1500;
+const ROUTER_FRESH_MS  = 60 * 1000;
+const ROUTER_OF = {};      // chiave cinema → {pk, ip} del suo MikroTik
+ALL_CINEMAS.forEach(c => {
+  const r = Object.values(c.rooms).flat().find(d => devType(d.label)[0] === 'rtr');
+  if (r) ROUTER_OF[cinemaKey(c)] = {pk: devKey(c, r.ip), ip: r.ip};
+});
+const _inFlight = {};      // pk → ping in corso
+const _pingAt   = {};      // pk → quando è arrivato l'ultimo esito
+
+function isRouterPk(pk) {
+  const r = ROUTER_OF[pk.slice(0, pk.lastIndexOf('|'))];
+  return !!r && r.pk === pk;
+}
+
+async function routerConfirms(pk) {
+  const r = ROUTER_OF[pk.slice(0, pk.lastIndexOf('|'))];
+  if (!r || r.pk === pk) return false;
+  if (_inFlight[r.pk]) await _inFlight[r.pk];
+  else if (!(pingState[r.pk] === 'ok' && Date.now() - (_pingAt[r.pk] || 0) < ROUTER_FRESH_MS))
+    await pingDevice(r.pk, r.ip, '');
+  return pingState[r.pk] === 'ok';
+}
+
+function pingDevice(pk, ip, port) {
+  if (!pk || !ip) return Promise.resolve(false);
+  if (_inFlight[pk]) return _inFlight[pk];
+  const p = _pingDevice(pk, ip, port).finally(() => { delete _inFlight[pk]; });
+  _inFlight[pk] = p;
+  return p;
+}
+
+async function _pingDevice(pk, ip, port) {
+  const prev = pingState[pk];
+  pingState[pk] = 'checking';
+  updateGlobalStatus();
+  setDotState(pk, 'checking', 'Verifica in corso…');
+  const t0 = performance.now();
+  const esito = await new Promise(res => {
+    const c = new AbortController();
+    const t = setTimeout(() => { c.abort(); res('timeout'); }, PING_TIMEOUT);
+    const path = port == 9000 ? '/?redirect=/tms/' : '';
+    fetch('http://' + ip + (port ? ':' + port : '') + path, { signal:c.signal, mode:'no-cors', cache:'no-store' })
+      .then(() => { clearTimeout(t); res('ok'); })
+      .catch(() => { clearTimeout(t); res(performance.now() - t0 < FAST_FAIL_MS ? 'rifiuta' : 'timeout'); });
+  });
+  const ms = Math.round(performance.now() - t0);
+  const ok = esito === 'ok' || (esito === 'rifiuta' && await routerConfirms(pk));
+  pingState[pk] = ok ? 'ok' : 'err';
+  _pingAt[pk] = Date.now();
+  if (ok) pingMs[pk] = ms; else delete pingMs[pk];
+  updateGlobalStatus();
+  setDotState(pk, ok ? 'ok' : 'err',
+    esito === 'ok' ? `✓ Risponde — ${ms} ms`
+    : ok ? `✓ Acceso — rifiuta la pagina web ma risponde in ${ms} ms`
+    : esito === 'rifiuta' && !isRouterPk(pk) ? '✗ Non verificabile: anche il MikroTik non risponde'
+    : esito === 'rifiuta' ? '✗ Non risponde (connessione rifiutata o bloccata)'
+    : `✗ Non risponde (timeout ${PING_TIMEOUT / 1000} s)`);
+  if (prev === 'ok' && !ok) {
+    const [nome, citta] = pk.split('|');
+    queueDownAlert(`${nome} (${citta}) — ${ip}`);
+  }
+  return ok;
+}
+
+// Quando cade un'intera rete i dispositivi smettono di rispondere tutti
+// insieme: un toast per ciascuno si sovrascriveva e restava visibile solo
+// l'ultimo. Si raccolgono per un attimo e si avvisa una volta sola.
+let _downQueue = [], _downTimer;
+function queueDownAlert(msg) {
+  _downQueue.push(msg);
+  clearTimeout(_downTimer);
+  _downTimer = setTimeout(() => {
+    const q = _downQueue; _downQueue = [];
+    if (q.length === 1) return showToast('ALERT', q[0] + ' non risponde', 'err', 8000);
+    const altri = q.length > 3 ? ` e altri ${q.length - 3}` : '';
+    showToast('ALERT', `${q.length} dispositivi non rispondono più: ` +
+      q.slice(0, 3).join(' · ') + altri, 'err', 12000);
+  }, 800);
+}
+
+// Ping a partire da un pallino nel DOM: tutte le informazioni stanno nei
+// data-attribute, così non serve interpolare nomi di cinema negli onclick.
+function pingFromEl(el) {
+  return pingDevice(el.dataset.pk, el.dataset.ip, el.dataset.port || '')
+    .then(ok => {
+      if (el.dataset.ck) { updateMapStatus(el.dataset.ck); updateCardHealth(el.dataset.ck); }
+      if (_cFilter === 'online') scheduleOnlineRefresh();
+      return ok;
+    });
+}
+
+// ── RICERCA ───────────────────────────────────────────────────
+// Le card nascoste usano la classe .hidden invece di style.display, così si
+// può sempre distinguere "nascosto dalla ricerca" da "nascosto da altro".
+function filterDevices(q) {
+  q = (q || '').toLowerCase().trim();
+  const match = el => !q || el.dataset.search.includes(q);
+  const soloProblemi = problemsActive();
+  const soloOnline = _cFilter === 'online';
+  applyOnlineRows(soloOnline);
+
+  let visibleCinema = 0;
+  document.querySelectorAll('.cinema-card[data-search]').forEach(card => {
+    const show = match(card) && (!soloProblemi || !!card.querySelector('.card-body .ping-dot.err'))
+      && (!soloOnline || !!card.querySelector('.card-body .ping-dot.ok:not([data-rtr])'));
+    card.classList.toggle('hidden', !show);
+    if (show) visibleCinema++;
+  });
+  document.querySelectorAll('.city-col[data-city]').forEach(col => {
+    col.classList.toggle('hidden', !col.querySelector('.cinema-card:not(.hidden)'));
+  });
+  // In vista ONLINE i riquadri in alto contano solo quello che risponde
+  if (soloOnline) {
+    const card = '#cinemasGrid .cinema-card:not(.hidden)';
+    document.getElementById('statCinema').textContent  = visibleCinema;
+    document.getElementById('statDevices').textContent =
+      document.querySelectorAll(card + ' .dev-row:not(.spento)').length;
+    document.getElementById('statRooms').textContent   =
+      [...document.querySelectorAll(card + ' .room-sep:not(.spento)')]
+        .filter(sep => sep.textContent.trim() !== 'Rete').length;
+  }
+
+  // Vista Per tipo: nascondi anche le intestazioni rimaste senza card e
+  // ricalcola i contatori di sezione su quello che si vede davvero.
+  const shown = {rtr:0, tms:0, srv:0, proj:0, aud:0};
+  document.querySelectorAll('.type-card[data-search]').forEach(card => {
+    const show = match(card);
+    card.classList.toggle('hidden', !show);
+    if (show) shown[card.closest('.model-group-cards').dataset.bucket]++;
+  });
+  document.querySelectorAll('.model-group-cards').forEach(wrap => {
+    const empty = !wrap.querySelector('.type-card:not(.hidden)');
+    wrap.classList.toggle('filtered-out', empty);
+    wrap.previousElementSibling.classList.toggle('filtered-out', empty);
+  });
+  Object.entries(shown).forEach(([b, n]) => {
+    const el = document.getElementById('count-' + b);
+    if (el) el.textContent = n + ' dispositivi';
+  });
+
+  const noRes = document.getElementById('noResults');
+  if (noRes) {
+    noRes.style.display = (q || soloProblemi || soloOnline) && visibleCinema === 0 ? '' : 'none';
+    noRes.textContent = soloOnline
+      ? (_autoPinging || !_lastAutoPing ? 'Verifica dei dispositivi in corso…'
+         : q ? `Nessun dispositivo online per "${q}"` : 'Nessun dispositivo risponde (sei nella VPN?)')
+      : soloProblemi
+      ? (q ? `Nessun dispositivo offline per "${q}"` : '✓ Nessun dispositivo offline')
+      : `Nessun risultato per "${q}"`;
+  }
+  filterMapMarkers(q);
+
+  const clear = document.getElementById('searchClear');
+  if (clear) clear.classList.toggle('show', !!q);
+  syncCityIndex();
+  syncTypeIndex();
+  saveUiState({q});
+}
+
+// La ricerca gira su ~600 card: un filo di debounce evita di rifare tutto a
+// ogni tasto premuto.
+let _searchTimer;
+function onSearchInput(v) {
+  clearTimeout(_searchTimer);
+  _searchTimer = setTimeout(() => filterDevices(v), 120);
+}
+
+function clearSearch() {
+  const input = document.getElementById('searchInput');
+  input.value = '';
+  filterDevices('');
+  input.focus();
+}
+
+// ── SOLO PROBLEMI ─────────────────────────────────────────────
+// Il contatore "offline" della barra di stato fa da interruttore: lascia
+// solo i cinema con almeno un dispositivo che non risponde. Vale solo dove
+// si pinga (VPN, al chiuso, tutti): sulle reti locali non c'è niente da
+// mostrare. L'elenco si riallinea a fine giro, non a ogni singolo ping,
+// così le card non saltano sotto il mouse.
+let _onlyProblems = false;
+function pingedFilter(f) { return ['vpn','online','chiuso','tutti'].includes(f); }
+function problemsActive() { return _onlyProblems && pingedFilter(_cFilter) && _cFilter !== 'online'; }
+
+// ── SOLO ONLINE ───────────────────────────────────────────────
+// Filtro ONLINE: cinema in VPN, ma di ogni cinema restano visibili solo i
+// dispositivi che hanno risposto all'ultimo controllo. I MikroTik non si
+// mostrano: si vedono solo le macchine di sala raggiungibili. Spariscono
+// anche le intestazioni di sala rimaste vuote e i cinema senza niente di
+// raggiungibile.
+function applyOnlineRows(attivo) {
+  const grid = document.getElementById('cinemasGrid');
+  if (grid) grid.classList.toggle('solo-online', attivo);
+  document.querySelectorAll('#cinemasGrid .card-body').forEach(body => {
+    let sep = null, visibili = 0;
+    const chiudi = () => { if (sep) sep.classList.toggle('spento', attivo && !visibili); };
+    [...body.children].forEach(el => {
+      if (el.classList.contains('room-sep')) { chiudi(); sep = el; visibili = 0; return; }
+      const on = !attivo || !!el.querySelector('.ping-dot.ok:not([data-rtr])');
+      el.classList.toggle('spento', !on);
+      if (on) visibili++;
+    });
+    chiudi();
+  });
+}
+
+// Le risposte arrivano una alla volta (una ogni ~80 ms durante il giro):
+// l'elenco si riallinea al massimo ogni 200 ms, così i dispositivi
+// compaiono man mano che rispondono. Prima il timer ripartiva a ogni
+// risposta e non scattava finché il giro non era finito.
+let _onlineTimer = null;
+function scheduleOnlineRefresh() {
+  if (_onlineTimer) return;
+  _onlineTimer = setTimeout(() => {
+    _onlineTimer = null;
+    filterDevices(document.getElementById('searchInput').value);
+  }, 200);
+}
+
+function toggleProblems(force) {
+  _onlyProblems = force === undefined ? !_onlyProblems : !!force;
+  const b = document.getElementById('problemsBtn');
+  if (b) b.setAttribute('aria-pressed', String(_onlyProblems));
+  filterDevices(document.getElementById('searchInput').value);
+  if (_onlyProblems) {
+    const v = document.getElementById('view-cinema');
+    if (v) v.scrollTop = 0;
+  }
+}
+
+// ── SALUTE DELLA CARD ────────────────────────────────────────
+// Badge nell'intestazione: a card chiusa è l'unico modo di sapere se dentro
+// c'è qualcosa che non risponde. Contano solo i pallini del corpo: il
+// MikroTik compare anche nell'intestazione e verrebbe contato due volte.
+function updateCardHealth(ck) {
+  const card = document.querySelector(`#cinemasGrid .cinema-card[data-ck="${CSS.escape(ck)}"]`);
+  if (!card) return;
+  const badge = card.querySelector('.health');
+  if (!badge) return;
+  const dots = card.querySelectorAll('.card-body [data-pk]');
+  let ok = 0, err = 0;
+  dots.forEach(d => { if (d.classList.contains('ok')) ok++; else if (d.classList.contains('err')) err++; });
+  badge.className = 'health' + (err ? ' err' : ok === dots.length && ok ? ' ok' : '');
+  badge.textContent = err ? `✗ ${err} offline` : ok === dots.length && ok ? '✓ tutto ok' : '';
+  badge.title = `${ok} rispondono, ${err} non rispondono, ${dots.length - ok - err} non verificati`;
+}
+
+// ── EXPORT ────────────────────────────────────────────────────
+// CSV ed Excel esportano le stesse colonne e ciascuno rispetta il filtro
+// della propria vista: quello che scarichi è quello che vedi.
+const EXPORT_COLS = ['Cinema','Città','Rete','Sala','Dispositivo','IP','Software','Luce','Stato'];
+const NET_LABEL = {vpn:'VPN', offline:'Altri', portmap:'Port mapping', estivi:'Estivo'};
+
+function exportRows(cinemas) {
+  const rows = [];
+  cinemas.forEach(c => {
+    Object.entries(c.rooms).forEach(([sala, devices]) => {
+      devices.forEach(d => rows.push([
+        c.name, c.city, NET_LABEL[c.net] || c.net, sala, d.label, d.ip, verTesto(c, d), luceTesto(c, sala, d),
+        pingState[devKey(c, d.ip)] || 'non verificato',
+      ]));
+    });
+  });
+  return rows;
+}
+
+function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a   = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ExcelJS pesa ~900 KB: si carica solo quando serve davvero.
+let _exceljsPromise;
+function loadExcelJS() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  if (!_exceljsPromise) {
+    _exceljsPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'vendor/exceljs.min.js';
+      s.onload  = () => resolve(window.ExcelJS);
+      s.onerror = () => { _exceljsPromise = null; reject(new Error('exceljs')); };
+      document.head.appendChild(s);
+    });
+  }
+  return _exceljsPromise;
+}
+
+async function downloadExcel() {
+  let ExcelJSLib;
+  try {
+    showToast('EXCEL', 'Preparazione del file…', 'info');
+    ExcelJSLib = await loadExcelJS();
+  } catch (e) {
+    return showToast('ERRORE', 'Libreria Excel non disponibile: usa l\'export CSV', 'err', 8000);
+  }
+  const wb = new ExcelJSLib.Workbook();
+  wb.creator = 'SIGRA FILM — Support Tool';
+  wb.created = new Date();
+  const ws = wb.addWorksheet('Dispositivi');
+
+  ws.columns = [
+    {header:'Cinema',      key:'cinema',      width:32},
+    {header:'Città',       key:'citta',       width:22},
+    {header:'Rete',        key:'rete',        width:10},
+    {header:'Sala',        key:'sala',        width:16},
+    {header:'Dispositivo', key:'dispositivo', width:32},
+    {header:'IP',          key:'ip',          width:22},
+    {header:'Software',    key:'software',    width:22},
+    {header:'Luce',        key:'luce',        width:22},
+    {header:'Stato',       key:'stato',       width:16},
+  ];
+
+  ws.getRow(1).eachCell(cell => {
+    cell.fill   = {type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3864'}};
+    cell.font   = {color:{argb:'FFFFFFFF'},bold:true,size:11};
+    cell.border = {bottom:{style:'thin',color:{argb:'FF4472C4'}}};
+    cell.alignment = {vertical:'middle'};
+  });
+  ws.getRow(1).height = 20;
+  ws.views = [{state:'frozen', ySplit:1}];
+  ws.autoFilter = {from:'A1', to:'I1'};
+
+  // Colore per categoria di dispositivo, non per etichetta esatta
+  const FILL = {proj:'FFFFB3B3', srv:'FFFFFF99', aud:'FFFFD580', tms:'FFD6E4FF', rtr:'FFE2E2E2'};
+
+  exportRows(getCinemasForTypeFilter()).forEach(r => {
+    const row  = ws.addRow(r);
+    const argb = FILL[devType(r[4])[0]];
+    if (argb) row.eachCell(cell => { cell.fill = {type:'pattern',pattern:'solid',fgColor:{argb}}; });
+  });
+
+  const buf = await wb.xlsx.writeBuffer();
+  saveBlob(new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
+    `dispositivi-${_tFilter}.xlsx`);
+}
+
+function exportCSV() {
+  let dati = exportRows(getCinemasForFilter(_cFilter));
+  if (_cFilter === 'online') dati = dati.filter(r => r[r.length - 1] === 'ok' && devType(r[4])[0] !== 'rtr');
+  const rows = [EXPORT_COLS, ...dati];
+  const csv  = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\r\n');
+  saveBlob(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}), `dispositivi-${_cFilter}.csv`);
+}
+
+// ── AUTO PING ────────────────────────────────────────────────
+// Id del pallino di stato dentro il marker: nome + città, altrimenti due
+// cinema omonimi finirebbero sullo stesso id e si sovrascriverebbero.
+function cinemaId(ck) {
+  return 'ms_' + ck.replace(/[^a-zA-Z0-9]/g,'_');
+}
+
+function updateMapStatus(ck) {
+  // Solo i pallini della vista Cinema: quelli nei popup mappa rispecchiano
+  // gli stessi dispositivi e li conterebbero due volte.
+  const allDots = [...document.querySelectorAll(
+    `#cinemasGrid .ping-dot[data-ck="${CSS.escape(ck)}"]`)];
+  if (!allDots.length) return;
+  const el = document.getElementById(cinemaId(ck));
+  if (!el) return;
+  el.className = 'cmarker-status';
+  // MikroTik non ancora online → nessun colore
+  const rtrDot = allDots.find(d => d.dataset.rtr === '1');
+  if (!rtrDot || !rtrDot.classList.contains('ok')) return;
+  // MikroTik online: conta solo dispositivi cinema (no router, no TMS)
+  const devDots = allDots.filter(d => !d.dataset.router);
+  const okCount = devDots.filter(d => d.classList.contains('ok')).length;
+  // Solo MikroTik online → rosso
+  if (okCount === 0)               { el.classList.add('err');     return; }
+  // Tutti i dispositivi online → verde
+  if (okCount === devDots.length)  { el.classList.add('ok');      return; }
+  // Alcuni sì, alcuni no → arancione
+  el.classList.add('partial');
+}
+
+function openCard(hdr) {
+  const card = hdr.closest('.cinema-card');
+  const opening = card.classList.contains('collapsed');
+  card.classList.toggle('collapsed');
+  hdr.setAttribute('aria-expanded', String(opening));
+  rememberCollapsed(card.dataset.ck, !opening);
+  if (opening) {
+    // Pinga i dispositivi mai verificati della card appena aperta
+    card.querySelectorAll('.ping-dot[data-pk]').forEach(dot => {
+      if (!pingState[dot.dataset.pk]) pingFromEl(dot);
+    });
+  }
+}
+
+let _autoPinging = false;
+let _lastAutoPing = 0;
+
+async function autoPing() {
+  if (_cFilter === 'offline' || _cFilter === 'estivi' || _cFilter === 'portmap') return;
+  if (_autoPinging) return;            // niente giri sovrapposti
+  _autoPinging = true;
+  const btn = document.getElementById('refreshBtn');
+  if (btn) { btn.classList.add('busy'); btn.disabled = true; }
+  try {
+    const seen = new Set();
+    const grid = document.getElementById('cinemasGrid');
+    const dots = [...(grid ? grid.querySelectorAll('[data-pk]') : [])].filter(d => {
+      if (['tutti','chiuso'].includes(_cFilter) && !d.dataset.ip.startsWith('10.')) return false;
+      if (seen.has(d.dataset.pk)) return false;
+      const card = d.closest('.cinema-card');
+      const isRouter = d.dataset.router === '1';
+      if (card && card.classList.contains('collapsed') && !isRouter && _cFilter !== 'online') return false;
+      seen.add(d.dataset.pk);
+      return true;
+    });
+    const pending = [];
+    for (let i = 0; i < dots.length; i++) {
+      if (i > 0) await new Promise(r => setTimeout(r, 80));
+      pending.push(pingFromEl(dots[i]));
+    }
+    await Promise.all(pending);
+    maybeWarnMixedContent(seen);
+  } finally {
+    _autoPinging = false;
+    _lastAutoPing = Date.now();
+    if (btn) { btn.classList.remove('busy'); btn.disabled = false; }
+    renderLastCheck();
+    if (problemsActive() || _cFilter === 'online') filterDevices(document.getElementById('searchInput').value);
+  }
+}
+
+// In HTTPS (es. GitHub Pages) il browser blocca le richieste http:// verso
+// gli IP privati (mixed content) e tutti i ping falliscono. Avvisa una sola
+// volta, e solo se nessun dispositivo ha risposto al giro automatico.
+let _mixedWarned = false;
+function maybeWarnMixedContent(checkedKeys) {
+  if (_mixedWarned || location.protocol !== 'https:' || !checkedKeys.size) return;
+  for (const k of checkedKeys) if (pingState[k] === 'ok') return;
+  _mixedWarned = true;
+  showToast('PING BLOCCATI?',
+    'Nessun dispositivo risponde: verifica di essere nella VPN e che il browser ' +
+    'consenta i contenuti http:// per questo sito (lucchetto → Impostazioni sito → ' +
+    'Contenuti non sicuri → Consenti)', 'err', 12000);
+}
+
+// ── COPIA IP ─────────────────────────────────────────────────
+function copyIP(ip, el) {
+  const done = () => {
+    const orig = el.dataset.ip;
+    el.classList.add('copied'); el.textContent = '✓ copiato';
+    setTimeout(() => { el.classList.remove('copied'); el.textContent = orig; }, 1500);
+  };
+  if (!navigator.clipboard) return showToast('ERRORE','Copia non disponibile','err');
+  navigator.clipboard.writeText(ip).then(done)
+    .catch(() => showToast('ERRORE','Copia non disponibile','err'));
+}
+
+// ── COSTRUISCE PULSANTI DISPOSITIVO ──────────────────────────
+function devBtnsHTML(dev) {
+  const {ip, label} = dev;
+  const [tc] = devType(label);
+  const copyBtn = `<button class="ip-btn" type="button" data-ip="${ip}" title="Copia ${ip}">${ip}</button>`;
+  // I Barco ICMP espongono la web UI in HTTPS sulla porta 43744
+  const webUrl  = /\bicmp\b/i.test(label) ? `https://${ip}:43744/` : `http://${ip}`;
+  const webBtn  = `<a class="proto-btn web" href="${webUrl}" target="_blank" rel="noopener" title="Apri interfaccia web">WEB</a>`;
+  const sshBtn  = (tc === 'srv' || tc === 'rtr')
+    ? `<a class="proto-btn ssh" href="ssh://${ip}" title="SSH">SSH</a>`
+    : '';
+  const vncBtn  = tc === 'srv'
+    ? `<a class="proto-btn vnc" href="vnc://${ip}" title="VNC">VNC</a>`
+    : '';
+  // Tra i processori audio, solo il CP950 ha interfaccia web
+  if (tc === 'aud') return (/cp950/i.test(label) ? webBtn : '') + copyBtn;
+  if (tc === 'pc')  return `<a class="proto-btn vnc" href="vnc://${ip}" title="VNC">VNC</a>` + copyBtn;
+  if (tc === 'tms') {
+    // SSH solo per il TMS standard: degli altri (Giuli) si conosce solo la web UI
+    const tmsSsh = dev.webPort ? '' : `<a class="proto-btn ssh" href="ssh://${ip}" title="SSH">SSH</a>`;
+    const tmsWeb = `<a class="proto-btn tms-web" href="${tmsUrl(dev)}" target="_blank" rel="noopener" title="Apri TMS porta ${probePort(dev)}">WEB</a>`;
+    return tmsSsh + tmsWeb + copyBtn;
+  }
+  return vncBtn + sshBtn + webBtn + copyBtn;
+}
+
+// ── ICONA DEL CINEMA ─────────────────────────────────────────
+// Stessa simbologia dei pulsanti filtro: scudo = dentro la VPN,
+// lucchetto aperto = rete locale non raggiungibile, sole = arena estiva.
+// Il ciak resta per i cinema al chiuso di cui non si conosce la rete
+// (è l'icona usata dalla mappa pubblica).
+const NET_ICON = {vpn:'🛡️', offline:'🔓', portmap:'🌐', estivi:'☀️'};
+function cinemaIcon(c) { return NET_ICON[c.net] || '🎬'; }
+const NET_TITLE = {vpn:'In VPN', offline:'Rete locale', portmap:'Port mapping: raggiungibile da internet con IP pubblico', estivi:'Arena estiva'};
+function netTitle(c) { return NET_TITLE[c.net] || ''; }
+
+// ── GOOGLE MAPS ───────────────────────────────────────────────
+// Percorso verso il cinema: da telefono apre l'app Google Maps già pronta
+// a partire. Usa le coordinate del cinema (le stesse della mappa), oppure
+// quelle della città se il cinema non ne ha.
+function mapsUrl(c) {
+  const ll = c.coords || {...COORDS_VPN, ...COORDS_OFFLINE, ...COORDS_ESTIVI}[c.city];
+  const dest = ll ? ll.join(',') : c.name + ', ' + c.city;
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest);
+}
+function mapsBtnHTML(c, cls) {
+  return `<a class="${cls || 'proto-btn maps'}" href="${mapsUrl(c)}" target="_blank" rel="noopener"`
+    + ` title="Apri il percorso per ${esc(c.name)} in Google Maps">MAPS</a>`;
+}
+
+// ── PALLINO DI STATO ─────────────────────────────────────────
+// Markup condiviso da vista Cinema, Per tipo e popup mappa. Tutte le
+// informazioni stanno nei data-attribute e il click è gestito in
+// delegazione: così non si interpolano nomi di cinema dentro gli onclick
+// (molti contengono apostrofi) e lo stato già noto viene ripristinato
+// quando la griglia si ricostruisce.
+function dotHTML(c, dev, cls) {
+  const [tc]  = devType(dev.label);
+  const pk    = devKey(c, dev.ip);
+  const st    = pingState[pk] || '';
+  const port  = probePort(dev);
+  const ms    = pingMs[pk];
+  const title = st === 'ok'  ? `✓ Risponde${ms != null ? ' — ' + ms + ' ms' : ''}`
+              : st === 'err' ? '✗ Non risponde'
+              : 'Clicca per verificare raggiungibilità';
+  return `<div class="${cls || 'ping-dot'}${st ? ' ' + st : ''}" role="button" tabindex="0"`
+    + ` data-pk="${esc(pk)}" data-ck="${esc(cinemaKey(c))}" data-ip="${dev.ip}"`
+    + ` data-cinema="${esc(c.name)}" data-city="${esc(c.city)}"`
+    + (port ? ` data-port="${port}"` : '')
+    + (tc === 'rtr' ? ' data-router="1" data-rtr="1"' : tc === 'tms' ? ' data-router="1"' : '')
+    + ` title="${title}" aria-label="Verifica ${esc(dev.label)} ${dev.ip}"></div>`;
+}
+
+// ── CINEMA GRID (condiviso da Dashboard e Offline) ────────────
+function buildCinemaGrid(cinemas, gridId, ids) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  let totalDevs = 0, totalRooms = 0;
+
+  const cityMap = new Map();
+  cinemas.forEach(c => {
+    if (!cityMap.has(c.city)) cityMap.set(c.city, []);
+    cityMap.get(c.city).push(c);
+  });
+
+  const buildCard = (c) => {
+    const color     = cinemaColor(c.name, c.city);
+    const rooms     = Object.entries(c.rooms);
+    const devCount  = rooms.reduce((s,[,r]) => s+r.length, 0);
+    totalDevs  += devCount;
+    totalRooms += rooms.filter(([r]) => r !== 'Rete').length;
+    const routerDev = rooms.flatMap(([,devs]) => devs).find(d => devType(d.label)[0] === 'rtr');
+    const tmsDevs   = rooms.flatMap(([,devs]) => devs).filter(d => devType(d.label)[0] === 'tms');
+    let roomsHTML = '';
+    rooms.forEach(([roomName, devices]) => {
+      roomsHTML += `<div class="room-sep">
+        <div class="room-sep-dot" style="background:${color}"></div>
+        <div class="room-sep-label">${esc(roomName)}</div>
+        <div class="room-sep-line"></div>
+      </div>`;
+      devices.forEach(d => {
+        roomsHTML += `<div class="dev-row">
+          ${dotHTML(c, d)}
+          <div class="dev-main"><div class="dev-name" title="${esc(d.label)}">${esc(d.label)}</div>${luceHTML(c, roomName, d)}${verHTML(c, d)}</div>
+          <div class="dev-btns">${devBtnsPubHTML(c, d)}</div>
+        </div>`;
+      });
+    });
+    const card = document.createElement('div');
+    const ck   = cinemaKey(c);
+    const collapsed = _state.collapsed.includes(ck);
+    card.className = 'cinema-card' + (collapsed ? ' collapsed' : '');
+    card.style.cssText = `background:${color}0d;border-color:${color}55`;
+    card.innerHTML = `
+      <div class="card-hdr" role="button" tabindex="0" aria-expanded="${!collapsed}" style="background:linear-gradient(135deg,${color}18,${color}10)">
+        <div class="card-title-block">
+          <div class="card-icon" style="background:${color}20;border-color:${color}55"
+            title="${netTitle(c)}">${cinemaIcon(c)}</div>
+          <div>
+            <div class="card-name">${esc(c.name)}</div>
+            <div class="card-city" style="color:${color}">📍 ${esc(c.city)}</div>
+            ${routerDev ? `<div class="card-rtr">
+              ${dotHTML(c, routerDev)}
+              <span>MikroTik&ensp;${routerDev.ip}</span>
+            </div>` : ''}
+            ${pubblicoHTML(c)}
+          </div>
+        </div>
+        <div class="card-actions">
+          ${mapsBtnHTML(c)}
+          ${tmsDevs.map(t => `<a class="proto-btn tms-web" href="${tmsUrl(t)}" target="_blank" rel="noopener" title="Apri ${esc(t.label)}">${tmsDevs.length > 1 ? esc(t.label) : 'TMS'}</a>`).join('')}
+          <span class="health"></span>
+          <span class="tag" style="color:${color};border-color:${color}44">${devCount} host</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">${roomsHTML}</div>`;
+    card.dataset.search = [c.name, c.city,
+      ...rooms.flatMap(([rn,devs]) => [rn, ...devs.map(d => d.label+' '+d.ip+' '+verTesto(c, d)+' '+luceTesto(c, rn, d))])
+    ].join(' ').toLowerCase();
+    card.dataset.city = c.city;
+    card.dataset.ck   = ck;
+    return card;
+  };
+
+  cityMap.forEach((cityCinemas, city) => {
+    const col = document.createElement('div');
+    col.className = 'city-col';
+    col.dataset.city = city;
+    const hdr = document.createElement('div');
+    hdr.className = 'city-col-hdr';
+    hdr.innerHTML = `<div class="city-col-hdr-line"></div><span class="city-col-hdr-label">📍 ${esc(city)}</span><div class="city-col-hdr-line"></div>`;
+    col.appendChild(hdr);
+    const wrap = document.createElement('div');
+    wrap.className = 'cinema-cards';
+    cityCinemas.forEach(c => wrap.appendChild(buildCard(c)));
+    col.appendChild(wrap);
+    col.dataset.search = cityCinemas.flatMap(c =>
+      [c.name, c.city, ...Object.entries(c.rooms).flatMap(([rn,devs]) => [rn, ...devs.map(d => d.label+' '+d.ip)])]
+    ).join(' ').toLowerCase();
+    grid.appendChild(col);
+  });
+
+  document.getElementById(ids.cinema).textContent  = cinemas.length;
+  document.getElementById(ids.devices).textContent = totalDevs;
+  document.getElementById(ids.rooms).textContent   = totalRooms;
+  // Lo stato dei ping sopravvive alla ricostruzione della griglia
+  cinemas.forEach(c => updateCardHealth(cinemaKey(c)));
+}
+
+// L'orario in testata è quello dell'ultimo giro di ping: prima era l'ora
+// in cui era stata disegnata la griglia, che non diceva niente sullo stato.
+function renderLastCheck() {
+  const el = document.getElementById('lastUpdate');
+  if (!el) return;
+  if (!pingedFilter(_cFilter)) { el.textContent = 'rete locale · niente ping'; return; }
+  if (!_lastAutoPing) { el.textContent = 'controllo in corso…'; return; }
+  el.textContent = 'ultimo controllo ' +
+    new Date(_lastAutoPing).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
+  el.title = new Date(_lastAutoPing).toLocaleString('it-IT');
+}
+
+// ── PER TIPO ──────────────────────────────────────────────────
+let _tFilter = 'tutti';
+
+function setTypeFilter(f) {
+  _tFilter = f;
+  setActiveBtn('tf-', f);
+  saveUiState({tFilter: f});
+  buildByType();
+  buildTypeIndex();
+  filterDevices(document.getElementById('searchInput').value);
+}
+
+// Cinema mostrati dalla vista Per tipo (e quindi esportati nell'Excel)
+function getCinemasForTypeFilter() {
+  if (_tFilter === 'vpn')     return DATA.vpn;
+  if (_tFilter === 'offline') return DATA.offline;
+  if (_tFilter === 'estivi')  return DATA.estivi;
+  if (_tFilter === 'portmap') return DATA.portmap;
+  if (_tFilter === 'chiuso')  return [...DATA.vpn, ...DATA.offline, ...DATA.portmap];
+  return ALL_CINEMAS;
+}
+
+function buildByType() {
+  const vpnList    = DATA.vpn;
+  const novpnList  = DATA.offline;
+  const estiviList = DATA.estivi;
+  const grids = {
+    rtr:  document.getElementById('grid-rtr'),
+    tms:  document.getElementById('grid-tms'),
+    srv:  document.getElementById('grid-srv'),
+    proj: document.getElementById('grid-proj'),
+    aud:  document.getElementById('grid-aud'),
+  };
+  Object.values(grids).forEach(g => { if(g) g.innerHTML = ''; });
+
+  // Collect: modelMap[bucket][normalizedLabel] = [{cinema, city, room, ip, label, novpn?}]
+  const modelMap = {rtr:{}, tms:{}, srv:{}, proj:{}, aud:{}};
+  const addToMap = (cinemaList, novpn=false, estate=false) => {
+    cinemaList.forEach(c => {
+      Object.entries(c.rooms).forEach(([room, devices]) => {
+        devices.forEach(d => {
+          const [tc] = devType(d.label);
+          if (tc === 'pc') return;
+          if (tc === 'rtr' && novpn) return;
+          const buckets = (tc in modelMap) ? [tc] : ['proj'];
+          const key = d.label
+            .replace(/\s+e\s+(icmp|server)\b.*/i, '')
+            .replace(/^(proiettore|server)\s+/gi, '')
+            .trim() || d.label;
+          buckets.forEach(b => {
+            if (!modelMap[b][key]) modelMap[b][key] = [];
+            modelMap[b][key].push({cinema: c.name, city: c.city, net: c.net, room, ip: d.ip, label: d.label, webPort: d.webPort, novpn, estate});
+          });
+        });
+      });
+    });
+  };
+  if (_tFilter === 'vpn' || _tFilter === 'tutti' || _tFilter === 'chiuso')    addToMap(vpnList,    false, false);
+  if (_tFilter === 'offline' || _tFilter === 'tutti' || _tFilter === 'chiuso') addToMap(novpnList,  true,  false);
+  if (_tFilter === 'portmap' || _tFilter === 'tutti' || _tFilter === 'chiuso') addToMap(DATA.portmap, true, false);
+  if (_tFilter === 'estivi' || _tFilter === 'tutti')                           addToMap(estiviList, true,  true);
+
+  const counts = {rtr:0, tms:0, srv:0, proj:0, aud:0};
+  Object.entries(modelMap).forEach(([bucket, models]) => {
+    const grid = grids[bucket];
+    if (!grid) return;
+    const sortedLabels = Object.keys(models).sort((a,b) =>
+      (modelYear(a) - modelYear(b)) || a.localeCompare(b)
+    );
+    sortedLabels.forEach(label => {
+      const entries = models[label];
+      counts[bucket] += entries.length;
+
+      // Model group header
+      const imgUrl = getModelImage(label);
+      const hdr = document.createElement('div');
+      hdr.className = 'model-group-header';
+      hdr.setAttribute('role', 'button');
+      hdr.setAttribute('tabindex', '0');
+      hdr.setAttribute('aria-expanded', 'true');
+      hdr.dataset.bucket = bucket;
+      const imgWhite = imgUrl === MODEL_IMG.sp_b || imgUrl === MODEL_IMG.nec_nc2000c;
+      // entries sono dispositivi, non cinema: un modello può essere presente
+      // in più sale dello stesso cinema
+      const nCinema = new Set(entries.map(e => e.cinema + '|' + e.city)).size;
+      hdr.innerHTML = `${imgUrl ? `<img class="mgh-img${imgWhite?' white-bg':''}" src="${imgUrl}" alt="" onerror="this.style.display='none'" loading="lazy">` : ''}<span class="mgh-label">${esc(label)}</span><span class="mgh-count">${entries.length} in ${nCinema} cinema</span><div class="mgh-line"></div><span class="mgh-chevron" aria-hidden="true">▼</span>`;
+      grid.appendChild(hdr);
+
+      // Cards container (collapsible)
+      const cardsWrap = document.createElement('div');
+      cardsWrap.className = 'model-group-cards';
+      cardsWrap.dataset.bucket = bucket;
+      hdr.addEventListener('click', () => {
+        const collapsed = hdr.classList.toggle('collapsed');
+        hdr.setAttribute('aria-expanded', String(!collapsed));
+        cardsWrap.classList.toggle('hidden', collapsed);
+        spyType();
+      });
+      hdr.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hdr.click(); }
+      });
+
+      // One card per cinema/sala
+      entries.forEach(e => {
+        const color = cinemaColor(e.cinema, e.city);
+        const card = document.createElement('div');
+        card.className = 'type-card';
+        card.style.cssText = `background:${color}0d;border-color:${color}44`;
+        card.innerHTML = `
+          <div class="tc-cinema" title="${esc(e.cinema + ' — ' + e.city)}">${esc(e.cinema)}${e.estate ? ' <span style="font-size:9px;opacity:.5;font-weight:400">· estate</span>' : e.net === 'portmap' ? ' <span style="font-size:9px;opacity:.5;font-weight:400">· port mapping</span>' : e.novpn ? ' <span style="font-size:9px;opacity:.5;font-weight:400">· locale</span>' : ''}</div>
+          <div class="tc-name" title="${esc(e.room)}">${esc(e.room)}</div>
+          ${luceHTML({name:e.cinema, city:e.city}, e.room, e)}
+          ${verHTML({name:e.cinema, city:e.city, net:e.net}, e)}
+          <div class="tc-btns">
+            ${dotHTML({name:e.cinema, city:e.city, net:e.net}, e, 'tc-ping')}
+            ${e.novpn ? '' : devBtnsHTML(e)}
+          </div>`;
+        card.dataset.search = [e.cinema, e.city, e.room, e.label, e.ip,
+          verTesto({name:e.cinema, city:e.city, net:e.net}, e),
+          luceTesto({name:e.cinema, city:e.city}, e.room, e)].join(' ').toLowerCase();
+        cardsWrap.appendChild(card);
+      });
+      grid.appendChild(cardsWrap);
+    });
+  });
+
+  document.getElementById('count-rtr').textContent  = counts.rtr  + ' dispositivi';
+  document.getElementById('count-tms').textContent  = counts.tms  + ' dispositivi';
+  document.getElementById('count-srv').textContent  = counts.srv  + ' dispositivi';
+  document.getElementById('count-proj').textContent = counts.proj + ' dispositivi';
+  document.getElementById('count-aud').textContent  = counts.aud  + ' dispositivi';
+}
+
+// ── MAP ───────────────────────────────────────────────────────
+function buildPopupHTML(c) {
+  const color    = cinemaColor(c.name, c.city);
+  const devCount = Object.values(c.rooms).flat().length;
+
+  // Stessi pallini e stessi pulsanti della vista Cinema: una sola fonte di
+  // verità, così il TMS viene pingato sulla 9000 anche da qui e i processori
+  // audio senza web UI non mostrano un tasto WEB che non porta da nessuna parte.
+  let devRows = '';
+  Object.entries(c.rooms).forEach(([room, devices]) => {
+    devRows += `<div class="popup-room-lbl">${esc(room)}</div>`;
+    devices.forEach(d => {
+      devRows += `<div class="popup-dev-row">
+        ${dotHTML(c, d)}
+        <div class="dev-main"><div class="pdev-name" title="${esc(d.label)}">${esc(d.label)}</div>${luceHTML(c, room, d)}${verHTML(c, d)}</div>
+        <div class="pdev-btns">${devBtnsPubHTML(c, d)}</div>
+      </div>`;
+    });
+  });
+
+  return `<div style="background:${color}0d;border-radius:13px;overflow:hidden">
+    <div class="popup-rb" style="background:${color}"></div>
+    <div class="popup-hdr" style="background:${color}12">
+      <div class="popup-ico" style="background:${color}20;border-color:${color}55">${cinemaIcon(c)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="popup-title">${esc(c.name)}</div>
+        <div class="popup-city" style="color:${color}">📍 ${esc(c.city)}</div>
+        ${pubblicoHTML(c)}
+        <div class="popup-badges">
+          <span class="pbadge" style="color:${color};border-color:${color}55">${devCount} host</span>
+          ${mapsBtnHTML(c, 'pbadge maps')}
+          <span class="pbadge" style="color:var(--text2);border-color:var(--border)">${Object.keys(c.rooms).filter(r => r !== 'Rete').length} sale</span>
+        </div>
+      </div>
+    </div>
+    <div class="popup-devs">${devRows}</div>
+  </div>`;
+}
+
+// ── COORDS ───────────────────────────────────────────────────
+// Per aggiungere un nuovo cinema: aggiungi 'Città':[lat,lng] qui sotto.
+// Città non presenti appariranno al centro della Toscana come fallback.
+const COORDS_VPN     = SIGRA_COORDS.vpn;
+const COORDS_OFFLINE = SIGRA_COORDS.offline;
+const COORDS_ESTIVI  = SIGRA_COORDS.estivi;
+
+// ── LEAFLET MAP (condiviso da Mappa VPN e Mappa offline) ──────
+async function buildLeafletMap(cinemas, {mapId, windowKey, statCinema, statHost, coords, showStatus=false}) {
+  // L'attribuzione dei tile è richiesta dal provider: control compatto, senza
+  // il "Leaflet" in testa.
+  const map = L.map(mapId,{center:[43.5,11.2],zoom:9,zoomControl:false,
+    attributionControl:false});
+  window[windowKey] = map;
+  // Il control va aggiunto prima del basemap: Leaflet aggancia la rimozione
+  // dell'attribuzione solo ai layer aggiunti dopo di lui, altrimenti quella
+  // del provider abbandonato resterebbe scritta.
+  L.control.attribution({position:'bottomleft', prefix:false}).addTo(map);
+  addBasemap(map);
+  L.control.zoom({position:'bottomright'}).addTo(map);
+  if (!window._leafletStyleDone) {
+    window._leafletStyleDone = true;
+    const s = document.createElement('style');
+    s.textContent='.leaflet-tooltip{background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important}';
+    document.head.appendChild(s);
+  }
+
+  document.getElementById(statCinema).textContent = cinemas.length;
+  document.getElementById(statHost).textContent   = cinemas.reduce((s,c)=>s+Object.values(c.rooms).flat().length,0);
+
+  // Niente raggruppamento a numeri: i marker si vedono tutti, anche quando
+  // si sovrappongono. Chi cerca un cinema preciso ingrandisce e li separa.
+  const marker_layer = L.layerGroup();
+  const voci = _mapMarkers[mapId] = {layer: marker_layer, cinemas, items: []};
+
+  for (let i=0; i<cinemas.length; i++) {
+    const c=cinemas[i], color=cinemaColor(c.name, c.city);
+    const [lat,lng]=c.coords||coords[c.city]||[43.5,11.2];
+    const statusHtml = showStatus ? `<div class="cmarker-status" id="${cinemaId(cinemaKey(c))}"></div>` : '';
+    const icon=L.divIcon({
+      html:`<div class="cmarker" style="background:${color}20;border-color:${color};box-shadow:0 0 16px ${color}80"><div class="cmarker-inner">${cinemaIcon(c)}</div>${statusHtml}</div>`,
+      className:'',iconSize:[40,40],iconAnchor:[20,40],popupAnchor:[0,-46]
+    });
+    const marker=L.marker([lat,lng],{icon});
+    const popup=L.popup({closeButton:false,autoClose:false,closeOnClick:false}).setContent(buildPopupHTML(c));
+    marker.bindPopup(popup);
+    let ct;
+    marker.on('mouseover',()=>{clearTimeout(ct);marker.openPopup()});
+    marker.on('mouseout', ()=>{ct=setTimeout(()=>marker.closePopup(),300)});
+    marker.on('popupopen',()=>{
+      const el=marker.getPopup().getElement(); if(!el) return;
+      // Il contenuto del popup entra nel DOM solo all'apertura: riallinea i
+      // pallini allo stato corrente, che vive in pingState e non nel DOM.
+      el.querySelectorAll('[data-pk]').forEach(dot=>{
+        const st = pingState[dot.dataset.pk];
+        dot.classList.remove('ok','err','checking');
+        if (st) dot.classList.add(st);
+        const ms = pingMs[dot.dataset.pk];
+        if (st === 'ok')  dot.title = '✓ Risponde' + (ms != null ? ` — ${ms} ms` : '');
+        if (st === 'err') dot.title = '✗ Non risponde';
+      });
+      el.addEventListener('mouseenter',()=>clearTimeout(ct));
+      el.addEventListener('mouseleave',()=>{ct=setTimeout(()=>marker.closePopup(),300)});
+    });
+    marker.bindTooltip(
+      `<span style="font-family:'Share Tech Mono',monospace;font-size:12px;color:${color};background:rgba(7,9,14,0.95);border:1px solid ${color}55;padding:4px 11px;border-radius:5px;white-space:nowrap;font-weight:700">${esc(c.name)}</span>`,
+      {permanent:true,direction:'top',offset:[0,-42],opacity:1,className:'cinema-tooltip'}
+    );
+    marker_layer.addLayer(marker);
+    voci.items.push({marker, ck: cinemaKey(c), search: [c.name, c.city,
+      ...Object.entries(c.rooms).flatMap(([rn,devs]) => [rn, ...devs.map(d => d.label+' '+d.ip)])
+    ].join(' ').toLowerCase()});
+  }
+  map.addLayer(marker_layer);
+  filterMapMarkers(document.getElementById('searchInput').value.toLowerCase().trim());
+  // I pallini di stato esistono solo dopo che i marker sono nel DOM
+  if (showStatus) cinemas.forEach(c => updateMapStatus(cinemaKey(c)));
+}
+
+// La ricerca vale anche sulla mappa: restano solo i marker dei cinema che
+// corrispondono e, se ne resta qualcuno, la mappa ci si centra sopra.
+const _mapMarkers = {};   // mapId → {layer, cinemas, items:[{marker, ck, search}]}
+function filterMapMarkers(q) {
+  Object.entries(_mapMarkers).forEach(([mapId, m]) => {
+    const visibili = [];
+    m.items.forEach(it => {
+      const show = !q || it.search.includes(q);
+      const presente = m.layer.hasLayer(it.marker);
+      if (show) visibili.push(it.marker);
+      if (show && !presente) {
+        m.layer.addLayer(it.marker);
+        // L'icona viene ricreata: il pallino di stato va ricalcolato
+        updateMapStatus(it.ck);
+      } else if (!show && presente) m.layer.removeLayer(it.marker);
+    });
+    if (mapId === 'map-' + _mFilter) {
+      const tot = m.items.length;
+      document.getElementById('msb-cinema').textContent = q ? `${visibili.length}/${tot}` : tot;
+      const map = window['_map_' + _mFilter];
+      // Solo a mappa visibile: nascosta, Leaflet non ne conosce le dimensioni
+      const aVista = document.getElementById('view-mappa').classList.contains('active');
+      if (q && visibili.length && map && aVista) {
+        map.fitBounds(L.featureGroup(visibili).getBounds().pad(0.3), {maxZoom: 13});
+      }
+    }
+  });
+}
+
+// ── INDICE CITTÀ ──────────────────────────────────────────────
+// Elenco fisso nella fascia sinistra: resta fermo mentre si scorre, porta
+// alla città cliccata ed evidenzia quella che si sta guardando.
+function buildCityIndex(cinemas) {
+  const list = document.getElementById('cityIndexList');
+  if (!list) return;
+  const conteggio = new Map();
+  cinemas.forEach(c => conteggio.set(c.city, (conteggio.get(c.city) || 0) + 1));
+  list.innerHTML = '';
+  conteggio.forEach((n, city) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ci-item';
+    b.dataset.city = city;
+    b.title = `${city} — ${n} cinema`;
+    b.innerHTML = `<span class="ci-name">${esc(city)}</span><span class="ci-count">${n}</span>`;
+    list.appendChild(b);
+  });
+  spyCity();
+}
+
+function scrollToCity(city) {
+  const col = document.querySelector(
+    `#cinemasGrid .city-col[data-city="${CSS.escape(city)}"]`);
+  if (!col) return;
+  // Lo scorrimento morbido su un salto lungo (l'elenco completo supera i
+  // 30.000px) impiega secondi: oltre una schermata e mezza si va diretti.
+  const lontano = Math.abs(col.getBoundingClientRect().top) > innerHeight * 1.5;
+  col.scrollIntoView({behavior: lontano ? 'auto' : 'smooth', block:'start'});
+  setActiveCity(city);
+}
+
+function setActiveCity(city) {
+  // Solo le voci dell'indice città: '.ci-item' da solo prendeva anche
+  // quelle dell'indice dispositivi e ne cancellava l'evidenziazione.
+  document.querySelectorAll('#cityIndexList .ci-item').forEach(b => {
+    const attiva = b.dataset.city === city;
+    if (attiva && !b.classList.contains('active')) b.scrollIntoView({block:'nearest'});
+    b.classList.toggle('active', attiva);
+  });
+}
+
+// Evidenzia nell'indice la città in cima a quello che si sta guardando.
+let _spyPending = false;
+function spyCity() {
+  if (_spyPending) return;
+  _spyPending = true;
+  requestAnimationFrame(() => {
+    _spyPending = false;
+    const cols = [...document.querySelectorAll(
+      '#cinemasGrid .city-col[data-city]:not(.hidden)')];
+    if (!cols.length) return setActiveCity(null);
+    let corrente = cols[0];
+    for (const c of cols) {
+      if (c.getBoundingClientRect().top <= 140) corrente = c; else break;
+    }
+    setActiveCity(corrente.dataset.city);
+  });
+}
+
+// Nasconde dall'indice le città che la ricerca ha svuotato.
+function syncCityIndex() {
+  document.querySelectorAll('#cityIndexList .ci-item').forEach(b => {
+    const col = document.querySelector(
+      `#cinemasGrid .city-col[data-city="${CSS.escape(b.dataset.city)}"]`);
+    b.classList.toggle('hidden', !col || col.classList.contains('hidden'));
+  });
+  spyCity();
+}
+
+// ── INDICE DISPOSITIVI (vista Per tipo) ───────────────────────
+// Stesso meccanismo dell'indice città: le sezioni fanno da intestazione e
+// sotto ognuna ci sono i modelli, che portano al gruppo corrispondente.
+function buildTypeIndex() {
+  const list = document.getElementById('typeIndexList');
+  if (!list) return;
+  list.innerHTML = '';
+  let n = 0;
+  document.querySelectorAll('#view-bytype .type-section').forEach(sez => {
+    const gruppi = [...sez.querySelectorAll('.model-group-header')];
+    if (!gruppi.length) return;
+    const tit = document.createElement('div');
+    tit.className = 'ci-sez';
+    tit.textContent = sez.querySelector('.type-title').textContent;
+    tit.dataset.sezione = '1';
+    list.appendChild(tit);
+    gruppi.forEach(g => {
+      if (!g.id) g.id = 'mg' + (++n);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ci-item ci-sotto';
+      b.dataset.target = g.id;
+      const etichetta = g.querySelector('.mgh-label').textContent;
+      const conto = (g.querySelector('.mgh-count').textContent.match(/^\d+/) || [''])[0];
+      b.title = etichetta;
+      b.innerHTML = `<span class="ci-name">${esc(etichetta)}</span><span class="ci-count">${esc(conto)}</span>`;
+      list.appendChild(b);
+    });
+  });
+  spyType();
+}
+
+function scrollToTarget(id, contenitore) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const lontano = Math.abs(el.getBoundingClientRect().top) > innerHeight * 1.5;
+  el.scrollIntoView({behavior: lontano ? 'auto' : 'smooth', block:'start'});
+  setActiveTarget(id);
+}
+
+function setActiveTarget(id) {
+  document.querySelectorAll('#typeIndexList .ci-item').forEach(b => {
+    const attiva = b.dataset.target === id;
+    if (attiva && !b.classList.contains('active')) b.scrollIntoView({block:'nearest'});
+    b.classList.toggle('active', attiva);
+  });
+}
+
+let _spyTypePending = false;
+function spyType() {
+  if (_spyTypePending) return;
+  _spyTypePending = true;
+  requestAnimationFrame(() => {
+    _spyTypePending = false;
+    const gruppi = [...document.querySelectorAll(
+      '#view-bytype .model-group-header:not(.filtered-out)')];
+    if (!gruppi.length) return setActiveTarget(null);
+    let corrente = gruppi[0];
+    for (const g of gruppi) {
+      if (g.getBoundingClientRect().top <= 160) corrente = g; else break;
+    }
+    setActiveTarget(corrente.id);
+  });
+}
+
+// Nasconde dall'indice i modelli svuotati dalla ricerca, e con loro le
+// sezioni rimaste senza modelli.
+function syncTypeIndex() {
+  const list = document.getElementById('typeIndexList');
+  if (!list) return;
+  let sezione = null, vuota = true;
+  [...list.children].forEach(el => {
+    if (el.dataset.sezione) {
+      if (sezione) sezione.classList.toggle('hidden', vuota);
+      sezione = el; vuota = true;
+      return;
+    }
+    const g = document.getElementById(el.dataset.target);
+    const fuori = !g || g.classList.contains('filtered-out');
+    el.classList.toggle('hidden', fuori);
+    if (!fuori) vuota = false;
+  });
+  if (sezione) sezione.classList.toggle('hidden', vuota);
+  spyType();
+}
+
+// ── FILTER HELPERS ────────────────────────────────────────────
+const FILTERS = ['vpn','online','offline','portmap','estivi','chiuso','tutti'];
+
+// ── TMS GIULI ─────────────────────────────────────────────────
+// Cinema con il TMS Giuli: quelli che nei dati hanno un dispositivo
+// "TMS Giuli". Per aggiungerne uno basta la riga nel suo blocco di dati.
+const hasGiuli = c => Object.values(c.rooms).flat().some(d => /\bgiuli\b/i.test(d.label));
+const GIULI_CINEMAS = ALL_CINEMAS.filter(hasGiuli).sort((a,b) => a.city.localeCompare(b.city));
+const saleDi = c => Object.keys(c.rooms).filter(r => r !== 'Rete');
+
+// Pagina "Giuli": un riquadro per cinema con il link al Giuli, il suo
+// stato e le sale che gestisce.
+function buildGiuli() {
+  const list = document.getElementById('giuliList');
+  if (!list) return;
+  let sale = 0;
+  list.innerHTML = GIULI_CINEMAS.map(c => {
+    const giuli = Object.values(c.rooms).flat().filter(d => /\bgiuli\b/i.test(d.label));
+    const nomi = saleDi(c); sale += nomi.length;
+    return `<div class="giuli-card">
+      <div class="giuli-top">
+        <div class="card-icon" title="${netTitle(c)}">${cinemaIcon(c)}</div>
+        <div><div class="giuli-name">${esc(c.name)}</div><div class="giuli-city">📍 ${esc(c.city)}</div></div>
+        <div class="dev-btns">${giuli.map(d => dotHTML(c, d) + devBtnsHTML(d)).join('')}${mapsBtnHTML(c)}</div>
+      </div>
+      <div class="giuli-sale"><span class="giuli-n">${nomi.length} ${nomi.length === 1 ? 'sala' : 'sale'}</span>
+        ${nomi.map(n => `<span class="tag">${esc(n)}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('giuliSummary').textContent =
+    `${GIULI_CINEMAS.length} cinema · ${sale} sale`;
+}
+
+// Entrando nella pagina si verificano i Giuli raggiungibili (quelli in VPN)
+function pingGiuli() {
+  document.querySelectorAll('#giuliList [data-pk]').forEach(d => {
+    if (d.dataset.ip.startsWith('10.') && !pingState[d.dataset.pk]) pingFromEl(d);
+  });
+}
+const _VIEWS  = ['cinema','mappa','bytype','giuli'];
+const _VIEW_LABELS = {cinema:'Cinema', mappa:'Mappa', bytype:'Per tipo', giuli:'Giuli'};
+
+let _cFilter = 'vpn', _mFilter = 'vpn';
+const _mapBuilt = {};
+
+// ── STATO PERSISTENTE ────────────────────────────────────────
+// Vista, filtri, ricerca e card chiuse sopravvivono al reload; l'hash
+// dell'URL rende condivisibile esattamente quello che si sta guardando
+// (es. #view=cinema&f=offline&q=flora).
+const LS_KEY = 'sigra-support-tool/v1';
+const _state = {view:'cinema', cFilter:'vpn', mFilter:'vpn', tFilter:'tutti', q:'', collapsed:[]};
+
+function loadUiState() {
+  try { Object.assign(_state, JSON.parse(localStorage.getItem(LS_KEY)) || {}); } catch (e) {}
+  // L'hash vince sullo stato salvato: un link condiviso deve aprire ciò che dice
+  const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (p.get('view')) _state.view = p.get('view');
+  if (p.get('f'))    _state.cFilter = _state.mFilter = p.get('f');
+  if (p.get('t'))    _state.tFilter = p.get('t');
+  if (p.has('q'))    _state.q = p.get('q');
+  if (!Array.isArray(_state.collapsed)) _state.collapsed = [];
+  if (!_VIEWS.includes(_state.view)) _state.view = 'cinema';
+  if (!FILTERS.includes(_state.cFilter)) _state.cFilter = 'vpn';
+  // ONLINE esiste solo nella vista Cinema
+  if (!FILTERS.includes(_state.mFilter) || _state.mFilter === 'online') _state.mFilter = 'vpn';
+  if (!FILTERS.includes(_state.tFilter) || _state.tFilter === 'online') _state.tFilter = 'tutti';
+  if (typeof _state.q !== 'string') _state.q = '';
+}
+
+let _stateReady = false;
+function saveUiState(patch) {
+  Object.assign(_state, patch || {});
+  if (!_stateReady) return;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(_state)); } catch (e) {}
+  const p = new URLSearchParams();
+  p.set('view', _state.view);
+  if (_state.view === 'bytype')      p.set('t', _state.tFilter);
+  else if (_state.view === 'mappa')  p.set('f', _state.mFilter);
+  else                               p.set('f', _state.cFilter);
+  if (_state.q) p.set('q', _state.q);
+  history.replaceState(null, '', location.pathname + location.search + '#' + p);
+}
+
+function rememberCollapsed(ck, collapsed) {
+  if (!ck) return;
+  const set = new Set(_state.collapsed);
+  if (collapsed) set.add(ck); else set.delete(ck);
+  saveUiState({collapsed: [...set]});
+}
+
+function setActiveBtn(prefix, f) {
+  FILTERS.forEach(x => {
+    const b = document.getElementById(prefix + x);
+    if (b) { b.classList.toggle('active', x === f); b.setAttribute('aria-pressed', String(x === f)); }
+  });
+}
+
+function getCinemasForFilter(f) {
+  if (f === 'vpn' || f === 'online') return DATA.vpn;
+  if (f === 'offline') return DATA.offline;
+  if (f === 'estivi')  return DATA.estivi;
+  if (f === 'portmap') return DATA.portmap;
+  if (f === 'chiuso')  return [...DATA.vpn, ...DATA.offline, ...DATA.portmap].sort((a,b) => a.city.localeCompare(b.city));
+  return ALL_CINEMAS.slice().sort((a,b) => a.city.localeCompare(b.city));
+}
+
+function setCinemaFilter(f) {
+  _cFilter = f;
+  setActiveBtn('cf-', f);
+  const titles = {
+    vpn:    'Cinema VPN — Dispositivi Monitorati',
+    online: 'Cinema VPN — Solo Dispositivi Online',
+    offline:'Altri Cinema — Rete Locale',
+    estivi: 'Cinema Estivi ☀️',
+    portmap:'Cinema in Port Mapping — IP Pubblico',
+    chiuso: 'Tutti i Cinema al Chiuso',
+    tutti:  'Tutti i Cinema'
+  };
+  const t = document.getElementById('cinemaTitle'); if(t) t.textContent = titles[f];
+  const sb = document.querySelector('.global-status-bar'); if(sb) sb.style.display = pingedFilter(f) ? '' : 'none';
+  saveUiState({cFilter: f});
+  buildCinema();
+  filterDevices(document.getElementById('searchInput').value);
+  autoPing();
+}
+
+function buildCinema() {
+  const cinemas = getCinemasForFilter(_cFilter);
+  buildCinemaGrid(cinemas, 'cinemasGrid', {
+    cinema:'statCinema', devices:'statDevices', rooms:'statRooms'
+  });
+  renderLastCheck();
+  buildCityIndex(cinemas);
+}
+
+async function setMapFilter(f) {
+  _mFilter = f;
+  setActiveBtn('mf-', f);
+  saveUiState({mFilter: f});
+  await showMap();
+  if (f !== 'offline' && f !== 'estivi' && f !== 'portmap') autoPing();
+}
+
+async function showMap() {
+  const f = _mFilter;
+  document.querySelectorAll('.map-container').forEach(el => el.classList.remove('active'));
+  document.getElementById('map-'+f).classList.add('active');
+  if (!_mapBuilt[f]) {
+    _mapBuilt[f] = true;
+    const cinemas = getCinemasForFilter(f);
+    const coords = {...COORDS_VPN, ...COORDS_OFFLINE, ...COORDS_ESTIVI};
+    await buildLeafletMap(cinemas, {
+      mapId:'map-'+f, windowKey:'_map_'+f,
+      statCinema:'msb-cinema', statHost:'msb-host',
+      coords, showStatus: f !== 'offline' && f !== 'estivi' && f !== 'portmap'
+    });
+  } else {
+    const inst = window['_map_'+f];
+    if (inst) setTimeout(()=>inst.invalidateSize(),50);
+    const cinemas = getCinemasForFilter(f);
+    document.getElementById('msb-cinema').textContent = cinemas.length;
+    document.getElementById('msb-host').textContent = cinemas.reduce((s,c)=>s+Object.values(c.rooms).flat().length,0);
+    filterMapMarkers(document.getElementById('searchInput').value.toLowerCase().trim());
+  }
+}
+
+// ── VIEW SWITCHER ─────────────────────────────────────────────
+function cycleView(){
+  const cur=(document.querySelector('.view.active')||{id:'view-cinema'}).id.replace('view-','');
+  switchView(_VIEWS[(_VIEWS.indexOf(cur)+1)%_VIEWS.length]);
+}
+
+function switchView(v) {
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.view-btn').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-selected','false')});
+  document.getElementById('view-'+v).classList.add('active');
+  const tab=document.getElementById('tab-'+v);
+  tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+  const lbl=document.getElementById('viewCycleLabel');
+  // Il pulsante compatto mostra la vista in cui si va, non quella attuale
+  if(lbl) lbl.textContent=_VIEW_LABELS[_VIEWS[(_VIEWS.indexOf(v)+1)%_VIEWS.length]];
+  saveUiState({view: v});
+  // Entrando in una vista l'indice va riallineato: a vista nascosta le
+  // posizioni sullo schermo sono tutte a zero e la spia non può calcolarle.
+  if(v==='mappa') showMap();
+  else if(v==='bytype') spyType();
+  else if(v==='giuli') pingGiuli();
+  else spyCity();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+let _tt;
+function showToast(title,msg,type,duration){
+  const t=document.getElementById('toast'),tl=document.getElementById('toastTitle');
+  tl.textContent=title;tl.className='toast-title '+(type||'info');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),duration||4000);
+}
+
+// ── INTERAZIONI (delegazione) ─────────────────────────────────
+// Un solo listener per tutta la pagina: i pallini e i pulsanti portano le
+// informazioni nei data-attribute, così non si interpolano nomi di cinema
+// (che contengono apostrofi) dentro gli attributi onclick.
+document.addEventListener('click', e => {
+  const voce = e.target.closest('.ci-item');
+  if (voce) {
+    if (voce.dataset.target) scrollToTarget(voce.dataset.target);
+    else scrollToCity(voce.dataset.city);
+    return;
+  }
+  const dot = e.target.closest('.ping-dot,.tc-ping');
+  if (dot && dot.dataset.pk) { pingFromEl(dot); return; }
+  const copy = e.target.closest('.ip-btn[data-ip]');
+  if (copy) { copyIP(copy.dataset.ip, copy); return; }
+  if (e.target.closest('a,button')) return;   // link e pulsanti fanno il loro mestiere
+  const hdr = e.target.closest('.card-hdr');
+  if (hdr) openCard(hdr);
+});
+
+document.addEventListener('keydown', e => {
+  const input  = document.getElementById('searchInput');
+  const typing = /^(input|textarea)$/i.test(e.target.tagName);
+  // "/" o Ctrl/Cmd+K portano alla ricerca, Esc la svuota
+  if (!typing && (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'))) {
+    e.preventDefault(); input.focus(); input.select(); return;
+  }
+  if (e.key === 'Escape' && typing) { clearSearch(); input.blur(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ping-dot,.tc-ping,.card-hdr')) {
+    e.preventDefault(); e.target.click();
+  }
+});
+
+document.getElementById('view-cinema').addEventListener('scroll', spyCity, {passive:true});
+document.getElementById('view-bytype').addEventListener('scroll', spyType, {passive:true});
+
+// ── INIT ──────────────────────────────────────────────────────
+const POLL_MS = 5 * 60 * 1000;
+
+// Applica _state all'interfaccia. Durante l'applicazione lo stato non si
+// risalva (sarebbe solo un giro a vuoto sopra a se stesso).
+function applyState() {
+  const wasReady = _stateReady;
+  _stateReady = false;
+  // La ricerca va scritta nella casella prima di costruire le viste: i
+  // costruttori rifiltrano leggendo da lì.
+  const input = document.getElementById('searchInput');
+  input.value = _state.q || '';
+  setTypeFilter(_state.tFilter);
+  _mFilter = _state.mFilter;
+  setActiveBtn('mf-', _mFilter);
+  setCinemaFilter(_state.cFilter);
+  switchView(_state.view);
+  _stateReady = wasReady;
+}
+
+// ── ULTIMO AGGIORNAMENTO ─────────────────────────────────────
+// Data e ora dell'ultimo commit su main, chieste a GitHub all'apertura:
+// il sito non ha una build che possa scriverle nella pagina. Senza
+// internet (o oltre il limite di richieste di GitHub) la scritta non compare.
+(function lastCommit() {
+  const el = document.getElementById('lastCommit');
+  if (!el || !window.fetch) return;
+  const c = new AbortController();
+  setTimeout(() => c.abort(), 5000);
+  fetch('https://api.github.com/repos/Roccotot/SigraFilm/commits?path=supporttool&per_page=1', {signal: c.signal})
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => {
+      if (Array.isArray(j)) j = j[0];
+      if (!j) return;
+      const d = new Date(j.commit.committer.date);
+      if (isNaN(d)) return;
+      el.textContent = 'Aggiornato il ' + d.toLocaleDateString('it-IT') + ' alle ' +
+        d.toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
+      el.href  = j.html_url;
+      el.title = (j.commit.message || '').split('\n')[0];
+    })
+    .catch(() => {});
+})();
+
+buildGiuli();
+loadUiState();
+applyState();
+updateGlobalStatus();
+_stateReady = true;   // da qui in poi le modifiche si salvano
+saveUiState();
+
+// Un link con hash incollato in una scheda già aperta cambia solo l'hash,
+// senza ricaricare: intercettalo e riapplica lo stato.
+window.addEventListener('hashchange', () => {
+  const before = JSON.stringify([_state.view, _state.cFilter, _state.mFilter, _state.tFilter, _state.q]);
+  loadUiState();
+  if (JSON.stringify([_state.view, _state.cFilter, _state.mFilter, _state.tFilter, _state.q]) === before) return;
+  applyState();
+});
+
+// Il giro automatico non gira a scheda nascosta (nessuno lo sta guardando e
+// ogni giro sono centinaia di fetch); al ritorno recupera se è passato troppo.
+setInterval(() => { if (!document.hidden) autoPing(); }, POLL_MS);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - _lastAutoPing > POLL_MS) autoPing();
+});
+</script>
+<!-- ── BLOCCO PIN (solo nella copia pubblicata su sigrafilm.it) ──────────────
+     Aggiunto da pubblica_sigrafilm.mjs. I dati arrivano cifrati in
+     dati.enc.js: il PIN ricava la chiave (PBKDF2-SHA256) e decifra
+     (AES-256-GCM) nel browser; solo allora partono dati e dashboard. -->
+<div id="pinLock" role="dialog" aria-modal="true" aria-labelledby="pinTitolo">
+  <form id="pinForm" autocomplete="off">
+    <div class="pin-rb"></div>
+    <div id="pinTitolo" class="pin-titolo">Support Tool</div>
+    <div class="pin-sotto">Inserisci il PIN per aprire</div>
+    <input id="pinInput" type="password" inputmode="numeric" autocomplete="off"
+      aria-label="PIN" maxlength="32" autofocus>
+    <label class="pin-ricorda"><input type="checkbox" id="pinRicorda" checked> Ricorda su questo dispositivo</label>
+    <button type="submit" id="pinOk">Apri</button>
+    <div id="pinErr" class="pin-err" role="alert"></div>
+  </form>
+</div>
+<style>
+#pinLock{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);padding:16px}
+#pinLock.via{display:none}
+#pinForm{width:100%;max-width:320px;background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);
+  position:relative;overflow:hidden}
+.pin-rb{position:absolute;top:0;left:0;right:0;height:3px;background:var(--rb)}
+.pin-titolo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;letter-spacing:3px;
+  text-transform:uppercase;color:#fff;text-align:center}
+.pin-sotto{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--text2);text-align:center}
+#pinInput{background:var(--bg);border:1px solid var(--border);border-radius:9px;color:#fff;
+  font-family:'Share Tech Mono',monospace;font-size:26px;letter-spacing:10px;text-align:center;padding:10px;outline:none}
+#pinInput:focus{border-color:var(--accent);box-shadow:var(--glow)}
+.pin-ricorda{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);display:flex;gap:7px;
+  align-items:center;justify-content:center;cursor:pointer}
+#pinOk{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;
+  padding:10px;border-radius:9px;border:1px solid var(--accent);background:rgba(41,121,255,0.18);color:#fff;cursor:pointer}
+#pinOk:disabled{opacity:.6;cursor:wait}
+.pin-err{min-height:16px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--crimson);text-align:center}
+</style>
+<script>
+(function () {
+  const KEY = 'sigra-support-tool/pin';
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const lock = document.getElementById('pinLock');
+  const form = document.getElementById('pinForm');
+  const input = document.getElementById('pinInput');
+  const err = document.getElementById('pinErr');
+  const ok = document.getElementById('pinOk');
+
+  async function decifra(pin) {
+    const c = SIGRA_CIFRATO;
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      {name: 'PBKDF2', salt: b64(c.salt), iterations: c.iter, hash: 'SHA-256'},
+      base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    const chiaro = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(c.iv)}, key, b64(c.data));
+    return new TextDecoder().decode(chiaro);
+  }
+
+  // Script aggiunti al documento: le loro dichiarazioni (const SIGRA_RAW…)
+  // finiscono nello stesso ambito globale, come i <script> originali.
+  function esegui(codice) {
+    const s = document.createElement('script');
+    s.textContent = codice;
+    document.body.appendChild(s);
+  }
+
+  async function prova(pin, ricorda) {
+    const dati = await decifra(pin);          // PIN sbagliato → eccezione
+    try {
+      if (ricorda) localStorage.setItem(KEY, pin); else sessionStorage.setItem(KEY, pin);
+    } catch (e) {}
+    lock.classList.add('via');
+    esegui(dati);
+    esegui(document.getElementById('app-src').textContent);
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const pin = input.value.trim();
+    if (!pin) return;
+    ok.disabled = true; err.textContent = '';
+    try { await prova(pin, document.getElementById('pinRicorda').checked); }
+    catch (x) {
+      err.textContent = 'PIN errato';
+      input.value = ''; input.focus();
+    } finally { ok.disabled = false; }
+  });
+
+  // PIN già ricordato su questo dispositivo: si apre da solo
+  let salvato = null;
+  try { salvato = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) {}
+  if (salvato) prova(salvato, false).catch(() => {
+    try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+  });
+  if (!window.crypto || !crypto.subtle) err.textContent = 'Serve un browser recente in HTTPS';
+})();
+</script>
+</body>
+</html>
