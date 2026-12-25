@@ -82,11 +82,23 @@
   <h2 id="backup">Backup</h2>
   <ul class="plain">
     <li>With <b>Automatic backup every day</b> GiuLi saves all data every night, including the sound processor configurations, and keeps the last
-      14 days. You can choose the folder, better on another disk.</li>
+      14 days. You can choose the folder.</li>
+    <li><b>Second folder</b>: every backup is copied there too. Better on a NAS or on a USB disk: if the backups are only on the GiuLi disk the page says so, because if that
+      disk breaks they are lost too.</li>
     <li>A backup can also be started by hand.</li>
-    <li><b>Restore</b>: stop GiuLi, extract the zip into the giuli folder (it overwrites data and cinemas) and restart.</li>
     <li>To move a cinema to another PC, just copy its folder.</li>
   </ul>
+  <h3 id="ripristino">Going back to a backup</h3>
+  <ol>
+    <li>Press <kbd>Restore…</kbd> and choose the day, or <kbd>From a file…</kbd> if the backup comes from another PC. GiuLi checks it and tells you which cinemas are inside, with
+      how many screens, playlists and shows.</li>
+    <li>Confirm. GiuLi first backs up the current data, then restarts by itself: after a few seconds the page comes back. If copies are in progress it asks you to wait.</li>
+    <li>Playlists, schedule, screens, devices, settings, users and passwords go back to how they were. The DCPs, the licence and the network of the PC stay, and so do the cinemas
+      that are not in the backup.</li>
+    <li>The schedule already on the servers does not change, so the one in GiuLi may be different: look at <b>Scheduling</b>, then press <kbd>Resume</kbd>. Until then GiuLi sends
+      nothing to the servers by itself (Start and End of day, sending retries). What you do by hand works.</li>
+  </ol>
+  <p>If you chose the wrong day, restore the backup GiuLi made just before: the card tells you which one it is.</p>
 
   <h2 id="rete">PC network and firewall</h2>
   <ul class="plain">

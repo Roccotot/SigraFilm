@@ -83,11 +83,23 @@
   <h2 id="backup">Backup</h2>
   <ul class="plain">
     <li>Con <b>Backup automatico ogni giorno</b> GiuLi salva ogni notte tutti i dati, comprese le configurazioni dei processori audio, e tiene
-      gli ultimi 14 giorni. Si può scegliere la cartella, meglio su un altro disco.</li>
+      gli ultimi 14 giorni. Si può scegliere la cartella.</li>
+    <li><b>Seconda cartella</b>: ogni backup si copia anche lì. Meglio su un NAS o su un disco USB: se i backup stanno solo sul disco di GiuLi la pagina lo dice, perché
+      se quel disco si rompe si perdono anche loro.</li>
     <li>Il backup si può anche avviare a mano.</li>
-    <li><b>Ripristino</b>: ferma GiuLi, estrai lo zip dentro la cartella giuli (sovrascrive i dati e i cinema) e riavvia.</li>
     <li>Per spostare un cinema su un altro PC basta copiare la sua cartella.</li>
   </ul>
+  <h3 id="ripristino">Tornare a un backup</h3>
+  <ol>
+    <li>Premi <kbd>Ripristina…</kbd> e scegli il giorno, oppure <kbd>Da un file…</kbd> se il backup viene da un altro PC. GiuLi lo controlla e dice quali cinema ci sono dentro, con
+      quante sale, playlist e spettacoli.</li>
+    <li>Conferma. GiuLi fa prima un backup di adesso, poi si riavvia da solo: dopo qualche secondo la pagina torna. Se ci sono copie in corso chiede di aspettare.</li>
+    <li>Tornano com'erano playlist, programma, sale, dispositivi, impostazioni, utenti e password. Restano invece i DCP, la licenza e la rete del PC, e i cinema che nel backup non
+      ci sono.</li>
+    <li>Il programma già sui server non cambia, quindi quello di GiuLi può essere diverso: guarda <b>Programmazione</b>, poi premi <kbd>Riprendi</kbd>. Fino ad allora GiuLi non
+      manda niente da solo ai server (Inizio e Fine giornata, nuovi tentativi d'invio). Quello che fai a mano funziona.</li>
+  </ol>
+  <p>Se hai scelto il giorno sbagliato, ripristina il backup che GiuLi ha fatto subito prima: nella scheda c'è scritto qual è.</p>
 
   <h2 id="rete">Rete e firewall del PC</h2>
   <ul class="plain">
