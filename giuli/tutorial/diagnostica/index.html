@@ -27,6 +27,7 @@
     <ol>
       <li><a href="#apparati">Dispositivi</a></li>
       <li><a href="#spazio">Previsione dello spazio</a></li>
+      <li><a href="#manutenzioni">Manutenzioni</a></li>
       <li><a href="#avvisi">Avvisi</a></li>
       <li><a href="#messaggi">I messaggi di proiettori e server</a></li>
       <li><a href="#collegamenti">Collegamenti</a></li>
@@ -64,6 +65,24 @@
   </ul>
   <p>Le dimensioni sono indicative. Aprendo la pagina si usano gli elenchi già letti; con <kbd>↻ Aggiorna</kbd> GiuLi legge anche le playlist nuove dei
     server. Se di una clip non si conosce la dimensione, lo dice.</p>
+
+  <h2 id="manutenzioni">Manutenzioni</h2>
+  <p>In <b>Diagnostica › Manutenzioni</b> c'è il registro dei lavori fatti in cinema, sala per sala, dal più recente. Si cerca per sala, tipo e nota, e con
+    <kbd>CSV</kbd> si scarica.</p>
+  <p><b>Quello che GiuLi scrive da solo</b>, leggendo gli apparecchi senza mai cambiarli:</p>
+  <ul class="plain">
+    <li><b>Cambio lampada</b>: quando le ore lette dal proiettore ripartono da capo, con le ore della lampada tolta. Compare una decina di minuti dopo il
+      cambio. Se le ore vengono azzerate senza cambiare la lampada GiuLi non può saperlo: la riga si corregge o si elimina.</li>
+    <li><b>Controlli segnati nel proiettore</b>, nei Barco DP e nei Cinemeccanica DPC e CMC4: la data dell'ultimo controllo di ogni tipo. Si leggono con
+      <kbd>⟳ Leggi dai proiettori</kbd>, oppure aprendo la Diagnostica del proiettore. Ci sono solo se chi ha fatto il lavoro li ha segnati.</li>
+    <li><b>Server Doremi e IMS3000</b>: la manutenzione eseguita e gli aggiornamenti del software, dalle notifiche del server.</li>
+  </ul>
+  <p><b>Quello che scrivi tu</b>, con <kbd>+ Segna un lavoro</kbd>: la pulizia dei filtri, una riparazione, un pezzo cambiato. Questi lavori nessun apparecchio
+    li registra. Scegli sala, tipo e data, aggiungi una nota e, se vuoi, un promemoria: fra 1, 3, 6 mesi, un anno o il giorno che scegli. Se segni a mano un
+    cambio lampada che GiuLi aveva già visto, resta la tua riga con le ore.</p>
+  <p>Quando arriva il giorno, il promemoria compare in cima alla pagina, negli Avvisi e nel riepilogo su Telegram, finché premi <kbd>Fatto</kbd>. Per la
+    lampada e i filtri basta anche un lavoro nuovo dello stesso tipo nella stessa sala. In <b>Dispositivi</b>, sotto ogni proiettore, c'è l'ultima volta di
+    lampada e filtri.</p>
 
   <h2 id="avvisi">Avvisi</h2>
   <p>In <b>Diagnostica › Avvisi</b> tutti gli avvisi del cinema in un elenco: dispositivi che non rispondono, orologi dei server sbagliati,

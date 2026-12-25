@@ -27,6 +27,7 @@
     <ol>
       <li><a href="#apparati">Devices</a></li>
       <li><a href="#spazio">Space forecast</a></li>
+      <li><a href="#manutenzioni">Maintenance</a></li>
       <li><a href="#avvisi">Alerts</a></li>
       <li><a href="#messaggi">Projector and server messages</a></li>
       <li><a href="#collegamenti">Connections</a></li>
@@ -63,6 +64,24 @@
   </ul>
   <p>Sizes are indicative. Opening the page uses the lists already read; with <kbd>↻ Refresh</kbd> GiuLi also reads the servers' new playlists. If the
     size of a clip is not known, it says so.</p>
+
+  <h2 id="manutenzioni">Maintenance</h2>
+  <p>In <b>Diagnostics › Maintenance</b> there is the log of the jobs done in the cinema, screen by screen, newest first. You can search by screen, type and
+    note, and download it with <kbd>CSV</kbd>.</p>
+  <p><b>What GiuLi writes by itself</b>, reading the devices without ever changing them:</p>
+  <ul class="plain">
+    <li><b>Lamp change</b>: when the hours read from the projector start again, with the hours of the lamp removed. It appears about ten minutes after the
+      change. If the hours are reset without changing the lamp, GiuLi cannot know: the row can be corrected or deleted.</li>
+    <li><b>Checks recorded in the projector</b>, in Barco DP and Cinemeccanica DPC and CMC4: the date of the last check of each type. They are read with
+      <kbd>⟳ Read from projectors</kbd>, or by opening the projector's Diagnostics. They are there only if the person who did the job recorded them.</li>
+    <li><b>Doremi and IMS3000 servers</b>: maintenance performed and software updates, from the server's notifications.</li>
+  </ul>
+  <p><b>What you write</b>, with <kbd>+ Record a job</kbd>: cleaning the filters, a repair, a part replaced. No device records these jobs. Choose the screen,
+    the type and the date, add a note and, if you want, a reminder: in 1, 3 or 6 months, a year or on the day you choose. If you record by hand a lamp change
+    that GiuLi had already seen, your row stays, with the hours.</p>
+  <p>When the day comes, the reminder appears at the top of the page, in Alerts and in the Telegram summary, until you press <kbd>Done</kbd>. For the lamp
+    and the filters, a new job of the same type in the same screen is enough too. In <b>Devices</b>, below each projector, you find the last time for lamp
+    and filters.</p>
 
   <h2 id="avvisi">Alerts</h2>
   <p>In <b>Diagnostics › Alerts</b> all the cinema's alerts in one list: devices not answering, wrong server clocks, shows not sent, KDMs, and the
