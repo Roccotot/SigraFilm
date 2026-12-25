@@ -27,6 +27,7 @@
     <ol>
       <li><a href="#leggere">Reading the timeline</a></li>
       <li><a href="#controllo">Day check</a></li>
+      <li><a href="#manca">What's missing this week</a></li>
       <li><a href="#programmare">Scheduling a show</a></li>
       <li><a href="#spostare">Moving, repeating and swapping</a></li>
       <li><a href="#menu">The menu of a show</a></li>
@@ -84,6 +85,21 @@
   </ul>
   <p>The check runs only when you ask for it and only reads. It covers shows that have not started yet, including those scheduled directly on the servers.
     For Christie servers it checks content and KDMs; look at the schedule on the server's own page.</p>
+
+  <h2 id="manca">What's missing this week</h2>
+  <p><b>Calendar › What's missing</b> looks at the shows of the coming days and tells you, film by film and screen by screen, which KDMs and DCPs are
+    missing. Choose the period: <kbd>7 days</kbd>, <kbd>Until Wednesday</kbd> (the end of the programming week in Italy) or <kbd>14 days</kbd>.</p>
+  <ul class="plain">
+    <li><b>KDM</b>: for each screen you read how many shows are not covered and from when to when. If the server has a KDM that expires earlier, you read until
+      when it is valid. If the KDM is already in the TMS but not on the server, there is no need to ask for it: load it from Data › KDM.</li>
+    <li><b>DCP</b>: GiuLi tells you whether it already has it (in the TMS, in another screen or in an FTP folder), so it copies it by itself, or whether it still has
+      to arrive.</li>
+    <li><kbd>KDM request…</kbd> prepares the text for the distributor: films, CPL, screens, server serial numbers and dates. If the films belong to different
+      distributors, choose which ones to include. You can edit the text, then <kbd>Copy</kbd> or <kbd>Open in email</kbd>. GiuLi sends nothing by itself.</li>
+    <li><kbd>Refresh</kbd> reads the servers again now. If a screen's server has never been read, GiuLi says so at the top: the check is not complete there.</li>
+  </ul>
+  <p>It covers the shows entered in GiuLi and those scheduled directly on Doremi, Dolby IMS3000 and Barco servers. For Christie servers it covers the shows
+    entered in GiuLi. The page only reads.</p>
 
   <h2 id="programmare">Scheduling a show</h2>
   <h3>By dragging a playlist</h3>

@@ -27,6 +27,7 @@
     <ol>
       <li><a href="#leggere">Leggere la timeline</a></li>
       <li><a href="#controllo">Controllo della giornata</a></li>
+      <li><a href="#manca">Cosa manca per la settimana</a></li>
       <li><a href="#programmare">Programmare uno spettacolo</a></li>
       <li><a href="#spostare">Spostare, ripetere e scambiare</a></li>
       <li><a href="#menu">Il menu di uno spettacolo</a></li>
@@ -85,6 +86,20 @@
   </ul>
   <p>Il controllo parte solo quando lo chiedi e legge soltanto. Si contano gli spettacoli non ancora iniziati, anche quelli programmati direttamente sui
     server. Per i server Christie si controllano contenuti e KDM; il programma va guardato sulla pagina del server.</p>
+
+  <h2 id="manca">Cosa manca per la settimana</h2>
+  <p><b>Calendario › Cosa manca</b> guarda gli spettacoli dei prossimi giorni e dice, film per film e sala per sala, quali KDM e quali DCP mancano. Scegli
+    il periodo: <kbd>7 giorni</kbd>, <kbd>Fino a mercoledì</kbd> (la fine della settimana di programmazione) o <kbd>14 giorni</kbd>.</p>
+  <ul class="plain">
+    <li><b>KDM</b>: per ogni sala leggi quanti spettacoli non sono coperti e da quando a quando. Se sul server c'è un KDM che scade prima, leggi fino a quando
+      vale. Se il KDM è già nel TMS ma non sul server, non va chiesto: si carica da Dati › Chiavi.</li>
+    <li><b>DCP</b>: GiuLi dice se lo ha già (nel TMS, in un'altra sala o su una cartella FTP) e quindi lo copia da solo, o se deve ancora arrivare.</li>
+    <li><kbd>Richiesta KDM…</kbd> prepara il testo per il distributore: film, CPL, sale, numero di serie dei server e date. Se i film sono di distributori
+      diversi, scegli quali mettere. Puoi correggere il testo, poi <kbd>Copia</kbd> o <kbd>Apri nella posta</kbd>. GiuLi non manda niente da solo.</li>
+    <li><kbd>Aggiorna</kbd> rilegge adesso i server. Per una sala il cui server non è mai stato letto GiuLi lo scrive in alto: lì il controllo non è completo.</li>
+  </ul>
+  <p>Contano gli spettacoli messi in GiuLi e quelli programmati direttamente sui server Doremi, Dolby IMS3000 e Barco. Per i Christie contano quelli messi
+    in GiuLi. La pagina legge soltanto.</p>
 
   <h2 id="programmare">Programmare uno spettacolo</h2>
   <h3>Trascinando una playlist</h3>
