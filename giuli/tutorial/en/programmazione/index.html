@@ -26,6 +26,7 @@
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
       <li><a href="#leggere">Reading the timeline</a></li>
+      <li><a href="#controllo">Day check</a></li>
       <li><a href="#programmare">Scheduling a show</a></li>
       <li><a href="#spostare">Moving, repeating and swapping</a></li>
       <li><a href="#menu">The menu of a show</a></li>
@@ -60,6 +61,24 @@
   <p>At the top there are also two ticks. <kbd>🎬 Feature start</kbd> writes under the time of each show also the time the feature starts;
     without it, the screen rows are lower. <kbd>☰ Show list</kbd> shows the list of the day's shows under the timeline.</p>
   <p><kbd>Refresh</kbd> reads schedule, playlists, KDMs and content from the servers again straight away.</p>
+
+  <h2 id="controllo">Day check</h2>
+  <p>The clipboard button with the tick, the first one in the middle of the bar, checks the day in view and tells you, screen by screen, whether everything
+    is ready for the shows still to come. Use it in the morning for today, or in the evening for tomorrow: just pick the day first.</p>
+  <ul class="plain">
+    <li><b>Green, Ready</b>: every check is fine. <b>Yellow, To check</b>: there is something to look at. <b>Red, To fix</b>: as things are, a show may
+      not start.</li>
+    <li><b>What it checks</b>: the server is connected; the schedule is enabled (in manual mode shows do not start by themselves); the server clock is
+      right; the shows really are in the server schedule, with the current playlist; content and KDMs are there and valid at that time; playlists are not
+      empty and do not overlap; projectors and other devices in the screen respond and report no errors.</li>
+    <li>Next to each problem are the times of the shows concerned: tap one to open it. <kbd>Open Content</kbd>, <kbd>Open KDM</kbd> and
+      <kbd>Open the screen</kbd> take you to the right page, already on the screen to fix. <kbd>Send to the server</kbd>, once you confirm, sends the shows
+      that were not sent, were changed after sending or are no longer on the server.</li>
+    <li>What GiuLi already knows appears first, then the result is updated by reading the servers again. After fixing something tap
+      <kbd>Check again</kbd>.</li>
+  </ul>
+  <p>The check runs only when you ask for it and only reads. It covers shows that have not started yet, including those scheduled directly on the servers.
+    For Christie servers it checks content and KDMs; look at the schedule on the server's own page.</p>
 
   <h2 id="programmare">Scheduling a show</h2>
   <h3>By dragging a playlist</h3>
