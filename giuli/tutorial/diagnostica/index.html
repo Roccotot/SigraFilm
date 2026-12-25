@@ -26,6 +26,7 @@
   <nav class="toc" aria-label="In questa guida"><b>In questa guida</b>
     <ol>
       <li><a href="#apparati">Dispositivi</a></li>
+      <li><a href="#spazio">Previsione dello spazio</a></li>
       <li><a href="#avvisi">Avvisi</a></li>
       <li><a href="#messaggi">I messaggi di proiettori e server</a></li>
       <li><a href="#collegamenti">Collegamenti</a></li>
@@ -48,6 +49,21 @@
   </ul>
   <p>A proiettore spento restano gli ultimi valori letti. Per i Barco e i Cinemeccanica c'è anche la diagnostica completa del proiettore,
     in sola lettura: stato, versioni, macro, messaggi, manutenzione.</p>
+
+  <h2 id="spazio">Previsione dello spazio</h2>
+  <p>Sotto la barra del disco di ogni server, in <b>Diagnostica › Dispositivi</b>, GiuLi dice se i contenuti dei prossimi 7 giorni ci stanno:</p>
+  <ul class="plain">
+    <li><b>Cosa manca</b>: le clip degli spettacoli in programma che sul server della sala non ci sono, con quanti GB servono. <kbd>Vedi quali</kbd>
+      apre l'elenco, con il primo spettacolo che le usa.</li>
+    <li><b>Ci stanno o no</b>: verde se ci stanno, giallo se dopo le copie resta meno del 10% libero, rosso se non ci stanno, con quanti GB mancano.
+      Le copie già avviate sono contate.</li>
+    <li><b>Clip non usate</b>: quelle che non sono in nessuna playlist, né del server né di GiuLi, con lo spazio che occupano. La versione originale
+      di un film resta fuori dall'elenco se in sala si usa una sua versione che ne ha bisogno. Da qui non si elimina niente: <kbd>Apri Contenuti</kbd>
+      porta alla sala giusta, dove scegli tu.</li>
+    <li><b>Di questo passo</b>: dopo almeno una settimana di letture GiuLi dice fra quante settimane il disco si riempie, se si sta riempiendo.</li>
+  </ul>
+  <p>Le dimensioni sono indicative. Aprendo la pagina si usano gli elenchi già letti; con <kbd>↻ Aggiorna</kbd> GiuLi legge anche le playlist nuove dei
+    server. Se di una clip non si conosce la dimensione, lo dice.</p>
 
   <h2 id="avvisi">Avvisi</h2>
   <p>In <b>Diagnostica › Avvisi</b> tutti gli avvisi del cinema in un elenco: dispositivi che non rispondono, orologi dei server sbagliati,

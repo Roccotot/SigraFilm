@@ -26,6 +26,7 @@
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
       <li><a href="#apparati">Devices</a></li>
+      <li><a href="#spazio">Space forecast</a></li>
       <li><a href="#avvisi">Alerts</a></li>
       <li><a href="#messaggi">Projector and server messages</a></li>
       <li><a href="#collegamenti">Connections</a></li>
@@ -47,6 +48,21 @@
   </ul>
   <p>With the projector off the last values read remain. For Barco and Cinemeccanica there is also the full projector diagnostics, read-only:
     status, versions, macros, messages, maintenance.</p>
+
+  <h2 id="spazio">Space forecast</h2>
+  <p>Below the disk bar of each server, in <b>Diagnostics › Devices</b>, GiuLi says whether the content for the next 7 days fits:</p>
+  <ul class="plain">
+    <li><b>What is missing</b>: the clips of the scheduled shows that are not on the screen's server, with how many GB they need. <kbd>See which</kbd>
+      opens the list, with the first show that uses them.</li>
+    <li><b>Do they fit</b>: green if they fit, yellow if less than 10% stays free after the copies, red if they do not fit, with how many GB are
+      short. Copies already started are counted.</li>
+    <li><b>Unused clips</b>: those that are not in any playlist, of the server or of GiuLi, with the space they take. The original version of a film
+      stays off the list if the screen uses a version that needs it. Nothing is deleted from here: <kbd>Open Content</kbd> takes you to the right
+      screen, where you choose.</li>
+    <li><b>At this pace</b>: after at least one week of readings GiuLi says in how many weeks the disk fills up, if it is filling up.</li>
+  </ul>
+  <p>Sizes are indicative. Opening the page uses the lists already read; with <kbd>↻ Refresh</kbd> GiuLi also reads the servers' new playlists. If the
+    size of a clip is not known, it says so.</p>
 
   <h2 id="avvisi">Alerts</h2>
   <p>In <b>Diagnostics › Alerts</b> all the cinema's alerts in one list: devices not answering, wrong server clocks, shows not sent, KDMs, and the
