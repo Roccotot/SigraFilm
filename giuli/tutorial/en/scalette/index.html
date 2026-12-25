@@ -35,6 +35,7 @@
       <li><a href="#blocchi">Blocks, dynamic blocks, intermission</a></li>
       <li><a href="#trigger">IMS triggers</a></li>
       <li><a href="#mancanti">Missing clips (⚠)</a></li>
+      <li><a href="#formato">The film format</a></li>
       <li><a href="#salva">Saving and changing a playlist</a></li>
       <li><a href="#lucchetto">Locked playlists (read-only)</a></li>
       <li><a href="#trasferisci">Sending it to a screen or a USB drive</a></li>
@@ -234,6 +235,17 @@
   <div class="legend"><span><i style="background:var(--red)"></i>red ⚠: not in the TMS</span><span><i style="background:#f08c00"></i>orange ⚠: in the TMS, missing only in some screens</span></div>
   <p>Hover it to read which screens are missing it. Tapping the ⚠ opens a menu with the explanation and <kbd>Copy this clip…</kbd>: the copy starts
     straight away. GiuLi chooses where to copy it from: an FTP folder that has it first, then the TMS, then another screen. You follow it with the COPIES circle at the top.</p>
+
+  <h2 id="formato">The film format</h2>
+  <p>GiuLi reads the format from the DCP name (F = Flat, S = Scope, 3D) and looks at the last format command before the film. If they do not match, for
+    example a Scope film after the command <i>2D Flat</i>, an orange label with the right format appears next to the film name: tap it for the explanation.
+    It also works for 3D and for the format when the film resumes after the Doremi Intermission.</p>
+  <ul class="plain">
+    <li>The same warning is in Scheduling (F/S symbol), in the Day check and in the evening summary.</li>
+    <li>It is only a warning: the show starts anyway. You correct the command yourself.</li>
+    <li>GiuLi warns only when it is sure. If the DCP name does not say the format, if the playlist has no format commands or if the command name does not
+      say it, it writes nothing.</li>
+  </ul>
 
   <h2 id="salva">Saving and changing a playlist</h2>
   <ul class="plain">

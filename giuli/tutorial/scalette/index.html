@@ -35,6 +35,7 @@
       <li><a href="#blocchi">Blocchi, Blocchi Dinamici, intervallo</a></li>
       <li><a href="#trigger">Trigger dell'IMS</a></li>
       <li><a href="#mancanti">Le clip che mancano (⚠)</a></li>
+      <li><a href="#formato">Il formato del film</a></li>
       <li><a href="#salva">Salvare e cambiare una playlist</a></li>
       <li><a href="#lucchetto">Playlist col lucchetto (sola lettura)</a></li>
       <li><a href="#trasferisci">Mandarla in sala o sulla chiavetta</a></li>
@@ -233,6 +234,17 @@
   <div class="legend"><span><i style="background:var(--red)"></i>⚠ rosso: non è nel TMS</span><span><i style="background:#f08c00"></i>⚠ arancione: è nel TMS, manca solo in qualche sala</span></div>
   <p>Passandoci sopra leggi in quali sale manca. Toccando il ⚠ si apre un menu con la spiegazione e <kbd>Copia questa clip…</kbd>: la copia parte
     subito. Da dove copiarla lo sceglie GiuLi: prima una cartella FTP che la ha, poi il TMS, poi un'altra sala. La segui con il cerchio COPIE in alto.</p>
+
+  <h2 id="formato">Il formato del film</h2>
+  <p>GiuLi legge il formato dal nome del DCP (F = Flat, S = Scope, 3D) e guarda l'ultimo comando del formato che c'è prima del film. Se non vanno
+    d'accordo, per esempio film Scope dopo il comando <i>2D Flat</i>, accanto al nome del film compare una scritta arancione con il formato giusto: toccala
+    per la spiegazione. Vale anche per il 3D e per il formato alla ripresa dopo il Doremi Intermission.</p>
+  <ul class="plain">
+    <li>Lo stesso avviso è in Programmazione (simbolo F/S), nel Controllo della giornata e nel riepilogo della sera.</li>
+    <li>È solo un avviso: lo spettacolo parte lo stesso. Il comando lo correggi tu.</li>
+    <li>GiuLi avvisa solo quando è sicuro. Se il nome del DCP non dice il formato, se nella playlist non ci sono comandi del formato o se il comando ha un
+      nome che non lo dice, non scrive niente.</li>
+  </ul>
 
   <h2 id="salva">Salvare e cambiare una playlist</h2>
   <ul class="plain">
