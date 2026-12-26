@@ -29,6 +29,7 @@
       <li><a href="#spazio">Space forecast</a></li>
       <li><a href="#consegne">Handover notes</a></li>
       <li><a href="#manutenzioni">Maintenance</a></li>
+      <li><a href="#vuoto">Idle lamps</a></li>
       <li><a href="#avvisi">Alerts</a></li>
       <li><a href="#messaggi">Projector and server messages</a></li>
       <li><a href="#collegamenti">Connections</a></li>
@@ -98,8 +99,25 @@
     and the filters, a new job of the same type in the same screen is enough too. In <b>Devices</b>, below each projector, you find the last time for lamp
     and filters.</p>
 
+  <h2 id="vuoto">Idle lamps</h2>
+  <p>A lamp left on in a screen where nothing is playing uses up lamp hours and electricity. When it happens GiuLi warns you, and in <b>Diagnostics › Idle lamps</b> it
+    counts the hours of each month, screen by screen.</p>
+  <ul class="plain">
+    <li><b>When it warns</b>: the lamp is on, the server has not been playing for an hour and there is no show in the next hour. Between two close shows it reports
+      nothing, because there it is better to leave the lamp on.</li>
+    <li><b>Where it warns</b>: in <a href="#avvisi">Alerts</a> (Idle lamps filter) and on <a href="#telegram">Telegram</a>, only once.</li>
+    <li><b>What it counts</b>: from the end of the last show until the lamp is switched off or something plays again. At the top there is the total of the month; the
+      arrows show the months before and <kbd>CSV</kbd> downloads it.</li>
+    <li><b>If the lamp was needed</b>, for a live event, a test or cleaning, tap <kbd>Was in use</kbd>: that time is not counted and the alert goes away.
+      <kbd>Count again</kbd> undoes it.</li>
+    <li><b>Warn after</b>, at the top: 30 minutes, 1 hour, 2 hours or never. An administrator chooses it, for the whole cinema.</li>
+  </ul>
+  <p>GiuLi only watches: you switch the lamp off. It uses what it already reads from projectors and servers (Doremi, IMS3000, Barco, Christie), so it cannot count
+    while it is off or in screens where the lamp cannot be read: the Now column says "not readable". For a screen where you never need the warning, use the 🙈 button
+    in Alerts.</p>
+
   <h2 id="avvisi">Alerts</h2>
-  <p>In <b>Diagnostics › Alerts</b> all the cinema's alerts in one list: devices not answering, wrong server clocks, shows not sent, KDMs, and the
+  <p>In <b>Diagnostics › Alerts</b> all the cinema's alerts in one list: devices not answering, wrong server clocks, shows not sent, KDMs, lamps left on, and the
     messages of projectors and servers. The number of alerts also appears on the Diagnostics menu.</p>
   <ul class="plain">
     <li><b>Filters</b>: city, cinema, device type, level (error, warning, notice), code, device, message text.</li>
