@@ -61,7 +61,8 @@
       change their playlist afterwards, they stay as they were sent, with no red.</li>
     <li><b>The symbols</b> (hover for the explanation): ⇪ sent to the server; ⚠ to be resent, because the playlist changed after sending, or
       sending failed; an orange <b>F/S</b> when the format command before the film does not match the film (see
-      <a href="../scalette/#formato">The film format</a>).</li>
+      <a href="../scalette/#formato">The film format</a>); ⏳ when the playlist has a trailer or an ad whose
+      <a href="../video/#scadenza">expiry</a> has already passed on that day: it is only a warning.</li>
     <li><b>Inside each box</b> the lines for the feature start, the intermission and the end credits.</li>
     <li><b>Dashed border</b>: change not saved yet.</li>
   </ul>
@@ -209,7 +210,7 @@
   <h2 id="csv">Importing shows from a file</h2>
   <p>If the shows come from a spreadsheet and not from the Box office, <kbd>Import shows (CSV)</kbd> loads them in one go. The file has five
     columns, separated by semicolons or commas, and the first row names them like this: <kbd>cinema;screen;start;playlist;title</kbd>. For
-    example <kbd>Example Cinema;Screen 1;2026-12-05 20:30;Trailers + Standard film;Film title</kbd>. The start is written YYYY-MM-DD HH:MM; the
+    example <kbd style="white-space:normal;overflow-wrap:anywhere">Example Cinema;Screen 1;2026-12-05 20:30;Trailers + Standard film;Film title</kbd>. The start is written YYYY-MM-DD HH:MM; the
     title can be left empty. Screen and playlist must already exist in GiuLi with the same name. Wrong rows are listed; the others become
     shows and go to the servers.</p>
   <p>For the box office week the <a href="../botteghino/">Box office</a> is easier.</p>

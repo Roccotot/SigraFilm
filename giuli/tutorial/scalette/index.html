@@ -49,7 +49,7 @@
 <style>
 /* solo per questa guida: indice interno, schema dell'editor, tasti */
 .ed{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;margin-top:14px}
-@media (max-width:560px){.ed{grid-template-columns:1fr}}
+@media (max-width:560px){.ed{grid-template-columns:minmax(0,1fr)}}
 .ed > div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px}
 .ed h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
@@ -135,7 +135,8 @@
       <p><kbd>Seleziona più contenuti</kbd> (in alto) o <kbd>☑ Aggiungi contenuti…</kbd> (in fondo alla playlist): spunta i contenuti
         nell'ordine che vuoi, con ricerca e filtri; vanno in fondo in quell'ordine. È il modo più comodo sul tablet.</p></div></li>
   </ol>
-  <p>Per cambiare l'ordine trascina una riga della playlist più su o più giù; per toglierla premi il cestino 🗑 della riga.</p>
+  <p>Per cambiare l'ordine trascina una riga della playlist più su o più giù; per toglierla premi il cestino 🗑 della riga.
+    Toccando il nome di una clip le dai una <a href="../video/#scadenza">scadenza</a>: l'ultimo giorno in cui vale.</p>
 
   <h2 id="pagina-cue">La pagina Cue</h2>
   <p>In <b>Dati › Cue</b>, accanto a Playlist, c'è l'elenco dei comandi rapidi (cue) letti dai server delle sale di questo cinema, con la
