@@ -34,6 +34,7 @@
       <li><a href="#pulizia">Tempo per pulire la sala</a></li>
       <li><a href="#ritardo">Quando una sala è in ritardo</a></li>
       <li><a href="#note">Note degli spettacoli</a></li>
+      <li><a href="#occupata">Sala occupata</a></li>
       <li><a href="#menu">Il menu di uno spettacolo</a></li>
       <li><a href="#solo-questo">Modifica solo questo spettacolo</a></li>
       <li><a href="#pulisci">Pulisci programmazione</a></li>
@@ -41,6 +42,7 @@
       <li><a href="#invio">L'invio ai server</a></li>
       <li><a href="#stampa">Stampare il programma</a></li>
       <li><a href="#proiezioni">Registro delle proiezioni</a></li>
+      <li><a href="#mese">Rapporto del mese</a></li>
       <li><a href="#volume">Il volume di ogni film</a></li>
       <li><a href="#passaggi">Passaggi delle pubblicità</a></li>
       <li><a href="#campagne">Campagne pubblicitarie</a></li>
@@ -202,6 +204,15 @@
     <li>Se sposti lo spettacolo la nota lo segue. Al server non si manda: è solo per chi lavora in cinema.</li>
   </ul>
 
+  <h2 id="occupata">Sala occupata</h2>
+  <p>Un compleanno, un'assemblea, il tecnico che lavora in cabina: con <kbd>🚫 Sala occupata</kbd> segni che in quelle ore la sala non è libera.</p>
+  <ul class="plain">
+    <li>Scegli una o più sale, il giorno, le ore o tutto il giorno, il motivo e una nota. Per una chiusura lunga scegli anche l'ultimo giorno.</li>
+    <li>In Programmazione quelle ore si vedono tratteggiate, e in alto c'è la riga <b>⛔ Occupate</b>. Tocca per cambiarla o toglierla.</li>
+    <li>Se ci metti sopra uno spettacolo GiuLi avvisa, anche nel Controllo della giornata, ma non ti ferma. Se gli spettacoli c'erano già, te li elenca.</li>
+  </ul>
+  <p>Ai server non si manda niente: gli spettacoli già programmati partono lo stesso, finché non li sposti o li togli tu.</p>
+
   <h2 id="menu">Il menu di uno spettacolo</h2>
   <p>Tasto destro sul riquadro, o dito tenuto premuto mezzo secondo sul tablet:</p>
   <ul class="plain">
@@ -291,6 +302,15 @@
   <p>Contano le playlist con un film, o con un contenuto di almeno 20 minuti. Le prove brevi fuori programma non si scrivono. L'elenco parte da quando
     GiuLi ha questa funzione e si tiene per poco più di due anni; <kbd>CSV</kbd> lo scarica per un foglio di calcolo.</p>
 
+  <h2 id="mese">Rapporto del mese</h2>
+  <p>In Calendario › Proiezioni tocca <kbd>📄 Rapporto del mese</kbd>: un foglio con quello che è successo in un mese, da stampare o da tenere per la direzione.</p>
+  <ul class="plain">
+    <li><b>In breve</b>: proiezioni, ore, ritardo medio, interruzioni, spettacoli non visti, ore di lampada, lampada accesa a vuoto, pubblicità e manutenzioni, con il mese prima accanto.</li>
+    <li><b>Sala per sala</b> e <b>film per film</b>, poi l'elenco delle proiezioni da guardare con quello che è successo.</li>
+    <li>Le <b>manutenzioni</b> segnate nel mese e le <a href="#campagne">campagne pubblicitarie</a>, con i passaggi del mese e quelli concordati.</li>
+  </ul>
+  <p>Il mese in corso si confronta con gli stessi giorni del mese prima. GiuLi usa solo quello che ha già scritto: se era spento, quelle proiezioni non ci sono.</p>
+
   <h2 id="volume">Il volume di ogni film</h2>
   <p>Mentre un film è in sala GiuLi segna il volume che stai usando, e te lo ricorda quando il film torna o cambia sala.</p>
   <ul class="plain">
@@ -345,6 +365,13 @@
     <li><b>Che cosa si vede</b>: le sale, quando togliere uno spettacolo già iniziato, la lingua, i colori chiari o scuri, una riga di testo in basso.</li>
     <li><b>Titoli dei film</b>: GiuLi li prende dal nome del DCP, con il 3D e la versione originale. Se un titolo non va bene scrivilo a mano una volta: vale per tutti gli
       spettacoli di quel film. Senza spunta il film non si vede, per esempio per una serata privata.</li>
+    <li><b>Locandine</b>: in <b>Film e locandine</b> tocca il riquadro accanto a un film e scegli l'immagine, oppure trascinala o incollala. Con <kbd>Carica più locandine</kbd> ne
+      carichi tante insieme: GiuLi riconosce il film dal nome del file. Si vedono accanto ai titoli o, se scegli <b>locandine grandi</b>, in primo piano con gli orari sotto. Usa le
+      immagini del materiale stampa del distributore.</li>
+    <li><b>Si può entrare</b>: quando in Cinema › Crediti la sala viene segnata pulita, accanto allo spettacolo dopo compare "Si può entrare", da 45 minuti prima dell'inizio. Per il
+      primo spettacolo del giorno scegli tu quanti minuti prima.</li>
+    <li><b>Audiodescrizione e sottotitoli per non udenti</b>: se li accendi, compaiono accanto ai film che li hanno. Accendili solo se il cinema ha le cuffie o gli apparecchi per
+      darli al pubblico.</li>
     <li>Quando per oggi non c'è più niente compaiono gli spettacoli di domani. Se gli spettacoli sono tanti le pagine si alternano.</li>
     <li>Lo schermo va bene anche in verticale. Se GiuLi si spegne continua con gli ultimi orari letti.</li>
     <li>Con <kbd>Nuovo indirizzo</kbd> quello vecchio smette di funzionare: va riscritto su ogni TV.</li>

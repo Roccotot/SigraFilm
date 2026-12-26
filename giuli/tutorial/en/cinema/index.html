@@ -30,6 +30,7 @@
       <li><a href="#comandi">Screen controls</a></li>
       <li><a href="#comandi-rapidi">The server quick commands</a></li>
       <li><a href="#schermo">Monitor</a></li>
+      <li><a href="#ripresa">Resume after an interruption</a></li>
       <li><a href="#panoramica">Overview</a></li>
       <li><a href="#barra">The screen bar</a></li>
       <li><a href="#nascondere">Pages you do not use</a></li>
@@ -117,6 +118,19 @@
   <div class="note"><b>Stop always goes back to the start of the playlist</b>
     <p>Stop, from any page, takes the playlist back to zero, not to the start of the current clip. In the first clip a jump back is enough;
       further on GiuLi ejects and reloads the same playlist, which within a few seconds is stopped at the start, ready for Play.</p></div>
+
+  <h2 id="ripresa">Resume after an interruption</h2>
+  <p>The power fails, or the server restarts during a film. GiuLi knows where the playlist was, and in Dashboard, Controls and Monitor a box shows the screen, the time and the minute.</p>
+  <ol>
+    <li>When the server is back tap <kbd>Resume…</kbd> and choose where to restart from: the exact point or a little earlier. 1 minute earlier is usually fine.</li>
+    <li>If the padlock of the screen is closed, open it from there. Keep the douser closed: to be able to move, Doremi and IMS3000 servers start for a moment from the beginning of the playlist.</li>
+    <li>Tap <kbd>Load and go to that point</kbd>. GiuLi reloads the playlist, takes it there and leaves it paused.</li>
+    <li>Check lamp, douser, format, volume and lights. The playlist commands before that point do not run again: GiuLi shows you the last ones.</li>
+    <li>Press <kbd>▶ Play</kbd>. When the film is running again close the padlock, otherwise the next shows do not start by themselves.</li>
+  </ol>
+  <p>GiuLi does not restart anything by itself. The box disappears after 45 minutes, or if you tap <kbd>Not needed</kbd>. It works with Doremi DCP2000, Dolby IMS3000, Barco Alchemy and
+    Christie IMB-S4 servers.</p>
+  <p>If a server is on a UPS it does not switch off: tick <b>Server on a UPS</b> in its form, in System › Setup, and the box for that screen does not appear.</p>
 
   <h2 id="panoramica">Overview</h2>
   <p><b>Cinemas › Overview</b> puts the Dashboard rows of all screens together, in a grid: status, playlist, clip, progress and the times of
