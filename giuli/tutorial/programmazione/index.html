@@ -31,6 +31,9 @@
       <li><a href="#programmare">Programmare uno spettacolo</a></li>
       <li><a href="#spostare">Spostare, ripetere e scambiare</a></li>
       <li><a href="#affollamento">Affollamento: sale che finiscono insieme</a></li>
+      <li><a href="#pulizia">Tempo per pulire la sala</a></li>
+      <li><a href="#ritardo">Quando una sala è in ritardo</a></li>
+      <li><a href="#note">Note degli spettacoli</a></li>
       <li><a href="#menu">Il menu di uno spettacolo</a></li>
       <li><a href="#solo-questo">Modifica solo questo spettacolo</a></li>
       <li><a href="#pulisci">Pulisci programmazione</a></li>
@@ -38,7 +41,9 @@
       <li><a href="#invio">L'invio ai server</a></li>
       <li><a href="#stampa">Stampare il programma</a></li>
       <li><a href="#proiezioni">Registro delle proiezioni</a></li>
+      <li><a href="#volume">Il volume di ogni film</a></li>
       <li><a href="#passaggi">Passaggi delle pubblicità</a></li>
+      <li><a href="#campagne">Campagne pubblicitarie</a></li>
       <li><a href="#foyer">Schermo per il foyer</a></li>
       <li><a href="#domande">Domande frequenti</a></li>
     </ol>
@@ -166,6 +171,37 @@
   </ul>
   <p>È solo un avviso: non blocca niente e non cambia gli orari da solo.</p>
 
+  <h2 id="pulizia">Tempo per pulire la sala</h2>
+  <p>GiuLi può dirti quando tra uno spettacolo e il successivo, nella stessa sala, non resta abbastanza tempo per far uscire il pubblico e pulire. È spento finché
+    un amministratore non scrive i minuti.</p>
+  <ul class="plain">
+    <li>Tocca <kbd>🧹 Pulizia sale</kbd>, sopra la timeline, e scegli i minuti minimi. Una sala più grande può averne di più: si sceglie sala per sala.</li>
+    <li>Le pause troppo corte compaiono in alto ("17:37 · Sala 1 · 8 min") e nella timeline, tra i due spettacoli. Per oggi ci sono solo quelle che devono ancora venire.</li>
+    <li>Se trascini uno spettacolo l'avviso cambia subito. C'è anche nella scheda dello spettacolo e nel <a href="#controllo">Controllo della giornata</a>.</li>
+    <li>I minuti si contano dalla fine della playlist all'inizio di quella dopo.</li>
+  </ul>
+  <p>È solo un avviso: GiuLi non impedisce di programmare e non sposta niente.</p>
+
+  <h2 id="ritardo">Quando una sala è in ritardo</h2>
+  <p>Se un film è partito tardi o si è fermato, può finire quando lo spettacolo dopo dovrebbe già cominciare. GiuLi lo vede dalla riproduzione e lo dice in
+    Cruscotto, in Programmazione, negli Avvisi e su Telegram: "il film in corso finisce verso le 21:58, ma lo spettacolo dopo è alle 21:45".</p>
+  <ol>
+    <li>Tocca <kbd>Nuovi orari</kbd>: per ogni spettacolo che si accavalla c'è un orario proposto, con il tempo per la sala.</li>
+    <li>Correggi gli orari con <kbd>−</kbd> e <kbd>+</kbd>, se vuoi. GiuLi controlla anche le chiavi KDM con gli orari nuovi.</li>
+    <li>Premi <kbd>Sposta</kbd>: gli orari cambiano in GiuLi e nel programma del server.</li>
+  </ol>
+  <p>Finché non premi Sposta non cambia niente. Biglietteria e tabelloni vanno aggiornati a parte. Con il server in manuale GiuLi non segnala niente, perché
+    in quella sala fai partire tu gli spettacoli.</p>
+
+  <h2 id="note">Note degli spettacoli</h2>
+  <p>"Regista in sala alle 21:15", "scuola, 120 ragazzi", "tenere due posti in fila F": apri lo spettacolo e scrivi nel campo <b>Nota</b>, fino a 300 lettere.</p>
+  <ul class="plain">
+    <li>Si vede con 📝 in Programmazione, nel Cruscotto quando lo spettacolo è vicino, in Crediti e Intervalli e nel Controllo della giornata. Nella stampa del
+      programma c'è se spunti <b>Con le note</b>.</li>
+    <li>Si può scrivere anche su uno spettacolo messo direttamente sul server, e anche a spettacolo iniziato.</li>
+    <li>Se sposti lo spettacolo la nota lo segue. Al server non si manda: è solo per chi lavora in cinema.</li>
+  </ul>
+
   <h2 id="menu">Il menu di uno spettacolo</h2>
   <p>Tasto destro sul riquadro, o dito tenuto premuto mezzo secondo sul tablet:</p>
   <ul class="plain">
@@ -255,6 +291,18 @@
   <p>Contano le playlist con un film, o con un contenuto di almeno 20 minuti. Le prove brevi fuori programma non si scrivono. L'elenco parte da quando
     GiuLi ha questa funzione e si tiene per poco più di due anni; <kbd>CSV</kbd> lo scarica per un foglio di calcolo.</p>
 
+  <h2 id="volume">Il volume di ogni film</h2>
+  <p>Mentre un film è in sala GiuLi segna il volume che stai usando, e te lo ricorda quando il film torna o cambia sala.</p>
+  <ul class="plain">
+    <li>Lo trovi accanto al volume, in Cruscotto e in Comandi, appena la playlist è caricata: "l'ultima volta in Sala 2: 5,2 (24/12)". C'è anche nella scheda dello
+      spettacolo.</li>
+    <li>In <b>Proiezioni</b>, <kbd>🔊 Volumi dei film</kbd> li elenca tutti, sala per sala.</li>
+    <li>Vale il volume tenuto più a lungo durante il film: le pubblicità, i trailer e i titoli di coda non contano. Se durante il film l'hai cambiato, il minuto
+      per minuto della proiezione lo dice.</li>
+    <li>Serve un processore audio collegato a GiuLi. Con qualsiasi server di sala.</li>
+  </ul>
+  <p>GiuLi lo mostra e basta: non cambia mai il volume da solo.</p>
+
   <h2 id="passaggi">Passaggi delle pubblicità</h2>
   <p>In <b>Calendario › Passaggi</b> vedi quante volte ogni pubblicità è andata davvero in sala, nei giorni che scegli. GiuLi li conta mentre i
     server proiettano. Al posto delle pubblicità puoi guardare i trailer o i corti.</p>
@@ -268,6 +316,22 @@
   </ul>
   <p>Si conta da quando GiuLi ha questa funzione: per i giorni prima non c'è niente. Con GiuLi spento le proiezioni vanno avanti, ma quei passaggi
     non vengono contati. Un riavvio di pochi secondi di solito non fa perdere niente. L'elenco si tiene per poco più di due anni.</p>
+
+  <h2 id="campagne">Campagne pubblicitarie</h2>
+  <p>In <b>Calendario › Passaggi</b>, con il tasto <kbd>Campagne</kbd>, scrivi che cosa hai concordato con un inserzionista e vedi a che punto sei.</p>
+  <ol>
+    <li>Tocca <kbd>+ Nuova campagna</kbd>, oppure spunta le pubblicità nell'elenco dei passaggi e tocca <kbd>Nuova campagna con queste</kbd>.</li>
+    <li>Metti nome, inserzionista, primo e ultimo giorno, sale e passaggi concordati in tutto. Se non c'è un numero concordato lascia vuoto: GiuLi li conta e basta.</li>
+    <li>Se vuoi, le clip prendono anche la <a href="../video/#scadenza">scadenza</a> dell'ultimo giorno.</li>
+  </ol>
+  <ul class="plain">
+    <li>La barra dice quanti passaggi sono andati, la tacca dove si dovrebbe essere oggi. Sotto c'è quanti ne servono al giorno e quanti sono già negli spettacoli in
+      programma.</li>
+    <li>Se una campagna resta indietro, è cominciata e non è mai andata, o è finita con dei passaggi in meno, c'è un avviso in Diagnostica › Avvisi.</li>
+    <li><kbd>Foglio</kbd> prepara il resoconto per l'inserzionista, giorno per giorno e sala per sala, da stampare.</li>
+    <li>Contano i passaggi interi, nelle sale concordate. Gli spettacoli dopo mezzanotte sono del giorno prima.</li>
+  </ul>
+  <p>GiuLi conta e avvisa: non mette e non toglie pubblicità dalle playlist.</p>
 
   <h2 id="foyer">Schermo per il foyer</h2>
   <p>In <b>Calendario › Foyer</b> trovi un indirizzo da aprire su una TV: gli spettatori vedono film, sala e ora, e quanto manca all'inizio.</p>

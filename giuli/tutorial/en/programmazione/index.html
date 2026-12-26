@@ -31,6 +31,9 @@
       <li><a href="#programmare">Scheduling a show</a></li>
       <li><a href="#spostare">Moving, repeating and swapping</a></li>
       <li><a href="#affollamento">Crowding: screens that end together</a></li>
+      <li><a href="#pulizia">Time to clean the screen</a></li>
+      <li><a href="#ritardo">When a screen runs late</a></li>
+      <li><a href="#note">Show notes</a></li>
       <li><a href="#menu">The menu of a show</a></li>
       <li><a href="#solo-questo">Edit this show only</a></li>
       <li><a href="#pulisci">Clear schedule</a></li>
@@ -38,7 +41,9 @@
       <li><a href="#invio">Sending to the servers</a></li>
       <li><a href="#stampa">Printing the schedule</a></li>
       <li><a href="#proiezioni">Screenings log</a></li>
+      <li><a href="#volume">The volume of each film</a></li>
       <li><a href="#passaggi">Advert plays</a></li>
+      <li><a href="#campagne">Advertising campaigns</a></li>
       <li><a href="#foyer">Screen for the foyer</a></li>
       <li><a href="#domande">Frequently asked questions</a></li>
     </ol>
@@ -166,6 +171,37 @@
   </ul>
   <p>It is only a warning: it does not block anything and does not change the times by itself.</p>
 
+  <h2 id="pulizia">Time to clean the screen</h2>
+  <p>GiuLi can tell you when there is not enough time between one show and the next, in the same screen, to let the audience out and clean. It is off until an
+    administrator enters the minutes.</p>
+  <ul class="plain">
+    <li>Tap <kbd>🧹 Cleaning</kbd>, above the timeline, and choose the minimum minutes. A larger screen can have more: you choose screen by screen.</li>
+    <li>Breaks that are too short appear at the top ("17:37 · Screen 1 · 8 min") and in the timeline, between the two shows. For today, only those still to come.</li>
+    <li>If you drag a show the warning changes at once. It is also in the show window and in the <a href="#controllo">Day check</a>.</li>
+    <li>The minutes are counted from the end of the playlist to the start of the next one.</li>
+  </ul>
+  <p>It is only a warning: GiuLi does not stop you from scheduling and does not move anything.</p>
+
+  <h2 id="ritardo">When a screen runs late</h2>
+  <p>If a film started late or stopped, it may end when the next show should already be starting. GiuLi sees it from the playback and says so in the Dashboard, in
+    Scheduling, in Alerts and on Telegram: "the current film ends around 21:58, but the next show is at 21:45".</p>
+  <ol>
+    <li>Tap <kbd>New times</kbd>: for each overlapping show there is a suggested time, with the time needed for the screen.</li>
+    <li>Correct the times with <kbd>−</kbd> and <kbd>+</kbd> if you like. GiuLi also checks the KDMs against the new times.</li>
+    <li>Press <kbd>Move</kbd>: the times change in GiuLi and in the server schedule.</li>
+  </ol>
+  <p>Nothing changes until you press Move. The box office and the display boards must be updated separately. With the server in manual mode GiuLi says nothing,
+    because in that screen you start the shows yourself.</p>
+
+  <h2 id="note">Show notes</h2>
+  <p>"Director in the house at 21:15", "school, 120 kids", "keep two seats in row F": open the show and write in the <b>Note</b> field, up to 300 characters.</p>
+  <ul class="plain">
+    <li>It appears with 📝 in Scheduling, in the Dashboard when the show is near, in Credits and Intermissions and in the Day check. It is in the printed schedule if
+      you tick <b>With the notes</b>.</li>
+    <li>You can also write it on a show placed directly on the server, and even after the show has started.</li>
+    <li>If you move the show, the note follows it. It is not sent to the server: it is only for the people working in the cinema.</li>
+  </ul>
+
   <h2 id="menu">The menu of a show</h2>
   <p>Right click on the box, or finger held for half a second on a tablet:</p>
   <ul class="plain">
@@ -255,6 +291,18 @@
   <p>Playlists with a film count, or with a content of at least 20 minutes. Short tests outside the schedule are not written. The list starts when GiuLi
     gets this feature and is kept for a little over two years; <kbd>CSV</kbd> downloads it for a spreadsheet.</p>
 
+  <h2 id="volume">The volume of each film</h2>
+  <p>While a film is playing GiuLi records the volume you are using, and reminds you when the film comes back or changes screen.</p>
+  <ul class="plain">
+    <li>You find it next to the volume, in Dashboard and Controls, as soon as the playlist is loaded: "last time in Screen 2: 5.2 (24/12)". It is also in the show
+      window.</li>
+    <li>In <b>Screenings</b>, <kbd>🔊 Film volumes</kbd> lists them all, screen by screen.</li>
+    <li>What counts is the volume kept the longest during the film: adverts, trailers and end credits do not count. If you changed it during the film, the
+      minute-by-minute view of the screening says so.</li>
+    <li>It needs an audio processor connected to GiuLi. With any screen server.</li>
+  </ul>
+  <p>GiuLi only shows it: it never changes the volume by itself.</p>
+
   <h2 id="passaggi">Advert plays</h2>
   <p>In <b>Calendar › Plays</b> you see how many times each advert was really played on screen, over the days you choose. GiuLi counts them while the
     servers play. Instead of adverts you can look at trailers or shorts.</p>
@@ -268,6 +316,22 @@
   </ul>
   <p>Counting starts when GiuLi gets this feature: there is nothing for the days before. With GiuLi off the screenings go on, but those plays are not
     counted. A restart of a few seconds usually loses nothing. The list is kept for a little over two years.</p>
+
+  <h2 id="campagne">Advertising campaigns</h2>
+  <p>In <b>Calendar › Plays</b>, with the <kbd>Campaigns</kbd> button, you write what you agreed with an advertiser and see how it is going.</p>
+  <ol>
+    <li>Tap <kbd>+ New campaign</kbd>, or tick the adverts in the list of plays and tap <kbd>New campaign with these</kbd>.</li>
+    <li>Enter name, advertiser, first and last day, screens and the total number of agreed plays. If no number was agreed leave it empty: GiuLi just counts them.</li>
+    <li>If you like, the clips also get the <a href="../video/#scadenza">expiry</a> of the last day.</li>
+  </ol>
+  <ul class="plain">
+    <li>The bar shows how many plays have gone out, the mark where you should be today. Below you see how many a day are needed and how many are already in the
+      scheduled shows.</li>
+    <li>If a campaign falls behind, has started and was never shown, or ended with fewer plays, there is a warning in Diagnostics › Alerts.</li>
+    <li><kbd>Sheet</kbd> prepares the report for the advertiser, day by day and screen by screen, ready to print.</li>
+    <li>Only full plays count, in the agreed screens. Shows after midnight belong to the day before.</li>
+  </ul>
+  <p>GiuLi counts and warns: it does not add or remove adverts from the playlists.</p>
 
   <h2 id="foyer">Screen for the foyer</h2>
   <p>In <b>Calendar › Foyer</b> there is an address to open on a TV: the audience sees film, screen and time, and how long until it starts.</p>
