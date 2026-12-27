@@ -9,6 +9,7 @@ Non serve compilare niente: quello che è nel ramo è quello che va online.
 index.html                      la pagina (CSS e JS inclusi)
 404.html                        la pagina per gli indirizzi che non esistono
 noc/index.html                  la scorciatoia www.sigrafilm.it/noc
+giulidiprova/index.html         la scorciatoia www.sigrafilm.it/giulidiprova (GiuLi di prova)
 mappa/                          la mappa dei cinema per i clienti (www.sigrafilm.it/mappa)
 supporttool/                    il Support Tool, aperto con il PIN (www.sigrafilm.it/supporttool)
 robots.txt, sitemap.xml         le indicazioni per i motori di ricerca
