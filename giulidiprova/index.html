@@ -7,7 +7,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GiuLi di test · Sigra Film</title>
+<title>Prova GiuLi · Sigra Film</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.sigrafilm.it/giulidiprova/">
 <link rel="icon" type="image/png" href="../giuli/assets/logo.png">
@@ -45,9 +45,9 @@
 <body>
   <div class="scatola">
     <img src="../giuli/assets/logo.png" alt="GiuLi" style="width:auto;height:64px;border-radius:0">
-    <h1 id="titolo">Ti stiamo portando al GiuLi di test</h1>
+    <h1 id="titolo">Ti stiamo portando alla prova di GiuLi</h1>
     <p id="testo">È un cinema finto con quattro sale: premi quello che vuoi, non si rompe niente. Se fra un attimo non succede niente, aprilo da qui.</p>
-    <a class="tasto" id="apri" href="http://188.8.192.138:8600/">Apri GiuLi di test</a>
+    <a class="tasto" id="apri" href="http://188.8.192.138:8600/">Prova GiuLi</a>
     <p class="minuta"><span id="nota">Se non risponde, riprova più tardi.</span> <a id="torna" href="../giuli/">Torna a GiuLi</a></p>
   </div>
   <script>
@@ -55,10 +55,10 @@
     if (/[?&]lang=en\b/.test(location.search)) {
       vai += '?lang=en';
       document.documentElement.lang = 'en';
-      document.title = 'GiuLi test version · Sigra Film';
-      document.getElementById('titolo').textContent = 'Taking you to the GiuLi test version';
+      document.title = 'Try GiuLi · Sigra Film';
+      document.getElementById('titolo').textContent = 'Taking you to the GiuLi demo';
       document.getElementById('testo').textContent = 'It is a pretend cinema with four screens: press whatever you like, nothing breaks. If nothing happens in a moment, open it from here.';
-      document.getElementById('apri').textContent = 'Open the GiuLi test version';
+      document.getElementById('apri').textContent = 'Try GiuLi';
       document.getElementById('nota').textContent = 'If it does not respond, please try again later.';
       document.getElementById('torna').textContent = 'Back to GiuLi';
       document.getElementById('torna').href = '../giuli/en/';

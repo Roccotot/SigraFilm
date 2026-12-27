@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- versione 2026-12-24 06:25 UTC -->
-<html lang="it" data-versione="2026-12-24 06:25">
+<!-- versione 2026-12-27 16:26 UTC -->
+<html lang="it" data-versione="2026-12-27 16:26">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1691,6 +1691,23 @@ footer {
 .giuli-lead { color: var(--text-2); font-size: 1.02rem; margin-bottom: 26px; max-width: 58ch; }
 .giuli-body .contratto-voci { margin-bottom: 30px; gap: 16px; }
 .giuli-azioni { display: flex; flex-wrap: wrap; gap: 12px; }
+.giuli-prova { color: var(--text-3); font-size: .86rem; margin-top: 14px; }
+.nav-links .nav-giuli, .nav-drawer .nav-giuli { color: var(--gold); }
+.hero-giuli {
+  display: inline-flex; align-items: center; gap: 14px;
+  max-width: 100%; margin-bottom: 30px; padding: 11px 20px 11px 13px;
+  border: 1px solid var(--gold-line); border-radius: var(--r-xl);
+  background: rgba(10,10,11,.62);
+  color: var(--text); text-decoration: none;
+  transition: transform .25s, border-color .25s;
+}
+.hero-giuli:hover { transform: translateY(-3px); border-color: var(--gold); }
+.hero-giuli:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.hero-giuli img { width: 40px; height: 40px; flex: none; }
+.hero-giuli b { display: block; font-family: var(--ff-display); font-size: 1rem; line-height: 1.25; }
+.hero-giuli small { display: block; color: var(--text-2); font-size: .84rem; line-height: 1.4; }
+.hero-giuli .freccia { color: var(--gold); font-size: 1.2rem; }
+.hero-content > .hero-giuli { animation-delay: .9s; }
 .giuli-panel {
   border: 1px solid var(--gold-line);
   border-radius: var(--r-xl);
@@ -1758,9 +1775,9 @@ footer {
     </a>
 
     <nav class="nav-links" aria-label="Navigazione principale">
+      <a class="nav-giuli" href="#giuli">GiuLi</a>
       <a href="#chisiamo">Chi siamo</a>
       <a href="#servizi">Servizi</a>
-      <a href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
       <a href="#galleria">Galleria</a>
       <a href="#marchi">Marchi</a>
     </nav>
@@ -1771,9 +1788,9 @@ footer {
 </header>
 
 <div class="nav-drawer" id="nav-drawer">
+  <a class="nav-giuli" href="#giuli">GiuLi</a>
   <a href="#chisiamo">Chi siamo</a>
   <a href="#servizi">Servizi</a>
-  <a href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
   <a href="#galleria">Galleria</a>
   <a href="#marchi">Marchi</a>
   <a href="#contatti">Contatti</a>
@@ -1807,6 +1824,12 @@ footer {
         <a class="btn btn-noc" href="noc/" target="_blank" rel="noopener">🖥️ Portale assistenza NOC</a>
       </div>
 
+      <a class="hero-giuli" href="#giuli">
+        <img src="giuli/assets/logo.png" width="40" height="40" alt="">
+        <span><b>GiuLi, il nostro software per il cinema</b><small>Tutte le sale da un solo schermo. Provalo adesso.</small></span>
+        <span class="freccia" aria-hidden="true">→</span>
+      </a>
+
       <div class="hero-trust">
         <span><span class="check">✓</span> <b>70+</b>&nbsp;anni di attività</span>
         <span><span class="check">✓</span> <b data-dato="hero-sale">165</b>&nbsp;sale seguite</span>
@@ -1815,13 +1838,57 @@ footer {
     </div>
   </div>
 
-  <a class="scroll-hint" href="#chisiamo" aria-label="Scorri alla sezione Chi siamo">
+  <a class="scroll-hint" href="#giuli" aria-label="Scorri alla sezione GiuLi">
     scorri
     <span class="arrow" aria-hidden="true"></span>
   </a>
 </section>
 
 <main id="main">
+
+<!-- ============================ GIULI ============================ -->
+<!-- In evidenza, prima di "Chi siamo" (Rocco, 27/12/2026: "dagli importanza"). -->
+<section class="section giuli-spot" id="giuli">
+  <div class="wrap">
+    <div class="giuli-grid">
+      <div class="giuli-body reveal">
+        <span class="eyebrow"><span class="dot"></span> Il nostro software &middot; GiuLi</span>
+        <h2>Tutte le sale sotto controllo.<br><em>Da un solo schermo.</em></h2>
+        <p class="giuli-lead">
+          GiuLi è il Theatre Management System che abbiamo costruito noi, dentro le cabine che
+          seguiamo ogni giorno. Controlla server, proiettori e processori audio di ogni sala,
+          manda la programmazione direttamente ai server e ti avvisa, anche su Telegram, prima
+          che il problema arrivi in sala.
+        </p>
+        <ul class="contratto-voci">
+          <li><b>La serata non dipende dal TMS</b>Gli spettacoli sono nel programma dei server di sala: se il PC di GiuLi si spegne, la serata va avanti.</li>
+          <li><b>Dal botteghino al server</b>Le sessioni della settimana arrivano dal file del botteghino e con un clic vanno sui server, dopo il controllo di playlist, KDM e clip.</li>
+          <li><b>Dal PC, dal tablet, dal telefono</b>Si installa su un PC del cinema in pochi minuti e si apre dal browser, anche col dito sull'iPad. Uno o più cinema, in italiano e in inglese.</li>
+          <li><b>Funziona con quello che hai</b>Doremi, Dolby IMS3000, Barco, Christie, Cinemeccanica, NEC, Dolby CP750 / CP850 / CP950 e JBL CPi2000.</li>
+        </ul>
+        <div class="giuli-azioni">
+          <a class="btn btn-primary" href="giulidiprova/" target="_blank" rel="noopener">▶ Prova GiuLi</a>
+          <a class="btn btn-ghost" href="giuli/">Scopri GiuLi</a>
+          <a class="btn btn-ghost" href="giuli/#contatti">Richiedi una demo</a>
+        </div>
+        <p class="giuli-prova">Un cinema finto con quattro sale, tutto per te: premi quello che vuoi, senza registrazione.</p>
+      </div>
+
+      <div class="giuli-panel reveal" data-delay="1" aria-hidden="true">
+        <div class="giuli-top">
+          <img src="giuli/assets/logo.png" width="44" height="44" alt="" loading="lazy">
+          <span><b>GiuLi</b><small>Theatre Management</small></span>
+          <span class="giuli-live">● 3 sale in proiezione</span>
+        </div>
+        <div class="giuli-sala"><span class="n play">1</span><span class="t"><b>Film &middot; 2D Scope 5.1</b><span>01:12:40 / 01:58:10</span><span class="bar"><i style="width:61%"></i></span></span><span class="r">fine 22:41</span></div>
+        <div class="giuli-sala"><span class="n play">2</span><span class="t"><b>Trailer + Pubblicità</b><span>00:08:15 / 00:21:30</span><span class="bar"><i style="width:38%"></i></span></span><span class="r">poi il film</span></div>
+        <div class="giuli-sala"><span class="n pausa">3</span><span class="t"><b>Anteprima &middot; Intervallo</b><span>00:52:10 / 01:44:00</span><span class="bar"><i style="width:50%"></i></span></span><span class="r">riparte 21:15</span></div>
+        <div class="giuli-sala"><span class="n">4</span><span class="t"><b>Prossimo spettacolo 21:30</b><span>playlist pronta sul server &middot; KDM valido</span></span><span class="r">✓ pronta</span></div>
+        <p class="giuli-nota">Immagine dimostrativa con dati di fantasia</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============================ CHI SIAMO ============================ -->
 <section class="section" id="chisiamo">
@@ -2031,51 +2098,6 @@ footer {
         Ogni sala è diversa: <a href="mailto:assistenza@sigrafilm.it">scrivici</a> e
         prepariamo un contratto sulla tua.
       </p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ GIULI ============================ -->
-<!-- GiuLi è nascosto dalla home finché Rocco non dice di rimetterlo.
-     Per rimetterlo: togliere  hidden data-nascosto="giuli"  da questa
-     sezione, dalle due voci di menu e dalla riga nel piè di pagina
-     (cercare data-nascosto). Le pagine giuli/ restano online. -->
-<section class="section giuli-spot" id="giuli" hidden data-nascosto="giuli">
-  <div class="wrap">
-    <div class="giuli-grid">
-      <div class="giuli-body reveal">
-        <span class="eyebrow"><span class="dot"></span> Il nostro software &middot; GiuLi</span>
-        <h2>Tutte le sale sotto controllo.<br><em>Da un solo schermo.</em></h2>
-        <p class="giuli-lead">
-          GiuLi è il Theatre Management System che abbiamo costruito noi, dentro le cabine che
-          seguiamo ogni giorno. Controlla server, proiettori e processori audio di ogni sala,
-          manda la programmazione direttamente ai server e ti avvisa, anche su Telegram, prima
-          che il problema arrivi in sala.
-        </p>
-        <ul class="contratto-voci">
-          <li><b>La serata non dipende dal TMS</b>Gli spettacoli sono nel programma dei server di sala: se il PC di GiuLi si spegne, la serata va avanti.</li>
-          <li><b>Dal botteghino al server</b>Le sessioni della settimana arrivano dal file del botteghino e con un clic vanno sui server, dopo il controllo di playlist, KDM e clip.</li>
-          <li><b>Dal PC, dal tablet, dal telefono</b>Si installa su un PC del cinema in pochi minuti e si apre dal browser, anche col dito sull'iPad. Uno o più cinema, in italiano e in inglese.</li>
-          <li><b>Funziona con quello che hai</b>Doremi, Dolby IMS3000, Barco, Christie, Cinemeccanica, NEC, Dolby CP750 / CP850 / CP950 e JBL CPi2000.</li>
-        </ul>
-        <div class="giuli-azioni">
-          <a class="btn btn-primary" href="giuli/">Scopri GiuLi</a>
-          <a class="btn btn-ghost" href="giuli/#contatti">Richiedi una demo</a>
-        </div>
-      </div>
-
-      <div class="giuli-panel reveal" data-delay="1" aria-hidden="true">
-        <div class="giuli-top">
-          <img src="giuli/assets/logo.png" width="44" height="44" alt="" loading="lazy">
-          <span><b>GiuLi</b><small>Theatre Management</small></span>
-          <span class="giuli-live">● 3 sale in proiezione</span>
-        </div>
-        <div class="giuli-sala"><span class="n play">1</span><span class="t"><b>Film &middot; 2D Scope 5.1</b><span>01:12:40 / 01:58:10</span><span class="bar"><i style="width:61%"></i></span></span><span class="r">fine 22:41</span></div>
-        <div class="giuli-sala"><span class="n play">2</span><span class="t"><b>Trailer + Pubblicità</b><span>00:08:15 / 00:21:30</span><span class="bar"><i style="width:38%"></i></span></span><span class="r">poi il film</span></div>
-        <div class="giuli-sala"><span class="n pausa">3</span><span class="t"><b>Anteprima &middot; Intervallo</b><span>00:52:10 / 01:44:00</span><span class="bar"><i style="width:50%"></i></span></span><span class="r">riparte 21:15</span></div>
-        <div class="giuli-sala"><span class="n">4</span><span class="t"><b>Prossimo spettacolo 21:30</b><span>playlist pronta sul server &middot; KDM valido</span></span><span class="r">✓ pronta</span></div>
-        <p class="giuli-nota">Immagine dimostrativa con dati di fantasia</p>
-      </div>
     </div>
   </div>
 </section>
@@ -2662,7 +2684,7 @@ footer {
           <li><a href="#chisiamo">Chi siamo</a></li>
           <li><a href="#servizi">Servizi</a></li>
           <li><a href="#galleria">Galleria</a></li>
-          <li hidden data-nascosto="giuli"><a href="giuli/">GiuLi, il nostro TMS</a></li>
+          <li><a href="giuli/">GiuLi, il nostro TMS</a></li>
           <li><a href="#marchi">Marchi</a></li>
         </ul>
       </div>
@@ -2694,7 +2716,7 @@ footer {
 
     <div class="footer-credit">
       <span>Developed by <a href="https://www.linkedin.com/in/rocco-totaro-10944036/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>Rocco Totaro</b></a></span>
-      <span class="footer-ver" id="versione">v. 2026-12-24 06:25 UTC</span>
+      <span class="footer-ver" id="versione">v. 2026-12-27 16:26 UTC</span>
     </div>
   </div>
 </footer>
