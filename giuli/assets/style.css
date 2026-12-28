@@ -27,6 +27,16 @@ a{color:var(--gold);text-decoration:none}
 .btn.primary:hover{background:var(--gold-soft)}
 .btn.ghost{border-color:var(--border2);color:var(--text)}
 .btn.ghost:hover{border-color:var(--gold-line)}
+.btn.prova{background:var(--gold);color:#141000;padding:14px 30px 14px 16px;gap:15px;justify-content:flex-start;text-align:left;box-shadow:0 10px 38px rgba(249,194,0,.36)}
+.btn.prova:hover{background:var(--gold-soft)}
+.btn.prova:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.prova b{display:block;font-size:21px;line-height:1.2}
+.btn.prova small{display:block;font-size:13.5px;font-weight:600;line-height:1.35;color:rgba(20,16,0,.78)}
+.btn.prova .play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141000;color:var(--gold);font-size:17px;padding-left:3px}
+.hero .cta .btn.prova{flex:0 1 auto;min-width:0;white-space:normal}
+.btn.prova>span:last-child{min-width:0}
+@media (max-width:640px){.hero .cta .btn.prova{flex:1 1 100%}}
+.hero .cta{align-items:center}
 .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em;font-family:var(--ff-head)}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
