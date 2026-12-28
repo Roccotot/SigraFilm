@@ -33,7 +33,12 @@ a{color:var(--gold);text-decoration:none}
 .btn.prova b{display:block;font-size:21px;line-height:1.2}
 .btn.prova small{display:block;font-size:13.5px;font-weight:600;line-height:1.35;color:rgba(20,16,0,.78)}
 .btn.prova .play{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#141000;color:var(--gold);font-size:17px;padding-left:3px}
-.hero .cta .btn.prova{flex:0 1 auto;min-width:0;white-space:normal}
+.btn.prova.app{background:var(--panel);border-color:var(--gold);color:var(--text);box-shadow:none}
+.btn.prova.app:hover{background:rgba(249,194,0,.12)}
+.btn.prova.app small{color:var(--text2)}
+.btn.prova.app .play{background:var(--gold);color:#141000;padding-left:0}
+.cta .acapo{flex:0 0 100%;height:0}
+.hero .cta .btn.prova{flex:0 1 auto;min-width:0;white-space:normal;padding-right:24px}
 .btn.prova>span:last-child{min-width:0}
 @media (max-width:640px){.hero .cta .btn.prova{flex:1 1 100%}}
 .hero .cta{align-items:center}
