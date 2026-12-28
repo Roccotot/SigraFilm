@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- versione 2026-12-27 16:26 UTC -->
-<html lang="it" data-versione="2026-12-27 16:26">
+<!-- versione 2026-12-28 05:53 UTC -->
+<html lang="it" data-versione="2026-12-28 05:53">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1775,7 +1775,7 @@ footer {
     </a>
 
     <nav class="nav-links" aria-label="Navigazione principale">
-      <a class="nav-giuli" href="#giuli">GiuLi</a>
+      <a class="nav-giuli" href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
       <a href="#chisiamo">Chi siamo</a>
       <a href="#servizi">Servizi</a>
       <a href="#galleria">Galleria</a>
@@ -1788,7 +1788,7 @@ footer {
 </header>
 
 <div class="nav-drawer" id="nav-drawer">
-  <a class="nav-giuli" href="#giuli">GiuLi</a>
+  <a class="nav-giuli" href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
   <a href="#chisiamo">Chi siamo</a>
   <a href="#servizi">Servizi</a>
   <a href="#galleria">Galleria</a>
@@ -1824,7 +1824,7 @@ footer {
         <a class="btn btn-noc" href="noc/" target="_blank" rel="noopener">🖥️ Portale assistenza NOC</a>
       </div>
 
-      <a class="hero-giuli" href="#giuli">
+      <a class="hero-giuli" href="#giuli" hidden data-nascosto="giuli">
         <img src="giuli/assets/logo.png" width="40" height="40" alt="">
         <span><b>GiuLi, il nostro software per il cinema</b><small>Tutte le sale da un solo schermo. Provalo adesso.</small></span>
         <span class="freccia" aria-hidden="true">→</span>
@@ -1838,7 +1838,7 @@ footer {
     </div>
   </div>
 
-  <a class="scroll-hint" href="#giuli" aria-label="Scorri alla sezione GiuLi">
+  <a class="scroll-hint" href="#chisiamo" aria-label="Scorri alla sezione Chi siamo">
     scorri
     <span class="arrow" aria-hidden="true"></span>
   </a>
@@ -1847,8 +1847,13 @@ footer {
 <main id="main">
 
 <!-- ============================ GIULI ============================ -->
-<!-- In evidenza, prima di "Chi siamo" (Rocco, 27/12/2026: "dagli importanza"). -->
-<section class="section giuli-spot" id="giuli">
+<!-- In evidenza, prima di "Chi siamo" (Rocco, 27/12/2026: "dagli importanza").
+     Nascosto per ora (Rocco, 28/12/2026). Per rimetterlo: togliere
+     hidden data-nascosto="giuli"  nei cinque punti (cercare data-nascosto:
+     due voci di menu, richiamo in alto, questa sezione, piè di pagina) e
+     riportare "scorri" (scroll-hint) a #giuli. Le pagine giuli/ e
+     giulidiprova/ restano online. -->
+<section class="section giuli-spot" id="giuli" hidden data-nascosto="giuli">
   <div class="wrap">
     <div class="giuli-grid">
       <div class="giuli-body reveal">
@@ -2684,7 +2689,7 @@ footer {
           <li><a href="#chisiamo">Chi siamo</a></li>
           <li><a href="#servizi">Servizi</a></li>
           <li><a href="#galleria">Galleria</a></li>
-          <li><a href="giuli/">GiuLi, il nostro TMS</a></li>
+          <li hidden data-nascosto="giuli"><a href="giuli/">GiuLi, il nostro TMS</a></li>
           <li><a href="#marchi">Marchi</a></li>
         </ul>
       </div>
@@ -2716,7 +2721,7 @@ footer {
 
     <div class="footer-credit">
       <span>Developed by <a href="https://www.linkedin.com/in/rocco-totaro-10944036/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>Rocco Totaro</b></a></span>
-      <span class="footer-ver" id="versione">v. 2026-12-27 16:26 UTC</span>
+      <span class="footer-ver" id="versione">v. 2026-12-28 05:53 UTC</span>
     </div>
   </div>
 </footer>
