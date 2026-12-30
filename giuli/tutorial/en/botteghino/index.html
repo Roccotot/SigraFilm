@@ -21,12 +21,13 @@
 
   <span class="eyebrow">Tutorial · Calendar › Box office</span>
   <h1>Box office and Resync: from the box office file to the servers</h1>
-  <p class="lead">The box office already makes the week's schedule. With the <b>Box office</b> GiuLi reads the sessions file, you link each film to its playlist once, and with one button all the shows go to the screen servers. <b>Resync</b> then lets you send them again and follow the sends.</p>
+  <p class="lead">The box office already makes the week's schedule. With the <b>Box office</b> GiuLi reads the sessions file, you link each film to its playlist once, and with one button all the shows go to the screen servers. If the cinema sells its tickets with <b>Webtic</b> no file is needed: the programme arrives by itself. <b>Resync</b> then lets you send them again and follow the sends.</p>
 
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
       <li><a href="#prima">First time: the cinema code</a></li>
       <li><a href="#carica">Loading the sessions file</a></li>
+      <li><a href="#webtic">Programme read from Webtic</a></li>
       <li><a href="#abbina">Linking films to playlists</a></li>
       <li><a href="#programma">Scheduling: Schedule all</a></li>
       <li><a href="#sprogramma">Removing shows: Unschedule</a></li>
@@ -47,8 +48,29 @@
     <li><div><b>Press <kbd>Load sessions file…</kbd></b>
       <p>Or drag the file straight onto the page. GiuLi shows the week's films, each with its sessions.</p></div></li>
   </ol>
-  <p>If the box office changes something later, load the file again: GiuLi marks the shows <b>changed in the file</b> and those <b>no longer in
-    the file</b>, so you see straight away what to fix.</p>
+  <p>If the box office changes something later, load the file again: GiuLi marks the shows <b>changed at the box office</b> and those <b>no longer at
+    the box office</b>, so you see straight away what to fix.</p>
+
+  <h2 id="webtic">Programme read from Webtic</h2>
+  <p>If the cinema sells its tickets with Webtic, GiuLi reads films, days, times and screens from there: no file to load.</p>
+  <ol class="steps">
+    <li><div><b>Find the number</b>
+      <p>Open the cinema's page on Webtic: the number is the digits at the end of the address, for example <i>…/loadLocal/RM/1234</i>.</p></div></li>
+    <li><div><b>Enter it in GiuLi</b>
+      <p>In System › Setup, <kbd>Edit</kbd> the cinema, box <b>Webtic number</b> (the whole address works too). With <kbd>Test</kbd> you see the
+        cinema's name and which GiuLi screen each box office screen goes to.</p></div></li>
+    <li><div><b>Choose how often to read</b>
+      <p>Every 15, 30, 45 or 60 minutes, or only with the button. Then <kbd>Save</kbd>.</p></div></li>
+  </ol>
+  <p>At the top of the Box office page there is the time of the last reading and the <kbd>Read now</kbd> button. <b>Only the list</b> is updated: what
+    goes into the schedule and to the servers is what you schedule, as with the file.</p>
+  <ul>
+    <li><b>The playlists already chosen stay.</b> A show already scheduled in the same screen at the same time (or moved by a few minutes) is
+      recognised and stays as it is, with its playlist, even if you had added it by hand.</li>
+    <li><b>If the box office changes</b> the time or screen of a show already scheduled, or removes it, the Box office page flags it. You decide what to do.</li>
+    <li><b>Screens</b> are recognised by number or by name: "Rossa" goes to "Sala 2 Rossa". If one is not found, add the name to the screen name in GiuLi.</li>
+    <li><b>To go back to the file</b> empty the Webtic number box: the scheduled shows and the chosen playlists stay.</li>
+  </ul>
 
   <h2 id="abbina">Linking films to playlists</h2>
   <p>Each film has a menu with the cinema's playlists. GiuLi suggests one from the title, marked "suggested from the title: check and confirm":
@@ -75,7 +97,7 @@
   <p>Next to "Scheduled" there is the red button <kbd>Unschedule (n)</kbd>, where n is the number of shows. After confirming, it removes the
     film's shows that have not started yet from GiuLi and from the server schedules; the film goes back to "to schedule". Useful for example
     if you chose the wrong playlist: unschedule, choose the right one and schedule again.</p>
-  <p>To start again from scratch with another file there is <kbd>Clear the list</kbd>.</p>
+  <p>To start again from scratch with another file there is <kbd>Clear list</kbd>.</p>
 
   <h2 id="risincronizza">Resync</h2>
   <p>In <b>Calendar › Resync</b> the page is split in two. On the left shows are sent to the servers again, on the right you follow the sending
@@ -99,7 +121,8 @@
 
   <h2 id="domande">Frequently asked questions</h2>
   <div class="note"><b>The Box office shows nothing</b>
-    <p>Check the cinema code in System › Setup and that the file has sessions in that week.</p></div>
+    <p>Check the cinema code in System › Setup and that the file has sessions in that week. With Webtic look at the text at the top: if the programme
+      cannot be read the reason is there, and the list stays as it was.</p></div>
   <div class="note"><b>A film does not get scheduled</b>
     <p>No playlist is chosen in its menu, or there are problems (KDM, overlaps) and you answered not to schedule.</p></div>
   <div class="note"><b>I changed the playlist of a film already scheduled</b>
