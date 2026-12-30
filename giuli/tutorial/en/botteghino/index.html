@@ -21,13 +21,13 @@
 
   <span class="eyebrow">Tutorial · Calendar › Box office</span>
   <h1>Box office and Resync: from the box office file to the servers</h1>
-  <p class="lead">The box office already makes the week's schedule. With the <b>Box office</b> GiuLi reads the sessions file, you link each film to its playlist once, and with one button all the shows go to the screen servers. If the cinema sells its tickets with <b>Webtic</b> no file is needed: the programme arrives by itself. <b>Resync</b> then lets you send them again and follow the sends.</p>
+  <p class="lead">The box office already makes the week's schedule. With the <b>Box office</b> GiuLi reads the sessions file, you link each film to its playlist once, and with one button all the shows go to the screen servers. If the cinema sells its tickets with <b>Webtic</b> or <b>18tickets</b> no file is needed: the programme arrives by itself. <b>Resync</b> then lets you send them again and follow the sends.</p>
 
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
       <li><a href="#prima">First time: the cinema code</a></li>
       <li><a href="#carica">Loading the sessions file</a></li>
-      <li><a href="#webtic">Programme read from Webtic</a></li>
+      <li><a href="#webtic">Programme read from Webtic or 18tickets</a></li>
       <li><a href="#abbina">Linking films to playlists</a></li>
       <li><a href="#programma">Scheduling: Schedule all</a></li>
       <li><a href="#sprogramma">Removing shows: Unschedule</a></li>
@@ -51,13 +51,14 @@
   <p>If the box office changes something later, load the file again: GiuLi marks the shows <b>changed at the box office</b> and those <b>no longer at
     the box office</b>, so you see straight away what to fix.</p>
 
-  <h2 id="webtic">Programme read from Webtic</h2>
-  <p>If the cinema sells its tickets with Webtic, GiuLi reads films, days, times and screens from there: no file to load.</p>
+  <h2 id="webtic">Programme read from Webtic or 18tickets</h2>
+  <p>If the cinema sells its tickets with Webtic or 18tickets, GiuLi reads films, days, times and screens from there: no file to load.</p>
   <ol class="steps">
-    <li><div><b>Find the number</b>
-      <p>Open the cinema's page on Webtic: the number is the digits at the end of the address, for example <i>…/loadLocal/RM/1234</i>.</p></div></li>
-    <li><div><b>Enter it in GiuLi</b>
-      <p>In System › Setup, <kbd>Edit</kbd> the cinema, box <b>Webtic number</b> (the whole address works too). With <kbd>Test</kbd> you see the
+    <li><div><b>Choose the ticketing system</b>
+      <p>In System › Setup, <kbd>Edit</kbd> the cinema, menu <b>Ticketing: where the programme comes from</b>: sessions file, Webtic or 18tickets.</p></div></li>
+    <li><div><b>Enter the number or the website</b>
+      <p>With <b>Webtic</b> you need the cinema's number: the digits at the end of its page address, for example <i>…/loadLocal/RM/1234</i> (the whole address works
+        too). With <b>18tickets</b> you need the address of the website where the cinema sells its tickets, for example <i>www.cinemaname.com</i>. With <kbd>Test</kbd> you see the
         cinema's name and which GiuLi screen each box office screen goes to.</p></div></li>
     <li><div><b>Choose how often to read</b>
       <p>Every 15, 30, 45 or 60 minutes, or only with the button. Then <kbd>Save</kbd>.</p></div></li>
@@ -71,7 +72,9 @@
     <li><b>Screens</b> are recognised by number or by name: "Rossa" goes to "Sala 2 Rossa". If one is not found, add the name to the screen name in GiuLi.</li>
     <li><b>On the foyer screen</b> film posters and trailers arrive by themselves too, and with a tick the times even before you schedule them:
       see <a href="../programmazione/#foyer">Screen for the foyer</a>.</li>
-    <li><b>To go back to the file</b> empty the Webtic number box: the scheduled shows and the chosen playlists stay.</li>
+    <li><b>With 18tickets</b> GiuLi reads the first page of the website. If one day the page changes, the reading may stop: the Box office page says so at the top and the list stays
+      as it was. A film in its original version, if the website writes it next to the time, is a separate item, so you can give it its own playlist.</li>
+    <li><b>To go back to the file</b> choose "sessions file" in the ticketing menu: the scheduled shows and the chosen playlists stay.</li>
   </ul>
 
   <h2 id="abbina">Linking films to playlists</h2>
@@ -123,7 +126,7 @@
 
   <h2 id="domande">Frequently asked questions</h2>
   <div class="note"><b>The Box office shows nothing</b>
-    <p>Check the cinema code in System › Setup and that the file has sessions in that week. With Webtic look at the text at the top: if the programme
+    <p>Check the cinema code in System › Setup and that the file has sessions in that week. With Webtic or 18tickets look at the text at the top: if the programme
       cannot be read the reason is there, and the list stays as it was.</p></div>
   <div class="note"><b>A film does not get scheduled</b>
     <p>No playlist is chosen in its menu, or there are problems (KDM, overlaps) and you answered not to schedule.</p></div>
