@@ -279,3 +279,26 @@ footer .grow{flex:1}
 .foyer-da-solo{margin-top:18px;padding:14px 16px;border:1px solid var(--gold-line);border-radius:14px;background:var(--gold-dim);color:var(--text2);font-size:15px}
 .foyer-da-solo b{color:var(--text)}
 @media (max-width:640px){.foyer-tv{border-width:7px;padding:10px 11px;gap:6px;aspect-ratio:auto}}
+
+/* Logo Sigra Film in alto a sinistra: riporta al sito di Sigra Film.
+   Una lineetta lo separa dal marchio GiuLi che segue. */
+.sigra-home{display:flex;align-items:center;flex:none;padding-right:18px;margin-right:-6px;border-right:1px solid var(--border2)}
+.sigra-home img{height:32px;width:auto;display:block;border-radius:4px}
+.sigra-home:hover img,.sigra-home:focus-visible img{opacity:.85}
+/* Sul telefono non ci stanno tutti e due i marchi per intero, il tasto e la
+   bandiera: del marchio GiuLi resta il simbolo e il tasto si stringe. */
+@media (max-width:640px){
+  header.nav .wrap{gap:12px}
+  .sigra-home{padding-right:12px;margin-right:-2px}
+  .sigra-home img{height:26px}
+  .logo-link .brand-txt{display:none}
+  header.nav .btn{padding:9px 15px;font-size:13.5px;white-space:nowrap}
+  header.nav .lang{margin-left:0}
+}
+@media (max-width:380px){
+  header.nav .wrap{gap:9px}
+  .sigra-home{padding-right:9px;margin-right:0}
+  .sigra-home img{height:22px}
+  .logo-link img{width:32px;height:32px}
+  header.nav .btn{padding:8px 12px;font-size:13px}
+}
