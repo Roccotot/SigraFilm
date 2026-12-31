@@ -128,6 +128,10 @@ header.nav .btn{padding:9px 18px;font-size:14px}
 
 /* ── in evidenza ── */
 .spot{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+/* Le colonne possono stringersi sotto la larghezza del contenuto: senza,
+   una riga che non va a capo (i titoli nella TV del foyer) allargava la
+   colonna oltre lo schermo dei telefoni piccoli */
+.spot > *{min-width:0}
 .spot + .spot{margin-top:88px}
 .spot.rev .spot-txt{order:2}
 .spot-txt h3{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin:10px 0 14px}
@@ -150,7 +154,7 @@ header.nav .btn{padding:9px 18px;font-size:14px}
 .tl-srv{position:absolute;top:0;bottom:0;width:2px;background:#3b82f6;border-radius:2px}
 .tl-show.kdm-no{background:linear-gradient(180deg,#5a2226,#461a1d);border-color:#8a3036;color:#ffc9cc}
 .plx{display:grid;gap:6px;font-size:12.5px}
-.plx-row{display:grid;grid-template-columns:74px auto 1fr auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.plx-row{display:grid;grid-template-columns:74px auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
 .plx-row code{font:11.5px ui-monospace,Consolas,monospace;color:var(--muted)}
 .plx-row b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plx-row.sub{margin-left:26px;border-left:3px solid var(--gold);background:rgba(249,194,0,.06)}
@@ -228,8 +232,8 @@ footer .grow{flex:1}
   .toast{margin:-18px 8px 0 auto}
   .final-box{padding:40px 20px}
   .room{grid-template-columns:40px 1fr}.room .chip{display:none}
-  .plx-row{grid-template-columns:62px auto 1fr auto;gap:8px}
-  .plx-row.sala{grid-template-columns:62px auto 1fr}.plx-row.sala .rooms{grid-column:2 / -1}
+  .plx-row{grid-template-columns:62px auto minmax(0,1fr) auto;gap:8px}
+  .plx-row.sala{grid-template-columns:62px auto minmax(0,1fr)}.plx-row.sala .rooms{grid-column:2 / -1}
 }
 
 /* ── lingua ── */
@@ -301,4 +305,23 @@ footer .grow{flex:1}
   .sigra-home img{height:22px}
   .logo-link img{width:32px;height:32px}
   header.nav .btn{padding:8px 12px;font-size:13px}
+}
+
+/* Playlist dimostrativa: l'etichetta "Intervallo pubblicità" sta sotto il
+   nome della clip, invece di uscire dal riquadro o venire tagliata */
+.plx-row.int b{white-space:normal}
+.plx-row.int .tag{display:block;width:fit-content;margin:3px 0 0}
+/* Sui telefoni stretti si toglie la colonna dell'ora di partenza: nome e
+   durata restano leggibili */
+@media (max-width:420px){
+  .plx-row,.plx-row.sala{grid-template-columns:auto minmax(0,1fr) auto}
+  .plx-row > code:first-child{display:none}
+  .plx-row.sala .rooms{grid-column:1 / -1}
+  .plx-row.sub{margin-left:12px}
+}
+/* TV del foyer sul telefono: titoli e scritte vanno a capo, così si
+   leggono per intero con "Si può entrare" e gli altri bollini */
+@media (max-width:640px){
+  .ft-row .t b,.ft-row .t small,.foyer-tv .ft-riga{white-space:normal}
+  .ft-chip{margin:2px 0 0 0}
 }
