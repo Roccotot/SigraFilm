@@ -29,6 +29,7 @@
       <li><a href="#novita">What's new and version number</a></li>
       <li><a href="#licenza">Licence</a></li>
       <li><a href="#backup">Backup</a></li>
+      <li><a href="#avvio">GiuLi when the PC is turned on</a></li>
       <li><a href="#rete">PC network and firewall</a></li>
       <li><a href="#avvisi">Telegram and KDMs from email</a></li>
       <li><a href="#importa">Coming from another TMS</a></li>
@@ -52,7 +53,8 @@
       the one in use without touching it and tests it on that PC. Only if GiuLi starts well with the new Python does it switch to it, at the
       restart. On Windows, if after the restart GiuLi does not answer within two minutes, it goes back by itself to the previous Python and
       writes it in the Log; on Linux the previous Python stays next to it, in the python.vecchio folder. It takes a couple of minutes more than usual; the screens keep working. At night the new Python is taken automatically
-      only once Sigra Film has already tested it in a cinema.</p></div>
+      only once Sigra Film has already tested it in a cinema.</p>
+    <p>While the Python is changing do not open GiuLi by hand: the page comes back by itself. If the change fails GiuLi stays as it was, does not retry by itself and writes the reason below the tick.</p></div>
   <div class="note"><b>Update reported to Sigra Film</b>
     <p>After each update GiuLi automatically tells Sigra Film the name of the cinema, the installation code, the version, the date and the
       PC's system, so Sigra Film knows which installations are up to date. There is nothing to set up and no personal data is sent; the
@@ -101,6 +103,15 @@
   </ol>
   <p>If you chose the wrong day, restore the backup GiuLi made just before: the card tells you which one it is.</p>
 
+  <h2 id="avvio">GiuLi when the PC is turned on</h2>
+  <p>On Windows, by default, GiuLi starts when someone signs in to Windows. If the PC stays on the sign-in screen after a restart, GiuLi stays off.</p>
+  <ul class="plain">
+    <li>In the <b>GiuLi startup</b> box tap <kbd>Start when the PC is turned on</kbd>. If the Windows prompt appears on the TMS PC, answer <b>Yes</b>.</li>
+    <li>It applies from the next PC restart: the GiuLi running at that moment is not touched.</li>
+    <li>From then on there is no GiuLi icon next to the clock: to restart it use this page. If GiuLi uses a network folder, write it in full (\\name\folder), not with a drive letter.</li>
+    <li>To go back tap <kbd>Go back: only when signing in to Windows</kbd>.</li>
+    <li>On a Linux PC GiuLi already starts when the PC is turned on.</li>
+  </ul>
   <h2 id="rete">PC network and firewall</h2>
   <ul class="plain">
     <li><b>Network</b>: choose which network adapter of the PC handles <b>Management</b> (Auditorium network, the screen devices), which

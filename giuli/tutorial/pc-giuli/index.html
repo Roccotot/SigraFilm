@@ -29,6 +29,7 @@
       <li><a href="#novita">Novità e numero di versione</a></li>
       <li><a href="#licenza">Licenza</a></li>
       <li><a href="#backup">Backup</a></li>
+      <li><a href="#avvio">GiuLi all'accensione del PC</a></li>
       <li><a href="#rete">Rete e firewall del PC</a></li>
       <li><a href="#avvisi">Telegram e KDM dall'email</a></li>
       <li><a href="#importa">Se vieni da un altro TMS</a></li>
@@ -53,7 +54,8 @@
       riavvio. Su Windows, se dopo il riavvio GiuLi non risponde entro due minuti, torna da solo al Python di prima e lo scrive nel Registro;
       su Linux il Python di prima resta accanto, nella cartella python.vecchio. Ci vogliono
       un paio di minuti in più del solito; le sale continuano a funzionare. Di notte il Python nuovo si prende da solo solo quando Sigra Film
-      lo ha già provato in un cinema.</p></div>
+      lo ha già provato in un cinema.</p>
+    <p>Mentre cambia il Python non aprire GiuLi a mano: la pagina torna da sola. Se il cambio non riesce GiuLi resta com'era, non ci riprova da solo e scrive il perché sotto la spunta.</p></div>
   <div class="note"><b>Aggiornamento comunicato a Sigra Film</b>
     <p>Dopo ogni aggiornamento GiuLi comunica da solo a Sigra Film il nome del cinema, il codice impianto, la versione, la data e il
       sistema del PC, così Sigra Film sa quali impianti sono aggiornati. Non c'è niente da configurare e non parte nessun dato personale;
@@ -103,6 +105,16 @@
   </ol>
   <p>Se hai scelto il giorno sbagliato, ripristina il backup che GiuLi ha fatto subito prima: nella scheda c'è scritto qual è.</p>
 
+  <h2 id="avvio">GiuLi all'accensione del PC</h2>
+  <p>Su Windows, di serie, GiuLi parte quando qualcuno entra in Windows. Se dopo un riavvio il PC resta alla schermata di accesso, GiuLi resta spento.</p>
+  <ul class="plain">
+    <li>Nel riquadro <b>Avvio di GiuLi</b> tocca <kbd>Parti all'accensione del PC</kbd>. Se sul PC del TMS compare la richiesta di Windows, rispondi <b>Sì</b>.</li>
+    <li>Vale dal prossimo riavvio del PC: il GiuLi acceso in quel momento non si tocca.</li>
+    <li>Da lì in poi vicino all'orologio non c'è più l'icona di GiuLi: per riavviarlo usa questa pagina. Se GiuLi usa una cartella di rete, scrivila per intero (\\nome\cartella) e non
+      con la lettera del disco.</li>
+    <li>Per tornare com'era tocca <kbd>Torna a prima: solo entrando in Windows</kbd>.</li>
+    <li>Su un PC con Linux GiuLi parte già all'accensione.</li>
+  </ul>
   <h2 id="rete">Rete e firewall del PC</h2>
   <ul class="plain">
     <li><b>Rete</b>: si sceglie quale scheda di rete del PC fa la <b>Gestione</b> (rete Auditorium, i dispositivi delle sale), quale i
