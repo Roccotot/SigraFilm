@@ -257,3 +257,25 @@ footer .grow{flex:1}
 .rb svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;color:#8a8a94}
 .rb.o svg{color:#3fbf5f}.rb.lamp{--in:var(--gold)}.rb.lamp svg{color:#0f7a3c}
 .rb b{font:700 19px ui-monospace,Consolas,monospace;color:#22c3b5;letter-spacing:-.02em}
+
+/* ── Foyer: la TV per il pubblico, finta, accanto alla spiegazione ── */
+.foyer-tv{background:#050506;border:10px solid #1c1c20;border-radius:14px;aspect-ratio:16/9;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 1px #2c2c32}
+.foyer-tv .ft-top{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #26262a;padding-bottom:7px}
+.foyer-tv .ft-top b{font-size:clamp(13px,1.3vw,16px);letter-spacing:.06em;text-transform:uppercase}
+.foyer-tv .ft-top span{font:700 clamp(14px,1.5vw,19px) ui-monospace,Consolas,monospace;color:var(--gold)}
+.ft-row{display:grid;grid-template-columns:clamp(24px,2.6vw,34px) minmax(0,1fr) auto;gap:10px;align-items:center}
+.ft-row i{display:block;aspect-ratio:2/3;border-radius:3px;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.ft-row .t{min-width:0}
+.ft-row .t b{display:block;font-size:clamp(12px,1.15vw,14.5px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-row .t small{display:block;color:var(--muted);font-size:clamp(10px,.95vw,12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-row .o{text-align:right;font:700 clamp(13px,1.3vw,16px)/1.1 ui-monospace,Consolas,monospace}
+.ft-row .o small{display:block;font:600 10.5px var(--ff);color:var(--muted)}
+.ft-chip{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;font:700 10px var(--ff);letter-spacing:.02em;vertical-align:1px}
+.ft-chip.ok{background:rgba(63,191,95,.16);color:#6fdc8c}
+.ft-chip.tra{background:var(--gold-dim);color:var(--gold)}
+.ft-chip.corso{background:rgba(255,255,255,.07);color:var(--text2)}
+.foyer-tv .ft-riga{margin-top:auto;color:var(--muted);font-size:clamp(10px,.95vw,12px);border-top:1px solid #26262a;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foyer-nota{margin:10px 0 0;text-align:center;color:var(--muted);font-size:12px}
+.foyer-da-solo{margin-top:18px;padding:14px 16px;border:1px solid var(--gold-line);border-radius:14px;background:var(--gold-dim);color:var(--text2);font-size:15px}
+.foyer-da-solo b{color:var(--text)}
+@media (max-width:640px){.foyer-tv{border-width:7px;padding:10px 11px;gap:6px;aspect-ratio:auto}}
