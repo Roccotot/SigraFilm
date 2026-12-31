@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- versione 2026-12-30 15:11 UTC -->
-<html lang="it" data-versione="2026-12-30 15:11">
+<!-- versione 2026-12-31 09:16 UTC -->
+<html lang="it" data-versione="2026-12-31 09:16">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1610,7 +1610,12 @@ footer {
 
   /* Le corse per schermo stretto stanno nelle variabili in cima */
   .wrap { width: min(100% - 32px, var(--wrap)); }
-  .hero { min-height: auto; padding: calc(var(--nav-h) + 64px) 0 96px; }
+  .hero { min-height: auto; padding: calc(var(--nav-h) + 40px) 0 96px; }
+  /* Sul telefono il richiamo a GiuLi deve stare nella prima schermata:
+     si recupera spazio sopra e fra i tasti e il richiamo */
+  .hero-lead { margin-bottom: 26px; }
+  .hero-actions { margin-bottom: 18px; }
+  .hero-giuli { width: 100%; }
   .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
   .scroll-hint { display: none; }
   .quickbar { display: flex; }
@@ -1695,16 +1700,25 @@ footer {
 .nav-links .nav-giuli, .nav-drawer .nav-giuli { color: var(--gold); }
 .hero-giuli {
   display: inline-flex; align-items: center; gap: 14px;
-  max-width: 100%; margin-bottom: 30px; padding: 11px 20px 11px 13px;
-  border: 1px solid var(--gold-line); border-radius: var(--r-xl);
-  background: rgba(10,10,11,.62);
+  max-width: 100%; margin-bottom: 30px; padding: 12px 22px 12px 13px;
+  /* In evidenza (Rocco: "dagli importanza"): fondo dorato e un alone, per
+     distinguerlo dal tasto NOC che è solo bordato */
+  border: 1px solid var(--gold); border-radius: var(--r-xl);
+  background: linear-gradient(100deg, rgba(249,194,0,.24), rgba(249,194,0,.07) 70%), rgba(10,10,11,.7);
+  box-shadow: 0 0 0 4px rgba(249,194,0,.08), 0 16px 42px rgba(249,194,0,.18);
   color: var(--text); text-decoration: none;
-  transition: transform .25s, border-color .25s;
+  transition: transform .25s, box-shadow .25s, background .25s;
 }
-.hero-giuli:hover { transform: translateY(-3px); border-color: var(--gold); }
+.hero-giuli:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(100deg, rgba(249,194,0,.34), rgba(249,194,0,.12) 70%), rgba(10,10,11,.7);
+  box-shadow: 0 0 0 5px rgba(249,194,0,.14), 0 20px 50px rgba(249,194,0,.3);
+}
+.hero-giuli:hover .freccia { transform: translateX(4px); }
+.hero-giuli .freccia { transition: transform .25s; }
 .hero-giuli:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .hero-giuli img { width: 40px; height: 40px; flex: none; }
-.hero-giuli b { display: block; font-family: var(--ff-display); font-size: 1rem; line-height: 1.25; }
+.hero-giuli b { display: block; font-family: var(--ff-display); font-size: 1.06rem; line-height: 1.25; }
 .hero-giuli small { display: block; color: var(--text-2); font-size: .84rem; line-height: 1.4; }
 .hero-giuli .freccia { color: var(--gold); font-size: 1.2rem; }
 .hero-content > .hero-giuli { animation-delay: .9s; }
@@ -1775,7 +1789,7 @@ footer {
     </a>
 
     <nav class="nav-links" aria-label="Navigazione principale">
-      <a class="nav-giuli" href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
+      <a class="nav-giuli" href="#giuli">GiuLi</a>
       <a href="#chisiamo">Chi siamo</a>
       <a href="#servizi">Servizi</a>
       <a href="#galleria">Galleria</a>
@@ -1788,7 +1802,7 @@ footer {
 </header>
 
 <div class="nav-drawer" id="nav-drawer">
-  <a class="nav-giuli" href="#giuli" hidden data-nascosto="giuli">GiuLi</a>
+  <a class="nav-giuli" href="#giuli">GiuLi</a>
   <a href="#chisiamo">Chi siamo</a>
   <a href="#servizi">Servizi</a>
   <a href="#galleria">Galleria</a>
@@ -1824,7 +1838,7 @@ footer {
         <a class="btn btn-noc" href="noc/" target="_blank" rel="noopener">🖥️ Portale assistenza NOC</a>
       </div>
 
-      <a class="hero-giuli" href="#giuli" hidden data-nascosto="giuli">
+      <a class="hero-giuli" href="#giuli">
         <img src="giuli/assets/logo.png" width="40" height="40" alt="">
         <span><b>GiuLi, il nostro software per il cinema</b><small>Tutte le sale da un solo schermo. Provalo adesso.</small></span>
         <span class="freccia" aria-hidden="true">→</span>
@@ -1838,7 +1852,7 @@ footer {
     </div>
   </div>
 
-  <a class="scroll-hint" href="#chisiamo" aria-label="Scorri alla sezione Chi siamo">
+  <a class="scroll-hint" href="#giuli" aria-label="Scorri alla sezione GiuLi">
     scorri
     <span class="arrow" aria-hidden="true"></span>
   </a>
@@ -1847,13 +1861,13 @@ footer {
 <main id="main">
 
 <!-- ============================ GIULI ============================ -->
-<!-- In evidenza, prima di "Chi siamo" (Rocco, 27/12/2026: "dagli importanza").
-     Nascosto per ora (Rocco, 28/12/2026). Per rimetterlo: togliere
-     hidden data-nascosto="giuli"  nei cinque punti (cercare data-nascosto:
-     due voci di menu, richiamo in alto, questa sezione, piè di pagina) e
-     riportare "scorri" (scroll-hint) a #giuli. Le pagine giuli/ e
-     giulidiprova/ restano online. -->
-<section class="section giuli-spot" id="giuli" hidden data-nascosto="giuli">
+<!-- In evidenza, prima di "Chi siamo" (Rocco: "dagli importanza").
+     Rimesso il 31/12/2026 dopo essere stato nascosto. GiuLi compare in
+     cinque punti: le due voci di menu (in oro), il richiamo in testata
+     sotto i tasti, questa sezione e il piè di pagina; anche "scorri" porta
+     qui. Per nasconderlo di nuovo: aggiungere  hidden  a quei cinque
+     elementi e riportare scroll-hint a #chisiamo. -->
+<section class="section giuli-spot" id="giuli">
   <div class="wrap">
     <div class="giuli-grid">
       <div class="giuli-body reveal">
@@ -2689,7 +2703,7 @@ footer {
           <li><a href="#chisiamo">Chi siamo</a></li>
           <li><a href="#servizi">Servizi</a></li>
           <li><a href="#galleria">Galleria</a></li>
-          <li hidden data-nascosto="giuli"><a href="giuli/">GiuLi, il nostro TMS</a></li>
+          <li><a href="giuli/">GiuLi, il nostro TMS</a></li>
           <li><a href="#marchi">Marchi</a></li>
         </ul>
       </div>
@@ -2721,7 +2735,7 @@ footer {
 
     <div class="footer-credit">
       <span>Developed by <a href="https://www.linkedin.com/in/rocco-totaro-10944036/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>Rocco Totaro</b></a></span>
-      <span class="footer-ver" id="versione">v. 2026-12-30 15:11 UTC</span>
+      <span class="footer-ver" id="versione">v. 2026-12-31 09:16 UTC</span>
     </div>
   </div>
 </footer>
