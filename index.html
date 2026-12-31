@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- versione 2026-12-31 15:33 UTC -->
-<html lang="it" data-versione="2026-12-31 15:33">
+<!-- versione 2026-12-31 15:41 UTC -->
+<html lang="it" data-versione="2026-12-31 15:41">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1694,7 +1694,9 @@ footer {
 }
 .giuli-body h2 em { font-style: normal; color: var(--gold); }
 .giuli-lead { color: var(--text-2); font-size: 1.02rem; margin-bottom: 26px; max-width: 58ch; }
-.giuli-body .contratto-voci { margin-bottom: 30px; gap: 16px; }
+/* I tasti stanno subito sotto il sommario: chi arriva qui dal menu li vede
+   senza scorrere (Rocco). Le quattro voci seguono. */
+.giuli-body .contratto-voci { margin: 32px 0 0; gap: 16px; }
 .giuli-azioni { display: flex; flex-wrap: wrap; gap: 12px; }
 .giuli-prova { color: var(--text-3); font-size: .86rem; margin-top: 14px; }
 .nav-links .nav-giuli, .nav-drawer .nav-giuli { color: var(--gold); }
@@ -1879,18 +1881,16 @@ footer {
           manda la programmazione direttamente ai server e ti avvisa, anche su Telegram, prima
           che il problema arrivi in sala.
         </p>
-        <ul class="contratto-voci">
-          <li><b>La serata non dipende dal TMS</b>Gli spettacoli sono nel programma dei server di sala: se il PC di GiuLi si spegne, la serata va avanti.</li>
-          <li><b>Dal botteghino al server</b>Le sessioni della settimana arrivano dal file del botteghino e con un clic vanno sui server, dopo il controllo di playlist, KDM e clip.</li>
-          <li><b>Dal PC, dal tablet, dal telefono</b>Si installa su un PC del cinema in pochi minuti e si apre dal browser, anche col dito sull'iPad. Uno o più cinema, in italiano e in inglese.</li>
-          <li><b>Funziona con quello che hai</b>Doremi, Dolby IMS3000, Barco, Christie, Cinemeccanica, NEC, Dolby CP750 / CP850 / CP950 e JBL CPi2000.</li>
-        </ul>
         <div class="giuli-azioni">
           <a class="btn btn-primary" href="giulidiprova/" target="_blank" rel="noopener">▶ Prova GiuLi</a>
           <a class="btn btn-ghost" href="giuli/">Scopri GiuLi</a>
           <a class="btn btn-ghost" href="giuli/#contatti">Richiedi una demo</a>
         </div>
         <p class="giuli-prova">Un cinema finto con quattro sale, tutto per te: premi quello che vuoi, senza registrazione.</p>
+        <ul class="contratto-voci">
+          <li><b>La serata non dipende dal TMS</b>Gli spettacoli sono nel programma dei server di sala: se il PC di GiuLi si spegne, la serata va avanti.</li>
+          <li><b>Funziona con quello che hai</b>Doremi, Dolby IMS3000, Barco, Christie, Cinemeccanica, NEC, Dolby CP750 / CP850 / CP950 e JBL CPi2000.</li>
+        </ul>
       </div>
 
       <div class="giuli-panel reveal" data-delay="1" aria-hidden="true">
@@ -2735,7 +2735,7 @@ footer {
 
     <div class="footer-credit">
       <span>Developed by <a href="https://www.linkedin.com/in/rocco-totaro-10944036/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>Rocco Totaro</b></a></span>
-      <span class="footer-ver" id="versione">v. 2026-12-31 15:33 UTC</span>
+      <span class="footer-ver" id="versione">v. 2026-12-31 15:41 UTC</span>
     </div>
   </div>
 </footer>
