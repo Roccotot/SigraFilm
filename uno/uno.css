@@ -18,7 +18,8 @@ p { margin: 0; }
 
 .testa { position: sticky; top: 0; z-index: 10; background: rgba(10, 44, 54, .92); border-bottom: 1px solid var(--bordo); backdrop-filter: blur(10px); }
 .testa .wrap { display: flex; align-items: center; gap: 26px; min-height: 68px; }
-.testa .marchio img { width: 176px; height: auto; }
+.testa .sigra { flex: none; display: flex; align-items: center; padding-right: 20px; border-right: 1px solid var(--bordo); margin-right: -6px; min-height: 44px; } .testa .sigra img { width: 66px; }
+.testa .marchio { flex: none; } .testa .marchio img { width: 176px; height: auto; }
 .testa nav { display: flex; gap: 24px; margin-left: auto; }
 .testa nav a { color: var(--testo); text-decoration: none; font-weight: 500; font-size: .96rem; padding: 10px 0; }
 .testa nav a:hover { color: var(--linea); }
@@ -95,7 +96,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: cent
 }
 @media (max-width: 560px) {
   body { font-size: 16px; } .testa .wrap { gap: 12px; } .testa .marchio img { width: 142px; } .testa .tasto { padding: 6px 16px; }
+  .testa .sigra { padding-right: 12px; margin-right: 0; } .testa .sigra img { width: 56px; }
   .tv { border-width: 7px; border-radius: 20px; padding: 6px; } .parete > div { grid-template-columns: minmax(0, 1fr); } .parete { gap: 26px 16px; }
   .azioni .tasto { flex: 1 1 100%; }
 }
+@media (max-width: 460px) { .testa .tasto { display: none; } }          /* telefono: il tasto della prova è subito sotto, nella barra restano i due loghi e la lingua */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tasto { transition: none; } }
