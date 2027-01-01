@@ -58,7 +58,7 @@
   <ol class="steps">
     <li><div><b>Tick the content</b>
       <p>One or more, from any circle: a screen, the TMS, a NAS, an FTP folder, a USB drive.</p></div></li>
-    <li><div><b>Press the Copy button (the two sheets)</b>
+    <li><div><b>Press <kbd>⧉ Copy to…</kbd></b>
       <p>The choice of destinations opens: tap one or more dots, that is the screens, the TMS, the USB drive or an FTP folder.
       A screen where the content is there but incomplete (red dot in the "Present on" column) can be chosen to copy it again,
       and it is not used as a source.</p></div></li>
@@ -108,8 +108,8 @@
     <li>The dot in front of the name tells which network the copy travels on: <b>T</b> the Theater network (the content one), <b>A</b> the
       Auditorium network (the screen devices one), <b>C</b> the Cinema network, if there is one (the networks are chosen in
       <a href="../pc-giuli/#rete">PC and GiuLi › PC network</a>). Holding a finger or the mouse on it shows the full name.</li>
-    <li>Finished: green if it succeeded, red if it failed or was cancelled, with the time. The green and red buttons at the top show or
-      hide the successful and the failed ones. An interrupted copy to the TMS is restarted with <kbd>↻</kbd> and resumes from there.</li>
+    <li>Finished: green if it succeeded, red if it failed or was cancelled, with the time. The <kbd>✓ Done</kbd> and <kbd>✕ Failed</kbd> buttons show or
+      hide them. An interrupted copy to the TMS is restarted with <kbd>↻</kbd> and resumes from there.</li>
     <li><kbd>✕ Cancel all</kbd> at the top of Queued removes the copies waiting for their turn; at the top of Running it stops those that are
       copying (the queued ones then start). <kbd>🗑 Clear history</kbd> removes the finished copies from the list: the copied content stays.</li>
     <li><b>🕘 History</b>, at the top: the list of all copies finished in the last year, even after GiuLi restarts. For each copy you see
@@ -133,7 +133,7 @@
   <p>You can give a trailer or an ad the last day it is valid. Once that day has passed, GiuLi tells you if the clip is still in a playlist or in a
     show. It is only a warning: it does not stop shows, remove clips or delete DCPs by itself. Without dates nothing changes.</p>
   <ul class="plain">
-    <li><b>Setting the date</b>: tick one or more clips and tap <kbd>⏳</kbd>. Choose the day, or use the buttons <kbd>Today</kbd>, <kbd>In 7 days</kbd>,
+    <li><b>Setting the date</b>: tick one or more clips and tap <kbd>⏳ Expiry</kbd>. Choose the day, or use the buttons <kbd>Today</kbd>, <kbd>In 7 days</kbd>,
       <kbd>End of month</kbd>. You can also do it inside a playlist or a block: tap the clip name. The date applies to the whole cinema, so you set it once.</li>
     <li><b>When it expires</b>: the clip is valid for that whole day, shows after midnight included. Next to the name there is a yellow label
       "until"; from the next day it turns red, "expired".</li>
@@ -161,19 +161,19 @@
   <h2 id="spazio">Making room</h2>
   <div class="combo">
     <div><div class="hd"><b>Deleting clips</b></div>
-      <p>Tick the clips, press the bin and choose where to delete them from: one or more screens and/or the TMS. While a screen is playing, only
+      <p>Tick the clips, press <kbd>🗑 Delete</kbd> and choose where to delete them from: one or more screens and/or the TMS. While a screen is playing, only
         what is in the playlist in progress is blocked.</p></div>
     <div><div class="hd"><b>A screen's unused clips 🧹</b></div>
       <p>In a screen circle, the broom deletes in one go the clips that no playlist on its server uses. It shows the list first: untick those to
         keep. Never those of the playlist being played.</p></div>
     <div><div class="hd"><b>Clean up TMS storage 🧹</b></div>
-      <p>In the TMS circle, the broom finds half-finished copies, incomplete DCPs and files that are not DCPs. Folders and files that are not DCPs
+      <p>In the TMS circle, <kbd>More ▾</kbd> › <kbd>🧹 Clean up storage</kbd> finds half-finished copies, incomplete DCPs and files that are not DCPs. Folders and files that are not DCPs
         are not ticked: check yourself whether they are needed before deleting them.</p></div>
   </div>
 
   <h2 id="controllo">Checked DCPs</h2>
   <p>Every DCP copied to the TMS is checked straight away in a quick way (sizes and small files). For the full check, tick the TMS DCPs and
-    press ✓ <b>Verify</b>: GiuLi compares the files with the PKL hashes, read-only. If there are incomplete or damaged DCPs the page says so.</p>
+    press <kbd>More ▾</kbd> › <kbd>✓ Check</kbd>: GiuLi compares the files with the PKL hashes, read-only. If there are incomplete or damaged DCPs the page says so.</p>
 
   <h2 id="domande">Frequently asked questions</h2>
   <div class="note"><b>A screen does not show its content</b>

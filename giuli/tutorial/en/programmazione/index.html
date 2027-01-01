@@ -53,7 +53,7 @@
 
 <h2 id="leggere">Reading the timeline</h2>
   <p>At the top you choose the day: the ◀ ▶ arrows go to the previous and next day, <kbd>Today</kbd> goes back to today and is yellow when you are looking at today. The date box also
-    shows the day of the week. With <kbd>−</kbd> and <kbd>+</kbd> you change the zoom; with a mouse also with Ctrl + wheel over the timeline.
+    shows the day of the week. With <kbd>−</kbd> and <kbd>+</kbd>, on the right above the timeline, you change the zoom; with a mouse also with Ctrl + wheel over the timeline.
     The cinema day goes past midnight: late-night shows belong to the day they started.</p>
   <p>If you go to another GiuLi page or another browser tab and then come back, the day you were looking at stays. GiuLi goes back to today
     only if you were away for more than 2 hours or a new day has started in the meantime (after 04:00). Reloading the page starts from today.</p>
@@ -73,11 +73,13 @@
     <li><b>Inside each box</b> the lines for the feature start, the intermission and the end credits.</li>
     <li><b>Dashed border</b>: change not saved yet.</li>
   </ul>
-  <p>At the top there are also two ticks. <kbd>🎬 Feature start</kbd> writes under the time of each show also the time the feature starts;
+  <p>In the row above the timeline there are also two buttons. <kbd>🎬 Film start</kbd> writes under the time of each show also the time the feature starts;
     without it, the screen rows are lower. <kbd>☰ Show list</kbd> shows the list of the day's shows under the timeline.</p>
   <p>With the <kbd>Solid colours</kbd> button, on the right of the row of pages (see <a href="../primi-passi/#colori">First steps</a>), the timeline becomes solid blocks:
     times in a dark strip, the title with the symbols below, the part of the day already gone darker. The screen rows keep the same size and the colours mean the same things.</p>
-  <p><kbd>Refresh</kbd> reads schedule, playlists, KDMs and content from the servers again straight away.</p>
+  <p>At the top right there are the buttons you use most: <kbd>Check</kbd> (see <a href="#controllo">Day check</a>), <kbd>Print</kbd>, <kbd>Refresh</kbd>, which reads
+    schedule, playlists, KDMs and content from the servers again straight away, and in yellow <kbd>+ Show</kbd>. The others are under <kbd>More ▾</kbd>: Repeat scheduling, Swap screens,
+    Screen in use, Import shows, Resync the day and, at the bottom in red, Clear schedule.</p>
 
   <h2 id="controllo">Day check</h2>
   <p>The clipboard button with the tick, the first one in the middle of the bar, checks the day in view and tells you, screen by screen, whether everything
@@ -152,10 +154,10 @@
       <p>For the exact time: right click on the show (on a tablet keep your finger pressed) › <kbd>Set time…</kbd>. Type the time or use one
         minute earlier / one minute later. A time before 04:00 belongs to the night after the day shown. Then Save.</p></div>
     <div><div class="hd"><b>Repeat scheduling</b></div>
-      <p>Choose the screens, then the days on the calendar, and press <kbd>Repeat</kbd>: the schedule of the day shown is copied to those days.
+      <p>Under <kbd>More ▾</kbd>. Choose the screens, then the days on the calendar, and press <kbd>Repeat</kbd>: the schedule of the day shown is copied to those days.
         Past shows and shows overlapping those already scheduled are skipped and listed.</p></div>
     <div><div class="hd"><b>Swap screens</b></div>
-      <p>Choose the FROM screen and the TO screen: the shows move from one to the other, for example when a film goes to a bigger screen.</p></div>
+      <p>Under <kbd>More ▾</kbd>. Choose the FROM screen and the TO screen: the shows move from one to the other, for example when a film goes to a bigger screen.</p></div>
   </div>
 
   <h2 id="affollamento">Crowding: screens that end together</h2>
@@ -207,7 +209,7 @@
   </ul>
 
   <h2 id="occupata">Screen in use</h2>
-  <p>A birthday party, a meeting, the technician working in the booth: with <kbd>🚫 Screen in use</kbd> you mark that the screen is not free at that time.</p>
+  <p>A birthday party, a meeting, the technician working in the booth: with <kbd>More ▾</kbd> › <kbd>Screen in use</kbd> you mark that the screen is not free at that time.</p>
   <ul class="plain">
     <li>Choose one or more screens, the day, the hours or the whole day, the reason and a note. For a long closure choose the last day too.</li>
     <li>In Scheduling that time is hatched, and at the top there is the <b>⛔ In use</b> line. Tap to change or remove it.</li>
@@ -252,12 +254,12 @@
     Resync the day or the Resync page): the show takes the normal playlist again, is resent and turns green again.</p>
 
   <h2 id="pulisci">Clear schedule</h2>
-  <p>The broom button removes in one go the GiuLi shows of some screens on some days, from the server schedules too. Before deleting, GiuLi
+  <p><kbd>More ▾</kbd> › <kbd>Clear schedule</kbd> removes in one go the GiuLi shows of some screens on some days, from the server schedules too. Before deleting, GiuLi
     counts how many there are. By default past shows stay; with the tick <b>Also past ones</b> those go too, and they also disappear from the
     GiuLi reports.</p>
 
   <h2 id="csv">Importing shows from a file</h2>
-  <p>If the shows come from a spreadsheet and not from the Box office, <kbd>Import shows (CSV)</kbd> loads them in one go. The file has five
+  <p>If the shows come from a spreadsheet and not from the Box office, <kbd>More ▾</kbd> › <kbd>Import shows (CSV)</kbd> loads them in one go. The file has five
     columns, separated by semicolons or commas, and the first row names them like this: <kbd>cinema;screen;start;playlist;title</kbd>. For
     example <kbd style="white-space:normal;overflow-wrap:anywhere">Example Cinema;Screen 1;2026-12-05 20:30;Trailers + Standard film;Film title</kbd>. The start is written YYYY-MM-DD HH:MM; the
     title can be left empty. Screen and playlist must already exist in GiuLi with the same name. Wrong rows are listed; the others become
@@ -269,13 +271,13 @@
     <li>Shows go to the servers in a queue: one at a time per screen, different screens together. The queue is visible in Calendar › Resync.</li>
     <li>If you change a playlist or a dynamic block, the future shows already sent that use it are resent by themselves. Those starting within
       30 minutes stay as they are: resend them by hand. Shows already started or past are never touched.</li>
-    <li><kbd>Resync the day</kbd> sends again all the GiuLi shows of the day shown that need it. Those scheduled directly on the servers are
+    <li><kbd>More ▾</kbd> › <kbd>Resync the day</kbd> sends again all the GiuLi shows of the day shown that need it. Those scheduled directly on the servers are
       not touched. The sending runs in the background: you can keep working and, when it is done, GiuLi tells you how it went (whatever page you are on).</li>
     <li>If sending fails, the show stays in GiuLi with the ⚠ and the reason; an alert arrives too.</li>
   </ul>
 
   <h2 id="stampa">Printing the schedule</h2>
-  <p>The <b>printer</b> button, at the top of Scheduling, prepares a sheet to hang in the booth or to give to the box office and the ushers. Choose:</p>
+  <p>The <kbd>Print</kbd> button, at the top of Scheduling, prepares a sheet to hang in the booth or to give to the box office and the ushers. Choose:</p>
   <ul class="plain">
     <li><b>One day</b>: for each show the screen, start, film, film start, interval, credits and end. By screen or by time.</li>
     <li><b>Week in one table</b>: one row per film of each screen and one column per day, from Thursday to Wednesday. The start date can be changed.</li>
