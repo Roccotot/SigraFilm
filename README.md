@@ -21,6 +21,7 @@ strumenti/aggiorna_galleria.py  rigenera la galleria
 strumenti/aggiorna_numeri.py    riallinea i numeri all'inventario
 strumenti/aggiorna_versione.py  marca la pagina con data e ora
 strumenti/verifica_css.py       controlla che il foglio di stile sia integro
+strumenti/verifica_link.py      controlla che i collegamenti interni portino a pagine che esistono
 .github/workflows/galleria.yml  fa rigenerare la galleria da sola su GitHub
 ```
 
