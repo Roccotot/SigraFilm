@@ -18,7 +18,7 @@ img/                            logo e immagini fisse
 caroselli/                      le foto della galleria
   didascalie.txt                i testi sotto le foto
 strumenti/aggiorna_galleria.py  rigenera la galleria
-strumenti/aggiorna_numeri.py    riallinea i numeri all'inventario
+strumenti/aggiorna_numeri.py    riallinea i numeri a quelli della mappa
 strumenti/aggiorna_versione.py  marca la pagina con data e ora
 strumenti/verifica_css.py       controlla che il foglio di stile sia integro
 strumenti/verifica_link.py      controlla che i collegamenti interni portino a pagine che esistono
@@ -97,24 +97,18 @@ non rifà il lavoro già fatto.
 ## I numeri del sito
 
 I quattro numeri della sezione «Chi siamo» e le sale contate nell'occhiello
-della testata arrivano dall'inventario del
-[Support-Tool](https://github.com/Roccotot/Support-Tool). Quando l'inventario
-cambia, per riallinearli:
+della testata sono gli stessi della mappa dei cinema (`mappa/cinema.js`, che
+il repository [Support-Tool](https://github.com/Roccotot/Support-Tool)
+rigenera quando cambia l'inventario). Quando la mappa cambia, per riallinearli:
 
 ```bash
-git clone https://github.com/Roccotot/Support-Tool ../Support-Tool   # una volta sola
-python3 strumenti/aggiorna_numeri.py ../Support-Tool/index.html
+python3 strumenti/aggiorna_numeri.py
 ```
 
 Lo script riscrive da solo i numeri dentro `index.html` (i riquadri, la
 testata e la descrizione che Google mostra sotto il titolo); poi basta
-committare. Gli anni di attività si contano da soli dall'anno in corso.
-Dal Support-Tool non esce nulla che dica quali sale sono clienti: solo dei
-conteggi.
-
-Lo script si chiamava `aggiorna_mappa.py` e riscriveva anche le coordinate di
-una mappa di copertura, tolta dal sito a settembre 2026 insieme a Leaflet e
-alle mattonelle OpenStreetMap.
+committare. Le sale sono quelle al chiuso più gli schermi delle arene estive.
+Gli anni di attività si contano da soli dall'anno in corso.
 
 ## Le altre immagini
 

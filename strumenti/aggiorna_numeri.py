@@ -1,59 +1,38 @@
 #!/usr/bin/env python3
 """
-Aggiorna i numeri del sito a partire dall'inventario del Support-Tool.
+Aggiorna i numeri della prima pagina leggendoli dalla mappa dei cinema.
 
-    python3 strumenti/aggiorna_numeri.py [percorso/del/Support-Tool/index.html]
+    python3 strumenti/aggiorna_numeri.py
 
-Senza argomenti cerca una copia del Support-Tool accanto a questa cartella.
+Legge mappa/cinema.js, che il repository Support-Tool rigenera quando cambia
+l'inventario, e riscrive dentro index.html i quattro numeri della sezione
+"Chi siamo", le sale contate nell'occhiello della testata e la descrizione
+per i motori di ricerca. Così la prima pagina e www.sigrafilm.it/mappa dicono
+la stessa cosa (Rocco, 01/01/2027): le sale sono quelle al chiuso più gli
+schermi delle arene estive.
 
-Dal file legge le righe "Coord" dei tre elenchi (cinema in VPN, cinema su
-rete locale, arene estive), che valgono una per struttura, e riscrive dentro
-index.html i quattro numeri della sezione "Chi siamo" e le sale contate
-nell'occhiello della testata.
-
-Si chiamava aggiorna_mappa.py e riscriveva anche le coordinate della mappa di
-copertura: la mappa non c'è più. Dal Support-Tool non esce nulla che dica
-quali sale sono clienti, solo dei conteggi.
+Fino al 31/12/2026 leggeva l'index.html del Support-Tool e saltava un elenco:
+i conti non tornavano con quelli della mappa.
 """
 
 from datetime import date
 from pathlib import Path
+import json
 import re
 import sys
 
 RADICE = Path(__file__).resolve().parent.parent
 PAGINA = RADICE / "index.html"
 
-CANDIDATI = [
-    RADICE.parent / "roccotot" / "support-tool" / "index.html",
-    RADICE.parent / "Support-Tool" / "index.html",
-    RADICE.parent / "support-tool" / "index.html",
-]
-
-def sorgente() -> Path:
-    if len(sys.argv) > 1:
-        p = Path(sys.argv[1]).expanduser()
-        if not p.is_file():
-            sys.exit(f"File non trovato: {p}")
-        return p
-    for p in CANDIDATI:
-        if p.is_file():
-            return p
-    sys.exit(
-        "Non trovo l'index.html del Support-Tool. Passalo come argomento:\n"
-        "  python3 strumenti/aggiorna_numeri.py ../Support-Tool/index.html\n"
-        "Oppure clonalo accanto a questa cartella:\n"
-        "  git clone https://github.com/Roccotot/Support-Tool ../Support-Tool"
-    )
+MAPPA = RADICE / "mappa" / "cinema.js"
 
 
-def elenchi(testo: str) -> dict:
-    fuori = {}
-    for nome in ("RAW", "RAW_NOVPN", "RAW_ESTIVI"):
-        m = re.search(r"const\s+" + nome + r"\s*=\s*`(.*?)`", testo, re.S)
-        if not m:
-            sys.exit(f"Elenco {nome} non trovato nel Support-Tool.")
-        fuori[nome] = m.group(1)
+def elenchi() -> dict:
+    """{elenco: righe}: "estivi" sono le arene, tutti gli altri i cinema al chiuso."""
+    testo = MAPPA.read_text(encoding="utf-8")
+    fuori, _ = json.JSONDecoder().raw_decode(testo[testo.index("{"):])
+    if "estivi" not in fuori or len(fuori) < 2:
+        sys.exit("In mappa/cinema.js non trovo gli elenchi dei cinema.")
     return fuori
 
 
@@ -86,13 +65,13 @@ def sostituisci(testo, vecchio_re, nuovo, cosa):
 
 
 def main():
-    src = sorgente()
-    print(f"Inventario letto da: {src}")
-    b = elenchi(src.read_text(encoding="utf-8"))
-
-    chiusi = {**coordinate(b["RAW"]), **coordinate(b["RAW_NOVPN"])}
-    estivi = coordinate(b["RAW_ESTIVI"])
-    n_sale = len(sale(b["RAW"]) | sale(b["RAW_NOVPN"]))
+    b = elenchi()
+    chiusi, n_sale = {}, set()
+    for nome, blocco in b.items():
+        n_sale |= sale(blocco)
+        if nome != "estivi":
+            chiusi.update(coordinate(blocco))
+    estivi, n_sale = coordinate(b["estivi"]), len(n_sale)
 
     n_chiusi, n_estivi = len(chiusi), len(estivi)
     print(f"  cinema al chiuso : {n_chiusi}")
