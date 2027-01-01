@@ -3,7 +3,7 @@
      finto da far provare ai clienti. Gira su un PC di Sigra Film, a un
      indirizzo IP con porta: se cambia, si cambia solo qui (e in nessun'altra
      pagina). Anche l'app per Android legge l'indirizzo da qui, dalla riga
-     "var vai": non cambiarne la forma. Con ?lang=en si apre in inglese. Fatta come noc/index.html. -->
+     "var vai": non cambiarne la forma. Con ?lang=en si apre in inglese, con ?uno si apre UNO Infomonitor. Fatta come noc/index.html. -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -63,6 +63,17 @@
       document.getElementById('nota').textContent = 'If it does not respond, please try again later.';
       document.getElementById('torna').textContent = 'Back to GiuLi';
       document.getElementById('torna').href = '../giuli/en/';
+    }
+    if (/[?&]uno\b/.test(location.search)) {          // da www.sigrafilm.it/uno: la prova parte dalla pagina di UNO Infomonitor
+      var en = document.documentElement.lang === 'en';
+      vai += (en ? '&' : '?') + 'uno=1';
+      document.documentElement.style.setProperty('--gold', '#1fd6b8'); document.documentElement.style.setProperty('--bg', '#0a2c36'); document.documentElement.style.setProperty('--tenue', '#9bbcba');
+      document.title = (en ? 'Try UNO Infomonitor' : 'Prova UNO Infomonitor') + ' · Sigra Film';
+      document.getElementById('titolo').textContent = en ? 'Taking you to the UNO Infomonitor demo' : 'Ti stiamo portando alla prova di UNO Infomonitor';
+      document.getElementById('apri').textContent = en ? 'Try UNO Infomonitor' : 'Prova UNO Infomonitor';
+      document.getElementById('torna').textContent = en ? 'Back to UNO Infomonitor' : 'Torna a UNO Infomonitor';
+      document.getElementById('torna').href = en ? '../uno/en/' : '../uno/';
+      var logo = document.querySelector('.scatola img'); logo.src = '../uno/img/logo.svg'; logo.alt = 'UNO Infomonitor'; logo.style.height = '110px';
     }
     document.getElementById('apri').href = vai;
     location.replace(vai);

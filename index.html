@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- versione 2027-01-01 09:51 UTC -->
-<html lang="it" data-versione="2027-01-01 09:51">
+<!-- versione 2027-01-01 11:54 UTC -->
+<html lang="it" data-versione="2027-01-01 11:54">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1757,6 +1757,28 @@ footer {
 .giuli-sala .bar i { display: block; height: 100%; background: var(--gold); border-radius: 4px; }
 .giuli-sala .r { color: var(--text-2); font-size: .76rem; text-align: right; white-space: nowrap; }
 .giuli-nota { color: var(--text-3); font-size: .72rem; margin-top: 12px; text-align: center; }
+/* ============================================================
+   UNO INFOMONITOR — i monitor per il pubblico, separato da GiuLi
+   (Rocco, 01/01/2027): colori, carattere e logo sono i suoi, come
+   nella pagina /uno. Il nome si scrive sempre intero. Compare in quattro
+   punti: le due voci di menu (turchesi), questa sezione e il piè di pagina.
+   ============================================================ */
+@font-face { font-family: 'Quicksand UNO'; src: url(uno/img/quicksand-latin.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
+.uno-spot { background: #0a2c36; color: #d7ebe8; }
+.uno-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(30px, 5vw, 64px); align-items: center; }
+.uno-tv { margin: 0; border: 8px solid #1fd6b8; border-radius: 24px; padding: 8px; background: #0a0a0c; }
+.uno-tv img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.uno-logo { display: block; width: 190px; height: auto; margin-bottom: 26px; }
+.uno-body h2 { font-family: 'Quicksand UNO', var(--ff-display); font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; line-height: 1.18; color: #fff; margin: 0 0 14px; text-wrap: balance; }
+.uno-body p { max-width: 54ch; line-height: 1.7; }
+.uno-azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.uno-azioni .btn { border-radius: 999px; }
+.uno-azioni .uno-pieno { background: #1fd6b8; color: #06222a; border-color: #1fd6b8; } .uno-azioni .uno-pieno:hover { background: #55e6ce; }
+.uno-azioni .uno-vuoto { background: transparent; color: #1fd6b8; border: 1px solid #1fd6b8; } .uno-azioni .uno-vuoto:hover { background: rgba(31,214,184,.14); }
+.uno-body .uno-nota { color: #9bbcba; font-size: .86rem; margin-top: 14px; }
+.nav-links .nav-uno, .nav-drawer .nav-uno { color: #1fd6b8; white-space: nowrap; }
+@media (max-width: 900px) { .uno-grid { grid-template-columns: 1fr; } .uno-body { order: -1; } }
+@media (max-width: 520px) { .uno-tv { border-width: 6px; border-radius: 18px; padding: 5px; } }
 @media (max-width: 520px) {
   .giuli-sala .r { display: none; } .giuli-sala { grid-template-columns: 34px minmax(0, 1fr); }
   .giuli-top { flex-wrap: wrap; } .giuli-top .giuli-live { margin-left: 0; width: 100%; }
@@ -1792,6 +1814,7 @@ footer {
 
     <nav class="nav-links" aria-label="Navigazione principale">
       <a class="nav-giuli" href="#giuli">GiuLi</a>
+      <a class="nav-uno" href="#uno">UNO Infomonitor</a>
       <a href="#chisiamo">Chi siamo</a>
       <a href="#servizi">Servizi</a>
       <a href="#galleria">Galleria</a>
@@ -1805,6 +1828,7 @@ footer {
 
 <div class="nav-drawer" id="nav-drawer">
   <a class="nav-giuli" href="#giuli">GiuLi</a>
+  <a class="nav-uno" href="#uno">UNO Infomonitor</a>
   <a href="#chisiamo">Chi siamo</a>
   <a href="#servizi">Servizi</a>
   <a href="#galleria">Galleria</a>
@@ -1903,6 +1927,25 @@ footer {
         <div class="giuli-sala"><span class="n pausa">3</span><span class="t"><b>Anteprima &middot; Intervallo</b><span>00:52:10 / 01:44:00</span><span class="bar"><i style="width:50%"></i></span></span><span class="r">riparte 21:15</span></div>
         <div class="giuli-sala"><span class="n">4</span><span class="t"><b>Prossimo spettacolo 21:30</b><span>playlist pronta sul server &middot; KDM valido</span></span><span class="r">✓ pronta</span></div>
         <p class="giuli-nota">Immagine dimostrativa con dati di fantasia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ UNO INFOMONITOR ============================ -->
+<section class="section uno-spot" id="uno">
+  <div class="wrap">
+    <div class="uno-grid">
+      <div class="uno-tv reveal"><img src="uno/img/locandine-it.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Una TV del foyer con le locandine dei film e gli orari sotto"></div>
+      <div class="uno-body reveal" data-delay="1">
+        <img class="uno-logo" src="uno/img/logo.svg" width="190" height="113" loading="lazy" alt="UNO Infomonitor">
+        <h2>Film, sala e ora sulla TV del foyer.</h2>
+        <p>Il pubblico vede che cosa c'è in sala: orari, locandine, trailer e film in arrivo. Va bene per la cassa, per il bar e per la porta di ogni sala. Basta una TV con il browser, e segue da solo il programma del cinema.</p>
+        <div class="uno-azioni">
+          <a class="btn uno-pieno" href="uno/">Scopri UNO Infomonitor</a>
+          <a class="btn uno-vuoto" href="giulidiprova/?uno" target="_blank" rel="noopener">Provalo</a>
+        </div>
+        <p class="uno-nota">Funziona insieme a GiuLi, o da solo. Nell'immagine i film sono inventati.</p>
       </div>
     </div>
   </div>
@@ -2702,6 +2745,7 @@ footer {
           <li><a href="#servizi">Servizi</a></li>
           <li><a href="#galleria">Galleria</a></li>
           <li><a href="giuli/">GiuLi, il nostro TMS</a></li>
+          <li><a href="uno/">UNO Infomonitor, le TV del foyer</a></li>
           <li><a href="#marchi">Marchi</a></li>
         </ul>
       </div>
@@ -2733,7 +2777,7 @@ footer {
 
     <div class="footer-credit">
       <span>Developed by <a href="https://www.linkedin.com/in/rocco-totaro-10944036/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>Rocco Totaro</b></a></span>
-      <span class="footer-ver" id="versione">v. 2027-01-01 09:51 UTC</span>
+      <span class="footer-ver" id="versione">v. 2027-01-01 11:54 UTC</span>
     </div>
   </div>
 </footer>
