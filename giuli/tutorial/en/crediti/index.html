@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Credits and Intermissions — GiuLi tutorials | Sigra Film</title>
-<meta name="description" content="The GiuLi Credits and Intermissions pages: for the ushers the day&#x27;s end credits with the time to clean and the audience count, for the bar the intermission times, with a warning 5 minutes before.">
+<meta name="description" content="The GiuLi Credits and Intermissions pages: for the ushers the end credits with the time to clean, the alerts on the phone, screen empty and screen ready; for the bar the intermission times.">
 <link rel="canonical" href="https://www.sigrafilm.it/giuli/tutorial/en/crediti/">
 <link rel="alternate" hreflang="it" href="https://www.sigrafilm.it/giuli/tutorial/crediti/">
 <link rel="alternate" hreflang="en" href="https://www.sigrafilm.it/giuli/tutorial/en/crediti/">
@@ -21,11 +21,17 @@
 
   <span class="eyebrow">Tutorial · Cinemas › For the staff</span>
   <h1>Credits and Intermissions: the pages for ushers and bar</h1>
-  <p class="lead">Two simple pages for those who are not in the booth: <b>Credits</b> tells the ushers when each show ends and how much time there is to clean the screen; <b>Intermissions</b> tells the bar when people are coming. They work well on a tablet or a phone, even with a read-only user.</p>
+  <p class="lead">Two simple pages for those who are not in the booth: <b>Credits</b> tells the ushers when each show ends, how much time there is to clean, who is going and which screen is ready; <b>Intermissions</b> tells the bar when people are coming. With the Android app the ushers mark the screens and receive the alerts; from a PC or a tablet you look at the situation. A read-only user is enough.</p>
 
   <nav class="toc" aria-label="In this guide"><b>In this guide</b>
     <ol>
       <li><a href="#crediti">Credits: screens to clean</a></li>
+      <li><a href="#turno">In the app: who you are, On duty and Off duty</a></li>
+      <li><a href="#sale">I'll go, Screen empty, Screen ready</a></li>
+      <li><a href="#avvisi">My alerts</a></li>
+      <li><a href="#chiama">Call an usher</a></li>
+      <li><a href="#telefono">The phone: app and permissions</a></li>
+      <li><a href="#problemi">If the alerts do not arrive</a></li>
       <li><a href="#intervalli">Intermissions: the times for the bar</a></li>
       <li><a href="#giorni">Other days</a></li>
       <li><a href="#utente">A user for ushers and bar</a></li>
@@ -33,25 +39,73 @@
   </nav>
 
 <h2 id="crediti">Credits: screens to clean</h2>
-  <p>In <b>Cinemas › Credits</b> there are the day's end credits in time order, to the second, screen by screen. For each screen:</p>
+  <p>In <b>Cinemas › Credits</b> there are the day's end credits in time order, to the second, with the playlist name. For each screen:</p>
   <ul class="plain">
     <li>when the end credits start and when the show ends;</li>
     <li>how much time there is to clean before the next show, or "no time to clean";</li>
-    <li>the status: not started yet, playing, show ended.</li>
+    <li>the status: not started yet, playing, show ended;</li>
+    <li>who is going, whether the screen is empty and whether it is ready, with the name of who said it and the time.</li>
   </ul>
   <p>At the top there is the <b>Next end credits</b> box. The times come from the server schedules, so they also follow shows that were moved or
-    added by hand.</p>
-  <h3>Cleaned and audience</h3>
-  <ol class="steps">
-    <li><div><b>Tick "Cleaned"</b>
-      <p>When the screen is clean the usher ticks it. A screen stays in the list until 20 minutes after the end of the show.</p></div></li>
-    <li><div><b>Write the audience, if you want</b>
-      <p>In the audience box of the show: it saves by itself and stays recorded in GiuLi.</p></div></li>
-  </ol>
+    added by hand. A screen that is not ready yet stays at the top until the next film starts.</p>
+  <p>From a PC, an iPad or an iPhone the page is for <b>looking at the situation</b>, writing the audience and calling an usher. Screens are marked from the phone, with the <a href="../primi-passi/#app">Android app</a>.</p>
   <div class="note"><b>Warning 5′ before</b>
-    <p>With the <b>Warning 5′ before</b> tick the device plays a sound and shows a notice 5 minutes before the end credits of the screens not yet
-      cleaned. The tick applies to that device: turn it on on the usher's phone, not necessarily in the booth.</p></div>
-  <p>If the ushers use their phones, see the <a href="../sale/">Screens</a> page too: everyone goes ON DUTY, chooses their own alerts and marks the screens empty and clean.</p>
+    <p>For those who keep the page open on a PC or a tablet: with the <b>Warning 5′ before</b> tick that device plays a sound and shows a notice 5 minutes before the end credits of the screens not ready yet.</p></div>
+
+  <h2 id="turno">In the app: who you are, On duty and Off duty</h2>
+  <p>The first time you open the app it asks <b>Who are you?</b>. Write your name: it stays on that phone and appears next to what you mark, so it is clear who cleaned a screen. You can change it at any time in My alerts.</p>
+  <p>At the top of Credits there are two large buttons. When you arrive tap <kbd>ON DUTY</kbd>: from then on the phone alerts you. When you leave tap <kbd>OFF DUTY</kbd>: nothing sounds any more.</p>
+  <ul class="plain">
+    <li>Under the buttons you can read who else is on duty. It can be read from the PC too.</li>
+    <li>If you forget OFF DUTY it sets itself, when the last show is over.</li>
+  </ul>
+
+  <h2 id="sale">I'll go, Screen empty, Screen ready</h2>
+  <p>In the app each screen in the list has its own buttons. Whoever is looking from the PC sees at once what you tapped.</p>
+  <ol class="steps">
+    <li><div><b>I'll go</b>
+      <p>You book the screen, even long before the end credits. Your colleagues see it and know there is no need for two people.</p></div></li>
+    <li><div><b>Screen empty</b>
+      <p>The audience has left, cleaning can start. It lights up from 10 minutes before the end credits. Those on duty who want to know receive an alert.</p></div></li>
+    <li><div><b>Screen ready</b>
+      <p>The screen is clean. It also turns on "Doors open" on the foyer displays, if you use them.</p></div></li>
+  </ol>
+  <p>Tapped by mistake? Tap the same button again and it goes back. The last show of each screen is at the bottom of the page and only has I'll go and Screen empty.</p>
+
+  <h2 id="avvisi">My alerts</h2>
+  <p>With <kbd>My alerts</kbd> everyone chooses their own. They apply only to that phone and save themselves.</p>
+  <ul class="plain">
+    <li><b>Before the credits</b>: how many minutes before, from 1 to 20. It starts at 5.</li>
+    <li><b>Screen empty, ready to be cleaned</b>: when a colleague has tapped Screen empty.</li>
+    <li><b>Screen not ready yet</b>: if the next film is near and nobody has tapped Screen ready. It starts at 10 minutes before. The booth sees it too, when somebody is on duty.</li>
+    <li><b>Before the intermission</b>: for those at the bar. Off to start with.</li>
+    <li><b>The last show of each screen too</b>: when no other film follows. Off to start with.</li>
+    <li><b>Which screens</b>, <b>Sound</b> and <b>Vibration</b>.</li>
+  </ul>
+  <p>The times follow what really happens in the screen: if a film starts late or is paused, the alerts move by themselves.</p>
+
+  <h2 id="chiama">Call an usher</h2>
+  <p>From the booth, the box office or a phone: tap <kbd>Call an usher</kbd>, choose the screen and, if you like, what is needed. The call sounds for everybody on duty. The first who taps <kbd>I'll go</kbd> takes it off the others, and the caller reads who is going.</p>
+
+  <h2 id="telefono">The phone: app and permissions</h2>
+  <p>To mark the screens and receive the alerts, with the display off too, you need the <a href="../primi-passi/#app">Android app</a>, from version 0.3. If yours is older, the Credits page tells you: download the new one and install it over the old one, your saved cinemas stay.</p>
+  <ul class="plain">
+    <li><b>Network</b>: no Internet needed. The phone must be on the Wi-Fi from which GiuLi opens.</li>
+    <li><b>Two permissions</b>: the first time you go ON DUTY the app asks to send notifications, then the page offers <kbd>Keep GiuLi running</kbd>. Both are needed: without the second, some phones close the app to save battery.</li>
+    <li><b>While you are on duty</b> there is a fixed notification that says when the next alert comes. You can also tap <kbd>Off duty</kbd> there.</li>
+    <li><b>The buttons in the alert</b>: I'll go, Screen empty and Screen ready can be tapped straight from the notification, without opening GiuLi.</li>
+    <li><b>On iPhone, iPad and PC</b> the page opens in the browser and shows the situation. For the sound there is Warning 5′ before, while the page is open.</li>
+  </ul>
+  <div class="note"><b>Try it before you start</b>
+    <p>In <b>My alerts</b> tap <kbd>Test</kbd> and turn the screen off: after 10 seconds the phone should sound.</p></div>
+
+  <h2 id="problemi">If the alerts do not arrive</h2>
+  <ul class="plain">
+    <li>Check that <b>ON DUTY</b> is lit at the top.</li>
+    <li>In the Credits page, if a permission is missing, you can read which one and there is a button to give it.</li>
+    <li>Make sure the phone is on the right Wi-Fi. If the network is missing for a while the alerts already read still sound; after three hours without GiuLi the phone goes off duty.</li>
+    <li>If the app asks you to sign in again, open it and type user and password.</li>
+  </ul>
 
   <h2 id="intervalli">Intermissions: the times for the bar</h2>
   <p>In <b>Cinemas › Intermissions</b> there are the day's intermissions with their time, in order, and at the top the <b>Next intermission</b>.
@@ -62,8 +116,8 @@
   <p>With <kbd>Previous day</kbd> and the buttons next to it you look at another day, for example to organise the next day's shifts.</p>
 
   <h2 id="utente">A user for ushers and bar</h2>
-  <p>For the floor staff a <b>read-only</b> user is best: it sees everything, cannot control anything, but can still tick the cleaned screens and
-    write the audience. Users are created in System › Users.</p>
+  <p>For the floor staff a <b>read-only</b> user is best: it sees everything, cannot control anything, but can still write the audience,
+    call an usher and, from the app, mark the screens. Users are created in System › Users.</p>
   <p>If Credits and Intermissions are not needed, they are removed from the menu of that device in System › General › Pages in the menu.</p>
 
   <footer><a href="../">All tutorials</a> · <a href="../../../en/">GiuLi</a> · <a href="https://www.sigrafilm.it/">Sigra Film</a> · Support: assistenza@sigrafilm.it · <a href="https://www.sigrafilm.it/en/privacy/">Privacy</a></footer>
