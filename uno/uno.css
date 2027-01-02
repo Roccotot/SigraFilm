@@ -47,6 +47,7 @@ section { padding: clamp(56px, 8vw, 100px) 0; }
 .parete { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
 .parete > div { display: grid; gap: 26px; }
 figure { margin: 0; }
+.parete.tre { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vestito { margin-top: 84px; }
 .parete .tv { border-width: 6px; border-radius: 20px; padding: 6px; }
 figcaption { margin-top: 14px; font-size: .97rem; color: var(--tenue); line-height: 1.5; } figcaption b { display: block; color: #fff; font-family: Quicksand, sans-serif; font-size: 1.08rem; }
 
@@ -89,6 +90,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: cent
   .apertura .wrap, .gestire .wrap { grid-template-columns: minmax(0, 1fr); }
   .parete { grid-template-columns: repeat(2, minmax(0, 1fr)); } .parete > div { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 720px) { .parete.tre { grid-template-columns: minmax(0, 1fr); } .vestito { margin-top: 60px; } }
 @media (max-width: 720px) {
   .passi ol { grid-template-columns: minmax(0, 1fr); } .passi li { padding: 4px 0 40px 66px; min-height: 92px; } .passi li:last-child { padding-bottom: 0; }
   .passi li::before, .passi li:first-child::before { left: 16px; right: auto; width: 9px; top: 0; bottom: 0; height: auto; border-radius: 0; } .passi li:first-child::before { top: 12px; } .passi li:last-child::before { bottom: auto; height: 30px; width: 9px; }
